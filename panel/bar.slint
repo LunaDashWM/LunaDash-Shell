@@ -520,7 +520,7 @@ component WindowTitle inherits Rectangle {
         clip: true;
         line := HorizontalLayout {
             padding-left: (Style.island - 26px) / 2;
-            padding-right: 16px;
+            padding-right: 5px;
             spacing: 10px;
             Rectangle {
                 y: (parent.height - self.height) / 2;
@@ -550,20 +550,24 @@ component WindowTitle inherits Rectangle {
                 vertical-alignment: center;
                 overflow: elide;
             }
-            if pill.name != "" && pill.title != pill.name: Rectangle {
+            // The title on a capsule of its own, like the clock's time and the readings.
+            if pill.title != pill.name: Rectangle {
                 y: (parent.height - self.height) / 2;
-                width: 1px;
-                height: 14px;
-                background: Style.muted.with-alpha(0.45);
-            }
-            if pill.title != pill.name: Text {
                 horizontal-stretch: 1;
                 min-width: 0px;
-                text: pill.title;
-                color: Style.text.with-alpha(0.88);
-                font-size: Style.font-small + 0.5px;
-                vertical-alignment: center;
-                overflow: elide;
+                preferred-width: title.preferred-width + 24px;
+                height: Style.island - 10px;
+                border-radius: self.height / 2;
+                background: Style.elevated;
+                title := Text {
+                    x: 12px;
+                    width: parent.width - 24px;
+                    text: pill.title;
+                    color: Style.text.with-alpha(0.9);
+                    font-size: Style.font-small + 0.5px;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
             }
         }
     }
