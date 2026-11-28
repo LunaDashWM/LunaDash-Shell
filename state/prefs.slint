@@ -36,6 +36,8 @@ export global Prefs {
     // The widest the focused window's title may be on the bar, in logical px; longer titles
     // end in "…".
     out property <int> title-width: Store.get-number("bar-title-width", 360, Store.revision);
+    // The window title's colour, from Style.accents (-1: the accent).
+    out property <int> title-color: Store.get-number("bar-title-color", -1, Store.revision);
 
     // Dock
     out property <bool> dock: Store.get-bool("dock", false, Store.revision);

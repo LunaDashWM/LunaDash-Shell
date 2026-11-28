@@ -511,6 +511,8 @@ component WindowTitle inherits Rectangle {
     if root.has-title && !root.vertical: pill := Rectangle {
         property <string> name: root.app.name != "" ? root.app.name : Workspaces.focused-window.app-id;
         property <string> title: root.bare(Workspaces.focused-window.title, self.name);
+        property <color> tint: Style.tint(Prefs.title-color);
+        property <color> ink: Style.on-tint(Prefs.title-color);
         width: min(parent.width, Prefs.title-width * 1px, line.preferred-width);
         height: Style.island;
         y: (parent.height - self.height) / 2;
@@ -544,7 +546,7 @@ component WindowTitle inherits Rectangle {
             if pill.name != "": Text {
                 max-width: 140px;
                 text: pill.name;
-                color: Style.accent;
+                color: pill.tint;
                 font-size: Style.font-small;
                 font-weight: 600;
                 vertical-alignment: center;
@@ -558,13 +560,15 @@ component WindowTitle inherits Rectangle {
                 preferred-width: title.preferred-width + 24px;
                 height: Style.island - 10px;
                 border-radius: self.height / 2;
-                background: Style.elevated;
+                background: pill.tint;
+                animate background { duration: Style.motion-fast; }
                 title := Text {
                     x: 12px;
                     width: parent.width - 24px;
                     text: pill.title;
-                    color: Style.text.with-alpha(0.9);
+                    color: pill.ink;
                     font-size: Style.font-small + 0.5px;
+                    font-weight: 600;
                     vertical-alignment: center;
                     overflow: elide;
                 }
