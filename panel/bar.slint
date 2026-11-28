@@ -495,47 +495,63 @@ component WindowTitle inherits Rectangle {
     in property <bool> vertical;
     property <AppInfo> app: Apps.get(Workspaces.focused-window.app-id + ".desktop");
     property <bool> has-title: Workspaces.focused-window.title != "";
-    // Along a top or bottom bar: a pill of its own hugging the icon and the title, at most as
-    // wide as the free space.
-    if root.has-title && !root.vertical: Rectangle {
+    // Along a top or bottom bar: a pill of its own hugging the icon, the application's name and
+    // the title on one line, at most as wide as the free space, easing to each new title's width.
+    if root.has-title && !root.vertical: pill := Rectangle {
+        property <string> name: root.app.name != "" ? root.app.name : Workspaces.focused-window.app-id;
         width: min(parent.width, line.preferred-width);
         height: Style.island;
         y: (parent.height - self.height) / 2;
         border-radius: self.height / 2;
         background: Style.panel;
+        animate width { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+        clip: true;
         line := HorizontalLayout {
-            padding-left: 12px;
+            padding-left: (Style.island - 26px) / 2;
             padding-right: 16px;
-            spacing: 8px;
-            if Workspaces.focused-window.icon.width > 0: Image {
+            spacing: 10px;
+            Rectangle {
                 y: (parent.height - self.height) / 2;
-                width: 18px;
-                height: 18px;
-                source: Workspaces.focused-window.icon;
-                image-fit: contain;
+                width: 26px;
+                height: 26px;
+                border-radius: 13px;
+                background: Style.tonal;
+                if Workspaces.focused-window.icon.width > 0: Image {
+                    width: 17px;
+                    height: 17px;
+                    source: Workspaces.focused-window.icon;
+                    image-fit: contain;
+                }
+                if Workspaces.focused-window.icon.width == 0: Icon {
+                    name: "window";
+                    width: 15px;
+                    height: 15px;
+                    color: Style.on-tonal;
+                }
             }
-            if Workspaces.focused-window.icon.width == 0: Icon {
-                y: (parent.height - self.height) / 2;
-                name: "window";
-                width: 16px;
-                height: 16px;
+            if pill.name != "": Text {
+                max-width: 150px;
+                text: pill.name;
                 color: Style.accent;
+                font-size: Style.font-small;
+                font-weight: 700;
+                vertical-alignment: center;
+                overflow: elide;
             }
-            VerticalLayout {
-                alignment: center;
-                Text {
-                    text: root.app.name != "" ? root.app.name : Workspaces.focused-window.app-id;
-                    color: Style.muted;
-                    font-size: 10px;
-                    overflow: elide;
-                }
-                Text {
-                    text: Workspaces.focused-window.title;
-                    color: Style.text;
-                    font-size: Style.font-size;
-                    font-weight: 500;
-                    overflow: elide;
-                }
+            if pill.name != "": Rectangle {
+                y: (parent.height - self.height) / 2;
+                width: 4px;
+                height: 4px;
+                border-radius: 2px;
+                background: Style.muted.with-alpha(0.6);
+            }
+            Text {
+                text: Workspaces.focused-window.title;
+                color: Style.text;
+                font-size: Style.font-size;
+                font-weight: 500;
+                vertical-alignment: center;
+                overflow: elide;
             }
         }
     }
