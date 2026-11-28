@@ -495,11 +495,23 @@ component WindowTitle inherits Rectangle {
     in property <bool> vertical;
     property <AppInfo> app: Apps.get(Workspaces.focused-window.app-id + ".desktop");
     property <bool> has-title: Workspaces.focused-window.title != "";
+    // The title without the application's name it often ends with ("… - Discord"): the pill
+    // shows the name already.
+    pure function bare(title: string, name: string) -> string {
+        name == "" || title == name ? title
+            : title.ends-with(" - " + name) ? title.replace-all(" - " + name, "")
+            : title.ends-with(" — " + name) ? title.replace-all(" — " + name, "")
+            : title.ends-with(" – " + name) ? title.replace-all(" – " + name, "")
+            : title.ends-with(" | " + name) ? title.replace-all(" | " + name, "")
+            : title
+    }
     // Along a top or bottom bar: a pill of its own hugging the icon, the application's name and
-    // the title on one line, at most as wide as the free space, easing to each new title's width.
+    // the title on one line, at most as wide as the free space and as Settings allows (the
+    // title then ends in "…"), easing to each new title's width.
     if root.has-title && !root.vertical: pill := Rectangle {
         property <string> name: root.app.name != "" ? root.app.name : Workspaces.focused-window.app-id;
-        width: min(parent.width, line.preferred-width);
+        property <string> title: root.bare(Workspaces.focused-window.title, self.name);
+        width: min(parent.width, Prefs.title-width * 1px, line.preferred-width);
         height: Style.island;
         y: (parent.height - self.height) / 2;
         border-radius: self.height / 2;
@@ -530,26 +542,26 @@ component WindowTitle inherits Rectangle {
                 }
             }
             if pill.name != "": Text {
-                max-width: 150px;
+                max-width: 140px;
                 text: pill.name;
                 color: Style.accent;
                 font-size: Style.font-small;
-                font-weight: 700;
+                font-weight: 600;
                 vertical-alignment: center;
                 overflow: elide;
             }
-            if pill.name != "": Rectangle {
+            if pill.name != "" && pill.title != pill.name: Rectangle {
                 y: (parent.height - self.height) / 2;
-                width: 4px;
-                height: 4px;
-                border-radius: 2px;
-                background: Style.muted.with-alpha(0.6);
+                width: 1px;
+                height: 14px;
+                background: Style.muted.with-alpha(0.45);
             }
-            Text {
-                text: Workspaces.focused-window.title;
-                color: Style.text;
-                font-size: Style.font-size;
-                font-weight: 500;
+            if pill.title != pill.name: Text {
+                horizontal-stretch: 1;
+                min-width: 0px;
+                text: pill.title;
+                color: Style.text.with-alpha(0.88);
+                font-size: Style.font-small + 0.5px;
                 vertical-alignment: center;
                 overflow: elide;
             }

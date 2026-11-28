@@ -677,6 +677,12 @@ component PanelPage inherits Page {
         }
         Divider { }
         Setting {
+            title: @tr("Window title length");
+            description: @tr("The widest the focused window's title may be; longer titles are cut short with “…”.");
+            RangeSlider { minimum: 160; maximum: 720; step: 20; unit: "px"; value: Prefs.title-width; committed(v) => { Store.set-number("bar-title-width", v); } }
+        }
+        Divider { }
+        Setting {
             title: @tr("Workspace indicator");
             Segmented {
                 labels: [@tr("Dots"), @tr("Numbers")];

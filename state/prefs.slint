@@ -33,6 +33,9 @@ export global Prefs {
     out property <int> usage-color: Store.get-number("bar-usage-color", -1, Store.revision);
     out property <string> clock-layout: Store.get-string("clock-layout", "together", Store.revision);
     out property <int> clock-color: Store.get-number("clock-color", -1, Store.revision);
+    // The widest the focused window's title may be on the bar, in logical px; longer titles
+    // end in "…".
+    out property <int> title-width: Store.get-number("bar-title-width", 360, Store.revision);
 
     // Dock
     out property <bool> dock: Store.get-bool("dock", false, Store.revision);
