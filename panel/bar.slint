@@ -390,7 +390,7 @@ component MediaChip inherits Rectangle {
             height: 28px;
             border-radius: 14px;
             background: Style.tonal;
-            cover := Picture { path: root.player.art-url; radii: [14px, 14px, 14px, 14px]; }
+            cover := Picture { path: root.player.art-path; radii: [14px, 14px, 14px, 14px]; }
             if !cover.loaded: Icon { name: "music"; width: 15px; height: 15px; color: Style.on-tonal; }
         }
         VerticalLayout {

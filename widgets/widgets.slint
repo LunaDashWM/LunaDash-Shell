@@ -11,6 +11,7 @@ import { Icon } from "../components/icon.slint";
 import { IconButton } from "../components/controls.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
+import { Disc } from "../components/disc.slint";
 
 // The time, large and bold, and when there is room a bar and the month, day and weekday
 // stacked beside it.
@@ -350,15 +351,13 @@ component MediaFace inherits Rectangle {
     HorizontalLayout {
         padding: 10px;
         spacing: 14px;
-        Rectangle {
+        // The cover as a record, turning while it plays (in steps fewer than the dashboard's:
+        // the whole desktop is redrawn for each).
+        Disc {
             width: parent.height - 20px;
-            border-radius: 18px * Style.corner-scale;
-            background: Style.primary-container;
-            cover := Picture {
-                path: Media.player.art-url;
-                radii: [parent.border-radius, parent.border-radius, parent.border-radius, parent.border-radius];
-            }
-            if !cover.loaded: Icon { name: "music"; width: 40%; height: 40%; color: Style.on-primary-container; }
+            art: Media.player.art-path;
+            spinning: Media.player.playing;
+            step: 40ms;
         }
         VerticalLayout {
             alignment: center;

@@ -1,0 +1,76 @@
+// A record: the cover art cut round as its label on a grooved disc, turning while `spinning`
+// and keeping its angle when paused. Give it the same width and height.
+
+import { Style } from "../style/style.slint";
+import { Icon } from "icon.slint";
+import { Picture } from "picture.slint";
+
+export component Disc inherits Rectangle {
+    // The cover art as a local file (Media.player.art-path).
+    in property <string> art;
+    in property <bool> spinning;
+    // Degrees a second; a record at 33⅓ rpm turns 200, which is restless on screen.
+    in property <float> speed: 45;
+    // How often it turns a step: every frame where it is large, less often where it is small.
+    in property <duration> step: 16ms;
+    property <float> angle;
+    property <length> size: min(self.width, self.height);
+
+    Timer {
+        interval: root.step;
+        running: root.spinning;
+        triggered => { root.angle = Math.mod(root.angle + root.speed * self.interval / 1s, 360); }
+    }
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: root.size;
+        height: root.size;
+        border-radius: self.width / 2;
+        background: #121317;
+        drop-shadow-blur: root.size * 0.06;
+        drop-shadow-color: Style.shadow;
+        transform-rotation: root.angle * 1deg;
+        // Grooves.
+        for ring in [0.96, 0.9, 0.84, 0.78, 0.72]: Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: parent.width * ring;
+            height: self.width;
+            border-radius: self.width / 2;
+            border-width: 1px;
+            border-color: #ffffff12;
+        }
+        // The label: the cover, or the accent with a note.
+        label := Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: parent.width * 0.64;
+            height: self.width;
+            border-radius: self.width / 2;
+            background: Style.primary-container;
+            cover := Picture { path: root.art; radii: [label.width / 2, label.width / 2, label.width / 2, label.width / 2]; }
+            if !cover.loaded: Icon { name: "music"; width: 34%; height: 34%; color: Style.on-primary-container; }
+        }
+        // The spindle hole.
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: max(5px, parent.width * 0.05);
+            height: self.width;
+            border-radius: self.width / 2;
+            background: #121317;
+            border-width: 1px;
+            border-color: #ffffff30;
+        }
+    }
+    // Light on the vinyl, which stays put while it turns.
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: root.size;
+        height: root.size;
+        border-radius: self.width / 2;
+        background: @linear-gradient(135deg, #ffffff16 0%, #ffffff00 38%, #ffffff00 62%, #ffffff0c 100%);
+    }
+}

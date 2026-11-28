@@ -12,6 +12,7 @@ import { Icon } from "../components/icon.slint";
 import { Card, QuickToggle, Slider, IconButton, TextButton, SectionTitle, Reveal, StateLayer } from "../components/controls.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
+import { Disc } from "../components/disc.slint";
 import { Profiles } from "../state/profiles.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 
@@ -483,15 +484,11 @@ component MediaTab inherits VerticalLayout {
             HorizontalLayout { alignment: center; Icon { name: "music"; width: 48px; height: 48px; color: Style.muted; } }
             Text { text: @tr("Nothing is playing"); color: Style.muted; horizontal-alignment: center; }
         }
-        if Media.player.bus-name != "": Rectangle {
+        // The cover as a record, turning while it plays.
+        if Media.player.bus-name != "": Disc {
             width: 300px;
-            border-radius: Style.radius-medium;
-            background: Style.elevated;
-            art := Picture {
-                path: Media.player.art-url;
-                radii: [parent.border-radius, parent.border-radius, parent.border-radius, parent.border-radius];
-            }
-            if !art.loaded: Icon { name: "music"; width: 72px; height: 72px; color: Style.muted; }
+            art: Media.player.art-path;
+            spinning: root.shown && Media.player.playing;
         }
         if Media.player.bus-name != "": VerticalLayout {
             alignment: center;
