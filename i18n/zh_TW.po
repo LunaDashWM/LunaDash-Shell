@@ -337,40 +337,40 @@ msgstr "複製的文字會出現在這裡。"
 msgid "This compositor does not allow a clipboard history."
 msgstr "此合成器不支援剪貼簿紀錄。"
 
-#: panel/editor.slint:141 panel/editor.slint:141
+#: panel/editor.slint:135 panel/editor.slint:135
 msgid "Move the bar here"
 msgstr "把工作列移到這裡"
 
-#: panel/editor.slint:244 settings/settings.slint:717 settings/settings.slint:1865
+#: panel/editor.slint:238 settings/settings.slint:717 settings/settings.slint:1865
 msgid "Arrange the bar"
 msgstr "排列工作列"
 
-#: panel/editor.slint:246
+#: panel/editor.slint:240
 msgid "Add item"
 msgstr "新增項目"
 
-#: panel/editor.slint:260
+#: panel/editor.slint:254
 #, c-format
 msgid "Gap {}"
 msgstr "間距 {}"
 
-#: panel/editor.slint:265 screencast/picker.slint:70 session/polkit-dialog.slint:81
+#: panel/editor.slint:259 screencast/picker.slint:70 session/polkit-dialog.slint:75
 msgid "Cancel"
 msgstr "取消"
 
-#: panel/editor.slint:266
+#: panel/editor.slint:260
 msgid "Done"
 msgstr "完成"
 
-#: panel/editor.slint:277
+#: panel/editor.slint:271
 msgid "Drag items along the bar · drag its inner edge or its ends to resize · click another edge to move it"
 msgstr "沿工作列拖曳項目 · 拖曳內側邊緣或兩端調整大小 · 點另一個邊緣即可移過去"
 
-#: panel/editor.slint:298
+#: panel/editor.slint:292
 msgid "Click to add at the end, then drag it into place."
 msgstr "點一下加到最後，再拖曳到想要的位置。"
 
-#: panel/editor.slint:317
+#: panel/editor.slint:311
 msgid "Applications and commands…"
 msgstr "應用程式與指令…"
 
@@ -423,7 +423,7 @@ msgstr "已加密"
 msgid "Open"
 msgstr "開放"
 
-#: panel/network-popup.slint:97 session/lock-screen.slint:478 session/polkit-dialog.slint:73
+#: panel/network-popup.slint:97 session/lock-screen.slint:478 session/polkit-dialog.slint:67
 msgid "Password"
 msgstr "密碼"
 
@@ -489,7 +489,7 @@ msgstr "溫度"
 msgid "Memory"
 msgstr "記憶體"
 
-#: session/lock-screen.slint:478 session/polkit-dialog.slint:83
+#: session/lock-screen.slint:478 session/polkit-dialog.slint:77
 msgid "Checking…"
 msgstr "驗證中…"
 
@@ -498,16 +498,16 @@ msgstr "驗證中…"
 msgid "Layout: {}"
 msgstr "鍵盤：{}"
 
-#: session/polkit-dialog.slint:38
+#: session/polkit-dialog.slint:32
 msgid "Authentication required"
 msgstr "需要驗證"
 
-#: session/polkit-dialog.slint:45
+#: session/polkit-dialog.slint:39
 #, c-format
 msgid "Authenticating as {}"
 msgstr "以 {} 身分驗證"
 
-#: session/polkit-dialog.slint:83
+#: session/polkit-dialog.slint:77
 msgid "Authenticate"
 msgstr "驗證"
 
@@ -539,7 +539,7 @@ msgstr "關機"
 msgid "Change picture"
 msgstr "更換頭像"
 
-#: settings/settings.slint:102 widgets/editor.slint:371
+#: settings/settings.slint:102 widgets/editor.slint:365
 msgid "Choose a picture"
 msgstr "選擇圖片"
 
@@ -853,7 +853,7 @@ msgstr "圓形"
 msgid "Zoom"
 msgstr "縮放"
 
-#: settings/settings.slint:528 settings/settings.slint:1863 widgets/editor.slint:304
+#: settings/settings.slint:528 settings/settings.slint:1863 widgets/editor.slint:298
 msgid "Arrange widgets"
 msgstr "排列小工具"
 
@@ -882,7 +882,7 @@ msgstr "音訊線條"
 msgid "Height"
 msgstr "高度"
 
-#: settings/settings.slint:550 settings/settings.slint:1863 widgets/editor.slint:329
+#: settings/settings.slint:550 settings/settings.slint:1863 widgets/editor.slint:323
 msgid "Add a widget"
 msgstr "新增小工具"
 
@@ -898,7 +898,7 @@ msgstr "把顏色、字型、工作列、Dock、桌布與小工具以一個名�
 msgid "Name for the current look"
 msgstr "為目前的樣貌命名"
 
-#: settings/settings.slint:591 settings/settings.slint:681 widgets/editor.slint:309
+#: settings/settings.slint:591 settings/settings.slint:681 widgets/editor.slint:303
 msgid "Save"
 msgstr "儲存"
 
@@ -1913,7 +1913,7 @@ msgstr "便條"
 msgid "A few words of your own."
 msgstr "寫下自己的幾句話。"
 
-#: wallpaper/desktop-menu.slint:124
+#: wallpaper/desktop-menu.slint:117
 msgid "No entries. Choose them in Settings → Desktop menu."
 msgstr "沒有項目。請到「設定 → 桌面選單」選擇。"
 
@@ -2055,19 +2055,19 @@ msgstr "開啟設定"
 msgid "Get started"
 msgstr "開始使用"
 
-#: widgets/editor.slint:307
+#: widgets/editor.slint:301
 msgid "Add widget"
 msgstr "新增小工具"
 
-#: widgets/editor.slint:319
+#: widgets/editor.slint:313
 msgid "Drag a widget to move it, its corner to resize it · Delete removes it · Esc cancels"
 msgstr "拖曳小工具可移動，拖曳角落可調整大小 · Delete 移除 · Esc 取消"
 
-#: widgets/editor.slint:415
+#: widgets/editor.slint:409
 msgid "No pictures in this folder"
 msgstr "這個資料夾裡沒有圖片"
 
-#: widgets/editor.slint:426
+#: widgets/editor.slint:420
 msgid "Write a note"
 msgstr "撰寫便條"
 

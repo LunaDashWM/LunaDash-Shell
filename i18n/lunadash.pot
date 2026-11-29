@@ -337,40 +337,40 @@ msgstr ""
 msgid "This compositor does not allow a clipboard history."
 msgstr ""
 
-#: panel/editor.slint:141 panel/editor.slint:141
+#: panel/editor.slint:135 panel/editor.slint:135
 msgid "Move the bar here"
 msgstr ""
 
-#: panel/editor.slint:244 settings/settings.slint:717 settings/settings.slint:1865
+#: panel/editor.slint:238 settings/settings.slint:717 settings/settings.slint:1865
 msgid "Arrange the bar"
 msgstr ""
 
-#: panel/editor.slint:246
+#: panel/editor.slint:240
 msgid "Add item"
 msgstr ""
 
-#: panel/editor.slint:260
+#: panel/editor.slint:254
 #, c-format
 msgid "Gap {}"
 msgstr ""
 
-#: panel/editor.slint:265 screencast/picker.slint:70 session/polkit-dialog.slint:81
+#: panel/editor.slint:259 screencast/picker.slint:70 session/polkit-dialog.slint:75
 msgid "Cancel"
 msgstr ""
 
-#: panel/editor.slint:266
+#: panel/editor.slint:260
 msgid "Done"
 msgstr ""
 
-#: panel/editor.slint:277
+#: panel/editor.slint:271
 msgid "Drag items along the bar · drag its inner edge or its ends to resize · click another edge to move it"
 msgstr ""
 
-#: panel/editor.slint:298
+#: panel/editor.slint:292
 msgid "Click to add at the end, then drag it into place."
 msgstr ""
 
-#: panel/editor.slint:317
+#: panel/editor.slint:311
 msgid "Applications and commands…"
 msgstr ""
 
@@ -423,7 +423,7 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: panel/network-popup.slint:97 session/lock-screen.slint:478 session/polkit-dialog.slint:73
+#: panel/network-popup.slint:97 session/lock-screen.slint:478 session/polkit-dialog.slint:67
 msgid "Password"
 msgstr ""
 
@@ -489,7 +489,7 @@ msgstr ""
 msgid "Memory"
 msgstr ""
 
-#: session/lock-screen.slint:478 session/polkit-dialog.slint:83
+#: session/lock-screen.slint:478 session/polkit-dialog.slint:77
 msgid "Checking…"
 msgstr ""
 
@@ -498,16 +498,16 @@ msgstr ""
 msgid "Layout: {}"
 msgstr ""
 
-#: session/polkit-dialog.slint:38
+#: session/polkit-dialog.slint:32
 msgid "Authentication required"
 msgstr ""
 
-#: session/polkit-dialog.slint:45
+#: session/polkit-dialog.slint:39
 #, c-format
 msgid "Authenticating as {}"
 msgstr ""
 
-#: session/polkit-dialog.slint:83
+#: session/polkit-dialog.slint:77
 msgid "Authenticate"
 msgstr ""
 
@@ -539,7 +539,7 @@ msgstr ""
 msgid "Change picture"
 msgstr ""
 
-#: settings/settings.slint:102 widgets/editor.slint:371
+#: settings/settings.slint:102 widgets/editor.slint:365
 msgid "Choose a picture"
 msgstr ""
 
@@ -853,7 +853,7 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-#: settings/settings.slint:528 settings/settings.slint:1863 widgets/editor.slint:304
+#: settings/settings.slint:528 settings/settings.slint:1863 widgets/editor.slint:298
 msgid "Arrange widgets"
 msgstr ""
 
@@ -882,7 +882,7 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: settings/settings.slint:550 settings/settings.slint:1863 widgets/editor.slint:329
+#: settings/settings.slint:550 settings/settings.slint:1863 widgets/editor.slint:323
 msgid "Add a widget"
 msgstr ""
 
@@ -898,7 +898,7 @@ msgstr ""
 msgid "Name for the current look"
 msgstr ""
 
-#: settings/settings.slint:591 settings/settings.slint:681 widgets/editor.slint:309
+#: settings/settings.slint:591 settings/settings.slint:681 widgets/editor.slint:303
 msgid "Save"
 msgstr ""
 
@@ -1913,7 +1913,7 @@ msgstr ""
 msgid "A few words of your own."
 msgstr ""
 
-#: wallpaper/desktop-menu.slint:124
+#: wallpaper/desktop-menu.slint:117
 msgid "No entries. Choose them in Settings → Desktop menu."
 msgstr ""
 
@@ -2055,19 +2055,19 @@ msgstr ""
 msgid "Get started"
 msgstr ""
 
-#: widgets/editor.slint:307
+#: widgets/editor.slint:301
 msgid "Add widget"
 msgstr ""
 
-#: widgets/editor.slint:319
+#: widgets/editor.slint:313
 msgid "Drag a widget to move it, its corner to resize it · Delete removes it · Esc cancels"
 msgstr ""
 
-#: widgets/editor.slint:415
+#: widgets/editor.slint:409
 msgid "No pictures in this folder"
 msgstr ""
 
-#: widgets/editor.slint:426
+#: widgets/editor.slint:420
 msgid "Write a note"
 msgstr ""
 
