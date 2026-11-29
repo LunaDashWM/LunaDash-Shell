@@ -1,0 +1,20 @@
+// Its settings, shown with it in Settings › Plugins.
+
+import { PluginSettings } from "@slintlu";
+import { StringSetting, ToggleSetting } from "@shell/plugins/api.slint";
+
+export component HelloSettings inherits PluginSettings {
+    StringSetting {
+        plugin-id: root.plugin-id;
+        setting-key: "who";
+        default-value: "world";
+        title: "Who to greet";
+        description: "Press Enter to keep it.";
+    }
+    ToggleSetting {
+        plugin-id: root.plugin-id;
+        setting-key: "count";
+        default-value: true;
+        title: "Show the number of clicks";
+    }
+}

@@ -1,7 +1,8 @@
 // Settings: appearance, wallpaper, panel and its items, dock, desktop menu, windows, display,
 // notifications, power, language and about. Pages group their settings in cards.
 
-import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo } from "@slintlu";
+import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo, Plugins, PluginInfo } from "@slintlu";
+import { PluginSettingsPage } from "@plugins";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
@@ -11,6 +12,7 @@ import { SystemBadge } from "../components/system-badge.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
 import { Switch, IconButton, TextButton, TextField, ListRow, Card, RangeSlider, Swatches, Keycap, StateLayer } from "../components/controls.slint";
+import { Segmented, Setting, Divider, Heading, Group } from "../components/choices.slint";
 import { Picture } from "../components/picture.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 import { Apply } from "../state/apply.slint";
@@ -18,132 +20,6 @@ import { DesktopMenu } from "../state/desktop-menu.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
 import { Widgets, WidgetKind } from "../state/widgets.slint";
 import { Profiles } from "../state/profiles.slint";
-
-component Segmented inherits Rectangle {
-    in property <[string]> labels;
-    // One before each label; without, the selected one gets a check.
-    in property <[string]> icons;
-    in property <int> selected;
-    callback chosen(index: int);
-    height: 40px;
-    // An M3 Expressive connected button group: outer ends round, inner joins nearly square;
-    // the selected button turns fully round, filled, with a check, and a press squares it off.
-    HorizontalLayout {
-        spacing: 2px;
-        for label[i] in root.labels: button := Rectangle {
-            property <bool> on: i == root.selected;
-            property <length> round: touch.pressed ? 10px : self.height / 2;
-            property <length> join: touch.pressed ? 4px : 8px;
-            border-top-left-radius: i == 0 || self.on ? self.round : self.join;
-            border-bottom-left-radius: i == 0 || self.on ? self.round : self.join;
-            border-top-right-radius: i == root.labels.length - 1 || self.on ? self.round : self.join;
-            border-bottom-right-radius: i == root.labels.length - 1 || self.on ? self.round : self.join;
-            background: self.on ? Style.accent : Style.elevated;
-            animate background { duration: Style.motion-fast; }
-            animate border-top-left-radius, border-bottom-left-radius, border-top-right-radius, border-bottom-right-radius {
-                duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0);
-            }
-            min-width: self.preferred-width;
-            Rectangle {
-                border-top-left-radius: parent.border-top-left-radius;
-                border-bottom-left-radius: parent.border-bottom-left-radius;
-                border-top-right-radius: parent.border-top-right-radius;
-                border-bottom-right-radius: parent.border-bottom-right-radius;
-                background: (parent.on ? Style.accent-ink : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
-                animate background { duration: Style.motion-fast; }
-            }
-            HorizontalLayout {
-                padding-left: root.icons.length > 0 ? 12px : 16px;
-                padding-right: root.icons.length > 0 ? 14px : 16px;
-                spacing: 6px;
-                alignment: center;
-                if button.on || root.icons.length > 0: Icon {
-                    y: (parent.height - self.height) / 2;
-                    name: root.icons.length > 0 ? root.icons[i] : "check";
-                    width: 16px;
-                    height: 16px;
-                    color: button.on ? Style.accent-ink : Style.text;
-                }
-                Text {
-                    text: label;
-                    color: button.on ? Style.accent-ink : Style.text;
-                    font-size: Style.font-small;
-                    font-weight: button.on ? 600 : 500;
-                    vertical-alignment: center;
-                }
-            }
-            touch := TouchArea {
-                mouse-cursor: MouseCursor.pointer;
-                clicked => { root.chosen(i); }
-            }
-        }
-    }
-}
-
-component Setting inherits Rectangle {
-    in property <string> title;
-    in property <string> description;
-    min-height: 58px;
-    HorizontalLayout {
-        padding-top: 8px;
-        padding-bottom: 8px;
-        spacing: Style.spacing-md;
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 1;
-            spacing: 2px;
-            Text { text: root.title; color: Style.text; font-size: Style.font-size; }
-            if root.description != "": Text { text: root.description; color: Style.muted; font-size: Style.font-small; wrap: word-wrap; }
-        }
-        HorizontalLayout {
-            alignment: end;
-            VerticalLayout {
-                alignment: center;
-                @children
-            }
-        }
-    }
-}
-
-component Divider inherits Rectangle {
-    height: 1px;
-    background: Style.hairline;
-}
-
-// A section's name after its icon on a blob.
-component Heading inherits HorizontalLayout {
-    in property <string> icon;
-    in property <string> title;
-    spacing: 10px;
-    padding-left: 2px;
-    Rectangle {
-        width: 34px;
-        height: 30px;
-        border-radius: 11px * Style.corner-scale;
-        background: Style.tonal;
-        Icon { name: root.icon; width: 17px; height: 17px; color: Style.on-tonal; }
-    }
-    Text { text: root.title; color: Style.text; font-size: Style.font-size + 4px; font-weight: 500; vertical-alignment: center; overflow: elide; }
-}
-
-// A headed card of settings.
-component Group inherits VerticalLayout {
-    in property <string> icon;
-    in property <string> title;
-    spacing: 10px;
-    padding-bottom: Style.spacing-xl;
-    if root.title != "": Heading { icon: root.icon; title: root.title; }
-    Card {
-        background: Style.surface.with-alpha(0.72);
-        VerticalLayout {
-            padding-left: Style.spacing-lg;
-            padding-right: Style.spacing-lg;
-            padding-top: 2px;
-            padding-bottom: 2px;
-            @children
-        }
-    }
-}
 
 component Page inherits VerticalLayout {
     in property <string> title;
@@ -2069,6 +1945,143 @@ component InfoTile inherits Rectangle {
     }
 }
 
+// A word about a plugin.
+component Tag inherits Rectangle {
+    in property <string> text;
+    in property <bool> warns;
+    width: label.preferred-width + 20px;
+    height: 24px;
+    border-radius: 12px;
+    background: root.warns ? Style.danger-container : Style.elevated;
+    label := Text { text: root.text; color: root.warns ? Style.danger : Style.muted; font-size: Style.font-small; }
+}
+
+// A plugin: what it is and may do, its switch, and once enabled where to put it and its own
+// settings.
+component PluginCard inherits Card {
+    in property <PluginInfo> plugin;
+    property <bool> runs: root.plugin.has-widget || root.plugin.has-desktop || root.plugin.has-dash || root.plugin.has-launcher || root.plugin.has-daemon;
+    property <string> item: "plugin-" + root.plugin.id;
+    background: Style.surface.with-alpha(0.72);
+    VerticalLayout {
+        padding: Style.spacing-lg;
+        spacing: Style.spacing-md;
+        HorizontalLayout {
+            spacing: Style.spacing-md;
+            Rectangle {
+                y: 0px;
+                width: 46px;
+                height: 46px;
+                border-radius: 16px * Style.corner-scale;
+                background: root.plugin.enabled ? Style.accent : Style.tonal;
+                animate background { duration: Style.motion-fast; }
+                Icon { name: "puzzle"; width: 23px; height: 23px; color: root.plugin.enabled ? Style.accent-ink : Style.on-tonal; }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                spacing: 2px;
+                Text { text: root.plugin.name; color: Style.text; font-size: Style.font-size + 2px; font-weight: 600; overflow: elide; }
+                Text {
+                    text: root.plugin.version + (root.plugin.version != "" && root.plugin.author != "" ? " · " : "") + root.plugin.author;
+                    visible: self.text != "";
+                    color: Style.muted;
+                    font-size: Style.font-small;
+                    overflow: elide;
+                }
+            }
+            if root.runs: VerticalLayout {
+                alignment: center;
+                Switch { on: root.plugin.enabled; toggled => { Plugins.set-enabled(root.plugin.id, !root.plugin.enabled); } }
+            }
+        }
+        if root.plugin.description != "": Text { text: root.plugin.description; color: Style.text; wrap: word-wrap; }
+        HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            if root.plugin.has-widget: Tag { text: @tr("Bar"); }
+            if root.plugin.has-desktop: Tag { text: @tr("Desktop"); }
+            if root.plugin.has-dash: Tag { text: @tr("Dashboard"); }
+            if root.plugin.has-launcher: Tag { text: root.plugin.trigger == "" ? @tr("Search") : @tr("Search · {}", root.plugin.trigger); }
+            if root.plugin.has-daemon: Tag { text: @tr("In the background"); }
+            for permission in root.plugin.permissions: Tag { text: permission; warns: permission == "process" || permission == "network"; }
+        }
+        if root.plugin.problem != "": Text {
+            text: !root.runs ? @tr("Cannot run: {}", root.plugin.problem) : @tr("Some of it cannot run: {}", root.plugin.problem);
+            color: Style.danger;
+            font-size: Style.font-small;
+            wrap: word-wrap;
+        }
+        Text { text: root.plugin.path; color: Style.muted; font-size: Style.font-small; overflow: elide; }
+        if root.plugin.enabled && (root.plugin.has-widget || root.plugin.has-desktop || root.plugin.has-dash): HorizontalLayout {
+            spacing: Style.spacing-sm;
+            alignment: start;
+            if root.plugin.has-widget: TextButton {
+                property <bool> there: PanelLayout.has(root.item);
+                icon: self.there ? "check" : "plus";
+                text: self.there ? @tr("On the bar") : @tr("Add to the bar");
+                primary: !self.there;
+                clicked => {
+                    if self.there {
+                        PanelLayout.take-out(root.item);
+                    } else {
+                        PanelLayout.add(root.item);
+                    }
+                }
+            }
+            if root.plugin.has-desktop: TextButton {
+                icon: "plus";
+                text: @tr("Add to the desktop");
+                clicked => {
+                    Widgets.edit();
+                    Widgets.add(root.item, Shell.screen.name,
+                        (Shell.screen.width * 1px - Widgets.default-width(root.item)) / 2, (Shell.screen.height * 1px - Widgets.default-height(root.item)) / 2);
+                }
+            }
+            if root.plugin.has-dash: TextButton { icon: "dashboard"; text: @tr("Open its tab"); clicked => { UI.open-dashboard-plugin(root.plugin.id); } }
+        }
+        if root.plugin.enabled && root.plugin.has-settings: Rectangle { height: 1px; background: Style.hairline; }
+        if root.plugin.enabled && root.plugin.has-settings: PluginSettingsPage { plugin: root.plugin.id; }
+    }
+}
+
+component PluginsPage inherits Page {
+    title: @tr("Plugins");
+    subtitle: @tr("In the format of DankMaterialShell's, with parts written in Slint or as programs. Parts in QML need Quickshell and cannot run here.");
+    Card {
+        clip: true;
+        Rectangle { background: @linear-gradient(120deg, Style.accent.with-alpha(0.18) 0%, transparent 70%); }
+        HorizontalLayout {
+            padding: Style.spacing-xl;
+            spacing: Style.spacing-sm;
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                spacing: 4px;
+                Text {
+                    text: Plugins.all.length == 0 ? @tr("No plugins found") : @tr("Plugins found: {}", Plugins.all.length);
+                    color: Style.text;
+                    font-size: Style.font-title;
+                    font-weight: 600;
+                }
+                Text {
+                    text: @tr("A plugin can do everything you can: enable only those you trust. Put your own in {}", Plugins.directory);
+                    color: Style.muted;
+                    font-size: Style.font-small;
+                    wrap: word-wrap;
+                }
+            }
+            TextButton { horizontal-stretch: 0; y: (parent.height - self.height) / 2; icon: "folder"; text: @tr("Open folder"); clicked => { Plugins.open-directory(); } }
+            TextButton { horizontal-stretch: 0; y: (parent.height - self.height) / 2; icon: "reboot"; text: @tr("Look again"); primary: true; clicked => { Plugins.rescan(); } }
+        }
+    }
+    Rectangle { height: Style.spacing-lg; }
+    VerticalLayout {
+        spacing: Style.spacing-md;
+        for plugin in Plugins.all: PluginCard { plugin: plugin; }
+    }
+}
+
 component AboutPage inherits Page {
     title: @tr("About");
     Card {
@@ -2306,6 +2319,7 @@ export component Settings inherits Overlay {
         { id: "notifications", icon: "bell", label: @tr("Notifications"), lunadash: false },
         { id: "power", icon: "power", label: @tr("Power & lock"), lunadash: false },
         { id: "language", icon: "language", label: @tr("Language"), lunadash: false },
+        { id: "plugins", icon: "puzzle", label: @tr("Plugins"), lunadash: false },
         { id: "about", icon: "info", label: @tr("About"), lunadash: false },
     ];
     // The selected section's place in the sidebar, where the highlight slides to.
@@ -2428,6 +2442,7 @@ export component Settings inherits Overlay {
                 if UI.settings-page == "notifications": Section { direction: root.direction; NotificationsPage { } }
                 if UI.settings-page == "power": Section { direction: root.direction; PowerPage { } }
                 if UI.settings-page == "language": Section { direction: root.direction; LanguagePage { } }
+                if UI.settings-page == "plugins": Section { direction: root.direction; PluginsPage { } }
                 if UI.settings-page == "about": Section { direction: root.direction; AboutPage { } }
             }
         }

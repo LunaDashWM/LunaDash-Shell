@@ -5,6 +5,7 @@
 // them.
 
 import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, System, Shared } from "@slintlu";
+import { PluginBarItem } from "@plugins";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
@@ -905,6 +906,11 @@ export component BarItem inherits Rectangle {
             if root.id == "separator": Rectangle {
                 width: 4px;
                 height: 4px;
+            }
+            if PanelLayout.is-plugin(root.id) && PanelLayout.plugin-runs(root.id): PluginBarItem {
+                plugin: PanelLayout.plugin-id(root.id);
+                vertical: root.vertical;
+                bar-thickness: Style.island;
             }
             if PanelLayout.is-app(root.id): AppButton { app: PanelLayout.app-id(root.id); }
             if PanelLayout.is-command(root.id): CommandButton { item: root.id; vertical: root.vertical; }

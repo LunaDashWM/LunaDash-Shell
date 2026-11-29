@@ -1,0 +1,20 @@
+{
+    "id": "helloPlugin",
+    "name": "Hello",
+    "description": "An example with a part of every kind. Copy its folder to ~/.config/slintlu/plugins to try it.",
+    "version": "1.0.0",
+    "author": "LunaDash",
+    "type": "composite",
+    "capabilities": ["dankbar-widget", "desktop-widget", "dash-tab", "launcher", "daemon"],
+    "components": {
+        "widget": "./HelloBar.slint",
+        "desktop": "./HelloDesktop.slint",
+        "dash": "./HelloTab.slint",
+        "launcher": "./hello-search",
+        "daemon": "./hello-daemon"
+    },
+    "dash": { "title": "Hello" },
+    "trigger": "hi",
+    "settings": "./HelloSettings.slint",
+    "permissions": ["process"]
+}

@@ -2,7 +2,7 @@
 // (icon, name and what each is) on the right. Type to search, Up / Down to move, Tab to change
 // category, Enter to start.
 
-import { Apps, AppInfo, Store, Compositor, Shell } from "@slintlu";
+import { Apps, AppInfo, Store, Compositor, Shell, Plugins, PluginItem } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -19,6 +19,8 @@ struct Category {
 // One application: its icon, its name and what it is (generic name, else comment).
 component AppRow inherits Rectangle {
     in property <image> icon;
+    // Shown without an icon.
+    in property <string> glyph;
     in property <length> icon-size: 36px;
     in property <string> name;
     in property <string> detail;
@@ -45,6 +47,17 @@ component AppRow inherits Rectangle {
                     width: root.icon-size;
                     height: root.icon-size;
                     image-fit: contain;
+                }
+                if root.icon.width == 0 && root.glyph != "": Text {
+                    text: root.glyph;
+                    color: root.selected ? Style.accent-ink : Style.text;
+                    font-size: root.icon-size * 0.72;
+                }
+                if root.icon.width == 0 && root.glyph == "": Icon {
+                    name: "puzzle";
+                    width: root.icon-size * 0.6;
+                    height: self.width;
+                    color: root.selected ? Style.accent-ink : Style.text;
                 }
             }
         }
@@ -150,6 +163,19 @@ export component Launcher inherits Overlay {
             root.query == "" ? 400 : 64)
         : [];
 
+    // What plugins found for the query comes first.
+    property <[PluginItem]> found: root.query == "" ? [] : Plugins.items;
+    property <int> total: root.found.length + root.results.length;
+    changed query => { Plugins.search(root.query); }
+    function choose(index: int) {
+        if index < root.found.length {
+            Plugins.execute(root.found[index].plugin, root.found[index].action);
+            UI.close-all();
+        } else if index < root.total {
+            root.launch(root.results[index - root.found.length].id);
+        }
+    }
+
     // Scrolls the list so the selected row is visible.
     function reveal() {
         let top = root.selected * (root.row-height + root.row-gap);
@@ -219,13 +245,11 @@ export component Launcher inherits Overlay {
                             list.content-y = 0;
                         }
                         accepted => {
-                            if root.results.length > 0 {
-                                root.launch(root.results[root.selected].id);
-                            }
+                            root.choose(root.selected);
                         }
                         key-pressed(event) => {
                             if event.text == Key.DownArrow {
-                                root.selected = min(root.results.length - 1, root.selected + 1);
+                                root.selected = min(root.total - 1, root.selected + 1);
                                 return accept;
                             }
                             if event.text == Key.UpArrow {
@@ -233,7 +257,7 @@ export component Launcher inherits Overlay {
                                 return accept;
                             }
                             if event.text == Key.PageDown {
-                                root.selected = min(root.results.length - 1, root.selected + 8);
+                                root.selected = min(root.total - 1, root.selected + 8);
                                 return accept;
                             }
                             if event.text == Key.PageUp {
@@ -272,7 +296,7 @@ export component Launcher inherits Overlay {
                         border-radius: 16px;
                         background: Style.tonal;
                         count := Text {
-                            text: root.results.length;
+                            text: root.total;
                             color: Style.on-tonal;
                             font-size: Style.font-small;
                             font-weight: 600;
@@ -325,13 +349,23 @@ export component Launcher inherits Overlay {
                     rows := VerticalLayout {
                         spacing: root.row-gap;
                         alignment: start;
+                        for item[i] in root.found: AppRow {
+                            height: root.row-height;
+                            icon: item.icon;
+                            glyph: item.glyph;
+                            icon-size: root.compact ? 24px : 32px;
+                            name: item.name;
+                            detail: item.comment;
+                            selected: i == root.selected;
+                            clicked => { root.choose(i); }
+                        }
                         for app[i] in root.results: AppRow {
                             height: root.row-height;
                             icon: app.icon;
                             icon-size: root.compact ? 24px : 32px;
                             name: app.name;
                             detail: app.generic-name != "" ? app.generic-name : app.comment;
-                            selected: i == root.selected;
+                            selected: i + root.found.length == root.selected;
                             pinned: root.is-pinned(app.id);
                             clicked => { root.launch(app.id); }
                             pin => {
@@ -344,7 +378,7 @@ export component Launcher inherits Overlay {
                         }
                     }
                 }
-                if root.results.length == 0: Text {
+                if root.total == 0: Text {
                     text: root.query != "" ? @tr("No applications match “{}”", root.query) : @tr("No applications in this category");
                     color: Style.muted;
                     horizontal-alignment: center;

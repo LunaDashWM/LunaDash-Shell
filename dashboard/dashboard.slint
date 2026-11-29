@@ -2,7 +2,8 @@
 // settings and style profiles); media, performance and notifications with the quick settings
 // beside them.
 
-import { Clock, System, Battery, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell } from "@slintlu";
+import { Clock, System, Battery, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell, Plugins } from "@slintlu";
+import { PluginDashTab } from "@plugins";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
@@ -859,6 +860,16 @@ export component Dashboard inherits Overlay {
                 selected: UI.dashboard-tab == i;
                 clicked => { UI.open-dashboard(i); }
             }
+            for plugin in Plugins.all: Tab {
+                property <bool> there: plugin.enabled && plugin.has-dash && plugin.problem == "";
+                visible: self.there;
+                horizontal-stretch: self.there ? 1 : 0;
+                max-width: self.there ? 100000px : 0px;
+                icon: "puzzle";
+                label: plugin.dash-title;
+                selected: UI.dashboard-tab == UI.plugin-tab && UI.dashboard-plugin == plugin.id;
+                clicked => { UI.open-dashboard-plugin(plugin.id); }
+            }
             IconButton { icon: "close"; size: 36px; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
         }
         if UI.dashboard-tab == 0: Reveal { vertical-stretch: 1; OverviewTab { } }
@@ -869,6 +880,13 @@ export component Dashboard inherits Overlay {
             if UI.dashboard-tab == 1: Reveal { horizontal-stretch: 3; MediaTab { shown: UI.overlay == "dashboard" && UI.on-active-screen; } }
             if UI.dashboard-tab == 2: Reveal { horizontal-stretch: 3; PerformanceTab { order <=> root.process-order; } }
             if UI.dashboard-tab == 3: Reveal { horizontal-stretch: 3; NotificationsTab { } }
+            if UI.dashboard-tab == UI.plugin-tab: Reveal {
+                horizontal-stretch: 3;
+                PluginDashTab {
+                    plugin: UI.dashboard-plugin;
+                    live: UI.overlay == "dashboard" && UI.on-active-screen;
+                }
+            }
             ControlsColumn { width: 300px; }
         }
     }

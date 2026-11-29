@@ -1,0 +1,3 @@
+#!/bin/sh
+# The daemon: runs while the plugin is enabled. This one only waits to be ended.
+while :; do sleep 3600; done

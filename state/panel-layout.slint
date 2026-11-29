@@ -7,7 +7,7 @@
 // bar shows `builtins`. Commands run through Shell.run, which starts the program with its
 // arguments and never hands the line to a shell.
 
-import { Store, Shared, Shell, Apps, Workspaces, Media, Tray } from "@slintlu";
+import { Store, Shared, Shell, Apps, Workspaces, Media, Tray, Plugins } from "@slintlu";
 import { UI } from "ui.slint";
 import { Prefs } from "prefs.slint";
 
@@ -26,6 +26,16 @@ export global PanelLayout {
 
     public pure function is-command(id: string) -> bool {
         id.starts-with("command-")
+    }
+    // A plugin's item is "plugin-" and the plugin's id, which has no hyphen.
+    public pure function is-plugin(id: string) -> bool {
+        id.starts-with("plugin-")
+    }
+    public pure function plugin-id(id: string) -> string {
+        root.is-plugin(id) ? id.replace-all("plugin-", "") : ""
+    }
+    public pure function plugin-runs(id: string) -> bool {
+        Plugins.all.length > 0 && Plugins.get(root.plugin-id(id)).enabled && Plugins.get(root.plugin-id(id)).has-widget
     }
     public pure function is-app(id: string) -> bool {
         id.starts-with("app-")
@@ -58,6 +68,7 @@ export global PanelLayout {
             : id == "media" ? !vertical && Media.available && (Media.player.title != "" || Media.player.identity != "")
             : id == "usage" ? !vertical
             : id == "tray" ? Tray.items.length > 0
+            : root.is-plugin(id) ? root.plugin-runs(id)
             : root.is-app(id) || root.is-command(id) || root.label(id) != ""
     }
 
@@ -98,6 +109,7 @@ export global PanelLayout {
             : id == "power" ? @tr("Power")
             : id == "spacer" ? @tr("Spacer")
             : id == "separator" ? @tr("Separator")
+            : root.is-plugin(id) ? (Plugins.all.length > 0 ? Plugins.get(root.plugin-id(id)).name : "")
             : root.is-app(id) ? (Apps.all.length >= 0 ? Apps.get(root.app-id(id)).name : "")
             : root.command-label(id) != "" ? root.command-label(id) : root.command(id)
     }
@@ -114,6 +126,7 @@ export global PanelLayout {
             : id == "widgets" ? @tr("Arranges the widgets on the desktop.")
             : id == "spacer" ? @tr("Empty space that grows, pushing the items after it to the end.")
             : id == "separator" ? @tr("A gap that splits the bar into separate islands.")
+            : root.is-plugin(id) ? (Plugins.all.length > 0 ? Plugins.get(root.plugin-id(id)).description : "")
             : root.is-app(id) ? @tr("Starts the application.")
             : root.command(id)
     }
@@ -132,6 +145,7 @@ export global PanelLayout {
             : id == "power" ? "power"
             : id == "spacer" ? "panel"
             : id == "separator" ? "minus"
+            : root.is-plugin(id) ? "puzzle"
             : root.is-app(id) ? "apps"
             : "terminal"
     }
@@ -189,6 +203,12 @@ export global PanelLayout {
     public function add(id: string) {
         root.begin-edit();
         Store.list-insert("panel-items", -1, id);
+    }
+    public pure function has(id: string) -> bool {
+        root.edited && Store.list-contains("panel-items", id, Store.revision)
+    }
+    public function take-out(id: string) {
+        Store.list-remove("panel-items", id);
     }
     // A fresh id for one of the user's items.
     function next-id(kind: string) -> string {

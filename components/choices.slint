@@ -1,0 +1,131 @@
+// What settings are laid out with, on the Settings pages and in plugins.
+
+import { Style } from "../style/style.slint";
+import { Icon } from "icon.slint";
+import { Card } from "controls.slint";
+
+export component Segmented inherits Rectangle {
+    in property <[string]> labels;
+    // One before each label; without, the selected one gets a check.
+    in property <[string]> icons;
+    in property <int> selected;
+    callback chosen(index: int);
+    height: 40px;
+    // An M3 Expressive connected button group: outer ends round, inner joins nearly square;
+    // the selected button turns fully round, filled, with a check, and a press squares it off.
+    HorizontalLayout {
+        spacing: 2px;
+        for label[i] in root.labels: button := Rectangle {
+            property <bool> on: i == root.selected;
+            property <length> round: touch.pressed ? 10px : self.height / 2;
+            property <length> join: touch.pressed ? 4px : 8px;
+            border-top-left-radius: i == 0 || self.on ? self.round : self.join;
+            border-bottom-left-radius: i == 0 || self.on ? self.round : self.join;
+            border-top-right-radius: i == root.labels.length - 1 || self.on ? self.round : self.join;
+            border-bottom-right-radius: i == root.labels.length - 1 || self.on ? self.round : self.join;
+            background: self.on ? Style.accent : Style.elevated;
+            animate background { duration: Style.motion-fast; }
+            animate border-top-left-radius, border-bottom-left-radius, border-top-right-radius, border-bottom-right-radius {
+                duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0);
+            }
+            min-width: self.preferred-width;
+            Rectangle {
+                border-top-left-radius: parent.border-top-left-radius;
+                border-bottom-left-radius: parent.border-bottom-left-radius;
+                border-top-right-radius: parent.border-top-right-radius;
+                border-bottom-right-radius: parent.border-bottom-right-radius;
+                background: (parent.on ? Style.accent-ink : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
+                animate background { duration: Style.motion-fast; }
+            }
+            HorizontalLayout {
+                padding-left: root.icons.length > 0 ? 12px : 16px;
+                padding-right: root.icons.length > 0 ? 14px : 16px;
+                spacing: 6px;
+                alignment: center;
+                if button.on || root.icons.length > 0: Icon {
+                    y: (parent.height - self.height) / 2;
+                    name: root.icons.length > 0 ? root.icons[i] : "check";
+                    width: 16px;
+                    height: 16px;
+                    color: button.on ? Style.accent-ink : Style.text;
+                }
+                Text {
+                    text: label;
+                    color: button.on ? Style.accent-ink : Style.text;
+                    font-size: Style.font-small;
+                    font-weight: button.on ? 600 : 500;
+                    vertical-alignment: center;
+                }
+            }
+            touch := TouchArea {
+                mouse-cursor: MouseCursor.pointer;
+                clicked => { root.chosen(i); }
+            }
+        }
+    }
+}
+
+export component Setting inherits Rectangle {
+    in property <string> title;
+    in property <string> description;
+    min-height: 58px;
+    HorizontalLayout {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        spacing: Style.spacing-md;
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 2px;
+            Text { text: root.title; color: Style.text; font-size: Style.font-size; }
+            if root.description != "": Text { text: root.description; color: Style.muted; font-size: Style.font-small; wrap: word-wrap; }
+        }
+        HorizontalLayout {
+            alignment: end;
+            VerticalLayout {
+                alignment: center;
+                @children
+            }
+        }
+    }
+}
+
+export component Divider inherits Rectangle {
+    height: 1px;
+    background: Style.hairline;
+}
+
+// A section's name after its icon on a blob.
+export component Heading inherits HorizontalLayout {
+    in property <string> icon;
+    in property <string> title;
+    spacing: 10px;
+    padding-left: 2px;
+    Rectangle {
+        width: 34px;
+        height: 30px;
+        border-radius: 11px * Style.corner-scale;
+        background: Style.tonal;
+        Icon { name: root.icon; width: 17px; height: 17px; color: Style.on-tonal; }
+    }
+    Text { text: root.title; color: Style.text; font-size: Style.font-size + 4px; font-weight: 500; vertical-alignment: center; overflow: elide; }
+}
+
+// A headed card of settings.
+export component Group inherits VerticalLayout {
+    in property <string> icon;
+    in property <string> title;
+    spacing: 10px;
+    padding-bottom: Style.spacing-xl;
+    if root.title != "": Heading { icon: root.icon; title: root.title; }
+    Card {
+        background: Style.surface.with-alpha(0.72);
+        VerticalLayout {
+            padding-left: Style.spacing-lg;
+            padding-right: Style.spacing-lg;
+            padding-top: 2px;
+            padding-bottom: 2px;
+            @children
+        }
+    }
+}

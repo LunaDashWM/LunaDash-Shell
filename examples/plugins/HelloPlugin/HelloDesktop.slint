@@ -1,0 +1,13 @@
+// The desktop widget: fills the place the user gives it.
+
+import { DesktopPluginComponent, Plugins } from "@slintlu";
+import { Style } from "@shell/plugins/api.slint";
+
+export component HelloDesktop inherits DesktopPluginComponent {
+    Text {
+        text: "Hello " + Plugins.get-string(root.plugin-id, "who", "world", Plugins.revision);
+        color: Style.accent;
+        font-size: min(root.height * 0.4, root.width * 0.12);
+        font-weight: 700;
+    }
+}
