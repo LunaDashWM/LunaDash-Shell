@@ -8,6 +8,7 @@ import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Workspaces, WindowI
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
+import { Brand } from "../state/brand.slint";
 import { UI } from "../state/ui.slint";
 import { Time } from "../state/time.slint";
 import { Apply } from "../state/apply.slint";
@@ -355,7 +356,7 @@ component LunaButton inherits Rectangle {
     Image {
         width: luna.pressed ? 20px : luna.has-hover ? 27px : 25px;
         height: self.width;
-        source: @image-url("../assets/luna-mark.svg");
+        source: Brand.launcher;
         image-fit: contain;
         // Tinted like the rest of the bar, so it follows the theme's colours.
         colorize: root.open ? Style.on-tonal : Style.accent;
@@ -1000,7 +1001,7 @@ component BarWindow inherits PanelWindow {
                 UI.toggle-overlay("launcher");
             }
         } else if Compositor.request == "settings" {
-            UI.open-settings(Compositor.request-argument == "" ? "appearance" : Compositor.request-argument);
+            UI.open-settings(Compositor.request-argument);
         } else if Compositor.request == "wallpaper-picker" {
             UI.toggle-overlay("wallpapers");
         } else if Compositor.request == "control-center" {

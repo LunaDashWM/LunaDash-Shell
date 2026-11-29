@@ -1,0 +1,23 @@
+// The running system's logo, and the mark on the launcher button. All are drawn in one colour,
+// for whoever shows them to tint.
+
+import { System } from "@slintlu";
+import { OsLogos, OsLogo } from "os-logos.slint";
+import { Prefs } from "prefs.slint";
+
+export global Brand {
+    // The running system, else the closest it is like ("arch" for an unknown child of Arch
+    // Linux), else Linux.
+    out property <OsLogo> system: OsLogos.all[
+        OsLogos.index(System.os-ids[0]) >= 0 ? OsLogos.index(System.os-ids[0])
+        : OsLogos.index(System.os-ids[1]) >= 0 ? OsLogos.index(System.os-ids[1])
+        : OsLogos.index(System.os-ids[2]) >= 0 ? OsLogos.index(System.os-ids[2])
+        : OsLogos.index("linux")];
+    out property <image> luna: @image-url("../assets/luna-mark.svg");
+    out property <image> launcher: Prefs.launcher-mark == "system" ? root.system.logo
+        : OsLogos.index(Prefs.launcher-mark) >= 0 ? OsLogos.all[OsLogos.index(Prefs.launcher-mark)].logo
+        : root.luna;
+    out property <string> launcher-name: Prefs.launcher-mark == "system" ? root.system.name
+        : OsLogos.index(Prefs.launcher-mark) >= 0 ? OsLogos.all[OsLogos.index(Prefs.launcher-mark)].name
+        : "LunaDash";
+}
