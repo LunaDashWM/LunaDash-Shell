@@ -1962,21 +1962,9 @@ export component Settings inherits Overlay {
                 Switch { on: Prefs.settings-advanced; toggled => { Store.set-bool("settings-advanced", !Prefs.settings-advanced); } }
             }
         }
-        // The spine.
         Rectangle {
-            width: 28px;
-            Rectangle { x: 0px; y: Style.spacing-xl; width: 1px; height: parent.height - 2 * Style.spacing-xl; background: Style.line; }
-            // Upright: the software renderer does not turn text.
-            VerticalLayout {
-                alignment: center;
-                spacing: 2px;
-                for glyph in ["L", "U", "N", "A", "D", "A", "S", "H", "·", "月", "夜", "の", "机", "·", "S", "L", "I", "N", "T", "L", "U"]: Text {
-                    text: glyph;
-                    color: Style.muted.with-alpha(0.7);
-                    font-size: Style.font-small - 2px;
-                    horizontal-alignment: center;
-                }
-            }
+            width: 1px;
+            Rectangle { y: Style.spacing-xl; height: parent.height - 2 * Style.spacing-xl; background: Style.line; }
         }
         ScrollArea {
             property <string> page: UI.settings-page;
