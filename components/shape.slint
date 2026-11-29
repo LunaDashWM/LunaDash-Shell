@@ -8,11 +8,15 @@ export component Drawer {
     in property <length> body-width: 300px;
     in property <length> body-height: 200px;
     in property <color> color: Style.sheet;
+    // While it slides or fades.
+    in property <bool> moving;
     width: root.body-width;
     height: root.body-height;
-    // Kept as a picture between changes, so sliding the card in and out redraws nothing inside.
+    // Kept as a picture while it moves, so sliding the card redraws nothing inside. Not at rest:
+    // Slint sizes the picture by the bounds of everything in it, which change by fractions of
+    // a pixel as something in it turns, and the whole card would shake with it.
     Rectangle {
-        cache-rendering-hint: true;
+        cache-rendering-hint: root.moving;
         background: root.color;
         border-radius: Style.panel-radius;
         drop-shadow-blur: 22px;

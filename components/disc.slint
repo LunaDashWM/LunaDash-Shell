@@ -1,5 +1,6 @@
-// A record: the cover art cut round as its label on a grooved disc, turning while `spinning`
-// and keeping its angle when paused. Give it the same width and height.
+// A record: the cover art cut round as its label on a grooved disc. It gathers speed when
+// `spinning` starts, runs down to a stop when it ends, and keeps its angle. Give it the same
+// width and height.
 
 import { Style } from "../style/style.slint";
 import { Icon } from "icon.slint";
@@ -12,14 +13,22 @@ export component Disc inherits Rectangle {
     // Degrees a second; a record at 33⅓ rpm turns 200, which is restless on screen.
     in property <float> speed: 45;
     // How often it turns a step: every frame where it is large, less often where it is small.
-    in property <duration> step: 16ms;
+    in property <duration> step: 8ms;
     property <float> angle;
+    // Its speed, 0 to 1 of `speed`: a turntable starts quickly and runs down slowly.
+    property <float> pace: root.spinning ? 1 : 0;
+    animate pace { duration: root.spinning ? 900ms : 2200ms; easing: root.spinning ? ease-out : cubic-bezier(0.2, 0.6, 0.35, 1.0); }
+    property <duration> turned-at;
     property <length> size: min(self.width, self.height);
 
+    // By the time that really passed, so a late step does not slow it.
     Timer {
         interval: root.step;
-        running: root.spinning;
-        triggered => { root.angle = Math.mod(root.angle + root.speed * self.interval / 1s, 360); }
+        running: root.spinning || root.pace > 0;
+        triggered => {
+            root.angle = Math.mod(root.angle + root.speed * root.pace * min(100ms, animation-tick() - root.turned-at) / 1s, 360);
+            root.turned-at = animation-tick();
+        }
     }
     Rectangle {
         x: (parent.width - self.width) / 2;

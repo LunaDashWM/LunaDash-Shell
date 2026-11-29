@@ -72,6 +72,7 @@ export component Overlay inherits PanelWindow {
             height: root.inner-height;
             Drawer {
                 color: root.edge == "center" ? Style.glass-strong : Style.sheet;
+                moving: root.drop-in ? root.drop > 0 && root.drop != 1 : root.entrance > 0 && root.entrance < 1;
                 body-width: root.body-width;
                 body-height: root.body-height;
                 opacity: root.drop-in ? 1 : root.entrance;

@@ -60,6 +60,7 @@ export component PanelPopup inherits PanelWindow {
                 : Style.bar-edge == "top" ? Style.edge-gap - (1 - root.entrance) * root.travel
                 : root.height - self.height - Style.edge-gap + (1 - root.entrance) * root.travel;
             opacity: root.entrance;
+            moving: root.entrance > 0 && root.entrance < 1;
             body-width: root.body-width;
             body-height: root.body-height;
             TouchArea { }
