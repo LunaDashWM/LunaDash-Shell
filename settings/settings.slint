@@ -2009,66 +2009,72 @@ export component Settings inherits Overlay {
                 }
             }
             search := TextField { placeholder: @tr("Search settings…"); }
-            nav := ScrollArea {
-                content-height: items.preferred-height;
-                content-width: self.width;
-                Rectangle {
-                    x: 0px;
-                    y: root.highlight-y;
-                    width: parent.width - 12px;
-                    height: 34px;
-                    border-radius: Look.corner(8px);
-                    background: Look.chosen;
-                    opacity: root.highlighted ? 1 : 0;
-                    animate opacity { duration: Style.motion-fast; }
-                    animate y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-                }
-                items := VerticalLayout {
-                    width: parent.width - 12px;
-                    for entry[i] in root.entries: row := VerticalLayout {
-                        // All those found, or those of every group unless advanced and hidden.
-                        property <bool> listed: (!entry.lunadash || Compositor.has-commands)
-                            && (root.query != "" ? entry.id != "" && Shell.matches(entry.label + " " + entry.terms, root.query)
-                                : !entry.advanced || Prefs.settings-advanced);
-                        property <bool> selected: self.listed && entry.id != "" && UI.settings-page == entry.id;
-                        init => { self.place(); }
-                        changed selected => { self.place(); }
-                        changed y => { self.place(); }
-                        property <length> view: nav.height;
-                        changed view => { self.place(); }
-                        function place() {
-                            if self.selected {
-                                root.highlighted = true;
-                                root.highlight-y = self.y;
-                                root.current = i;
-                                // Keeps it in view.
-                                nav.content-y = clamp(nav.content-y, min(0px, nav.height - self.y - self.height), -self.y);
-                            } else if i == root.current {
-                                root.highlighted = false;
+            // Fills what is left, however few there are.
+            Rectangle {
+                vertical-stretch: 1;
+                nav := ScrollArea {
+                    width: 100%;
+                    height: 100%;
+                    content-height: items.preferred-height;
+                    content-width: self.width;
+                    Rectangle {
+                        x: 0px;
+                        y: root.highlight-y;
+                        width: parent.width - 12px;
+                        height: 34px;
+                        border-radius: Look.corner(8px);
+                        background: Look.chosen;
+                        opacity: root.highlighted ? 1 : 0;
+                        animate opacity { duration: Style.motion-fast; }
+                        animate y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+                    }
+                    items := VerticalLayout {
+                        width: parent.width - 12px;
+                        for entry[i] in root.entries: row := VerticalLayout {
+                            // All those found, or those of every group unless advanced and hidden.
+                            property <bool> listed: (!entry.lunadash || Compositor.has-commands)
+                                && (root.query != "" ? entry.id != "" && Shell.matches(entry.label + " " + entry.terms, root.query)
+                                    : !entry.advanced || Prefs.settings-advanced);
+                            property <bool> selected: self.listed && entry.id != "" && UI.settings-page == entry.id;
+                            init => { self.place(); }
+                            changed selected => { self.place(); }
+                            changed y => { self.place(); }
+                            property <length> view: nav.height;
+                            changed view => { self.place(); }
+                            function place() {
+                                if self.selected {
+                                    root.highlighted = true;
+                                    root.highlight-y = self.y;
+                                    root.current = i;
+                                    // Keeps it in view.
+                                    nav.content-y = clamp(nav.content-y, min(0px, nav.height - self.y - self.height), -self.y);
+                                } else if i == root.current {
+                                    root.highlighted = false;
+                                }
                             }
-                        }
-                        if row.listed && entry.id == "": NavGroup { height: 40px; number: entry.kanji; label: entry.label; }
-                        if row.listed && entry.id != "": NavItem {
-                            height: 34px;
-                            label: entry.label;
-                            kanji: entry.kanji;
-                            selected: row.selected;
-                            clicked => {
-                                root.direction = root.current >= 0 && i < root.current ? -1 : 1;
-                                UI.open-settings(entry.id);
+                            if row.listed && entry.id == "": NavGroup { height: 40px; number: entry.kanji; label: entry.label; }
+                            if row.listed && entry.id != "": NavItem {
+                                height: 34px;
+                                label: entry.label;
+                                kanji: entry.kanji;
+                                selected: row.selected;
+                                clicked => {
+                                    root.direction = root.current >= 0 && i < root.current ? -1 : 1;
+                                    UI.open-settings(entry.id);
+                                }
                             }
                         }
                     }
-                }
-                // How far down the list is.
-                Rectangle {
-                    visible: nav.content-height > nav.height;
-                    x: parent.width - 3px;
-                    y: -nav.content-y + (nav.height - self.height) * (-nav.content-y / max(1px, nav.content-height - nav.height));
-                    width: 3px;
-                    height: nav.height * min(1, nav.height / max(1px, nav.content-height));
-                    border-radius: 1px;
-                    background: Style.text.with-alpha(0.3);
+                    // How far down the list is.
+                    Rectangle {
+                        visible: nav.content-height > nav.height;
+                        x: parent.width - 3px;
+                        y: -nav.content-y + (nav.height - self.height) * (-nav.content-y / max(1px, nav.content-height - nav.height));
+                        width: 3px;
+                        height: nav.height * min(1, nav.height / max(1px, nav.content-height));
+                        border-radius: 1px;
+                        background: Style.text.with-alpha(0.3);
+                    }
                 }
             }
             Rectangle { height: 1px; background: Look.line; }
@@ -2081,14 +2087,16 @@ export component Settings inherits Overlay {
         Rectangle {
             width: 28px;
             Rectangle { x: 0px; y: Style.spacing-xl; width: 1px; height: parent.height - 2 * Style.spacing-xl; background: Look.line; }
-            Text {
-                x: (parent.width - self.width) / 2 + 2px;
-                y: (parent.height - self.height) / 2;
-                text: "LUNADASH · SLINTLU " + Shell.version + " · " + @tr("KERNEL") + " " + System.kernel;
-                color: Style.muted.with-alpha(0.7);
-                font-size: Style.font-small - 2px;
-                letter-spacing: 3px;
-                transform-rotation: -90deg;
+            // Upright: the software renderer does not turn text.
+            VerticalLayout {
+                alignment: center;
+                spacing: 2px;
+                for glyph in ["L", "U", "N", "A", "D", "A", "S", "H", "·", "月", "夜", "の", "机", "·", "S", "L", "I", "N", "T", "L", "U"]: Text {
+                    text: glyph;
+                    color: Style.muted.with-alpha(0.7);
+                    font-size: Style.font-small - 2px;
+                    horizontal-alignment: center;
+                }
             }
         }
         ScrollArea {

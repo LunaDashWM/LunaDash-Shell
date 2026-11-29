@@ -343,28 +343,22 @@ export component ColourCard inherits Cell {
     in property <string> title: @tr("Colour");
     in property <string> description: root.selected < 0 ? @tr("The accent colour.") : @tr("A colour of its own.");
     in property <int> selected;
-    // A dot for a colour from the screen, and whether it is what is chosen.
-    in property <bool> pipette;
-    in property <bool> picked;
     callback chosen(index: int);
-    callback pick();
     VerticalLayout {
         padding: Style.spacing-md;
         spacing: Style.spacing-md;
         CardHead { icon: root.icon; title: root.title; description: root.description; }
         dots := Rectangle {
             property <length> size: 30px;
-            property <int> before: root.pipette ? 2 : 1;
-            property <length> step: (self.width - self.size) / (self.before + Style.accents.length - 1);
+            property <length> step: (self.width - self.size) / Style.accents.length;
             height: 40px;
-            ColourDot { x: 0px; width: dots.size; height: dots.size; icon: "shapes"; selected: root.selected < 0 && !root.picked; clicked => { root.chosen(-1); } }
-            if root.pipette: ColourDot { x: dots.step; width: dots.size; height: dots.size; icon: "pipette"; selected: root.picked; clicked => { root.pick(); } }
+            ColourDot { x: 0px; width: dots.size; height: dots.size; icon: "shapes"; selected: root.selected < 0; clicked => { root.chosen(-1); } }
             for colour[i] in Style.accents: ColourDot {
-                x: (dots.before + i) * dots.step;
+                x: (i + 1) * dots.step;
                 width: dots.size;
                 height: dots.size;
                 colour: colour;
-                selected: !root.picked && i == root.selected;
+                selected: i == root.selected;
                 clicked => { root.chosen(i); }
             }
         }

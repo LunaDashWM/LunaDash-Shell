@@ -1693,12 +1693,8 @@ msgstr ""
 msgid "Search settings…"
 msgstr ""
 
-#: settings/settings.slint:2076
+#: settings/settings.slint:2082
 msgid "Advanced"
-msgstr ""
-
-#: settings/settings.slint:2087
-msgid "KERNEL"
 msgstr ""
 
 #: state/desktop-menu.slint:47 state/panel-layout.slint:98

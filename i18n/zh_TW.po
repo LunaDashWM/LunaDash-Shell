@@ -1639,7 +1639,7 @@ msgstr "帳號"
 
 #: settings/settings.slint:1958
 msgid "LOOK"
-msgstr "外觀"
+msgstr "樣貌"
 
 #: settings/settings.slint:1961 state/panel-layout.slint:107
 msgid "Desktop widgets"
@@ -1693,13 +1693,9 @@ msgstr "設定"
 msgid "Search settings…"
 msgstr "搜尋設定…"
 
-#: settings/settings.slint:2076
+#: settings/settings.slint:2082
 msgid "Advanced"
 msgstr "進階"
-
-#: settings/settings.slint:2087
-msgid "KERNEL"
-msgstr "核心"
 
 #: state/desktop-menu.slint:47 state/panel-layout.slint:98
 msgid "Applications"
