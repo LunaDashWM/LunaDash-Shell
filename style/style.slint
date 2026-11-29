@@ -30,11 +30,13 @@ export global Style {
     property <bool> wallpaper-colours: Compositor.has-commands
         && Compositor.preference-bool("wallpaperColors", true, Compositor.preferences-revision);
     property <color> from-wallpaper: Files.accent(Compositor.wallpaper-poster != "" ? Compositor.wallpaper-poster : Compositor.wallpaper, Files.revision);
-    property <color> picked: Prefs.accent >= 0 && Prefs.accent < root.accents.length ? root.accents[Prefs.accent]
+    property <bool> own-accent: Prefs.accent < 0 && Prefs.accent-picked == "";
+    property <color> picked: Prefs.accent-picked != "" ? Theme.color(Prefs.accent-picked)
+        : Prefs.accent >= 0 && Prefs.accent < root.accents.length ? root.accents[Prefs.accent]
         : !root.wallpaper-colours ? Theme.accent
         : root.from-wallpaper != transparent ? root.from-wallpaper
         : Compositor.preference-color("accent", Theme.accent, Compositor.preferences-revision);
-    out property <color> accent: Prefs.accent < 0 && !root.wallpaper-colours ? Theme.accent
+    out property <color> accent: root.own-accent && !root.wallpaper-colours ? Theme.accent
         : Theme.dark ? root.picked : root.picked.darker(0.45);
     // On top of the primary colour.
     out property <color> accent-ink: Theme.dark ? root.accent.mix(#000000, 0.28) : #ffffff;

@@ -34,7 +34,9 @@ export global Profiles {
             Compositor.set-preference-string("themeMode", Prefs.theme-mode);
             Compositor.set-preference-bool("animations", Prefs.animations);
         }
-        if Prefs.accent >= 0 {
+        if Prefs.accent-picked != "" {
+            Apply.use-picked-accent(Prefs.accent-picked);
+        } else if Prefs.accent >= 0 {
             Apply.set-accent(Prefs.accent);
         }
         if Wallpapers.managed && Prefs.wallpaper != "" {

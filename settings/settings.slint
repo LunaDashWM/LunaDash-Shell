@@ -336,8 +336,8 @@ component QuickPage inherits VerticalLayout {
                 mouse-cursor: MouseCursor.pointer;
                 clicked => { UI.open-overlay(Wallpapers.managed ? "wallpapers" : "gallery"); }
             }
-            // Takes the colours from it.
-            if Compositor.has-commands: Rectangle {
+            // Picks an accent from it, or from anything else on the screen.
+            Rectangle {
                 x: parent.width - self.width - 12px;
                 y: parent.height - self.height - 12px;
                 width: 56px;
@@ -349,7 +349,7 @@ component QuickPage inherits VerticalLayout {
                 Icon { name: "pipette"; width: 24px; height: 24px; color: Style.on-tonal; }
                 pick := TouchArea {
                     mouse-cursor: MouseCursor.pointer;
-                    clicked => { Apply.set-wallpaper-colours(true); }
+                    clicked => { UI.open-overlay("eyedropper"); }
                 }
             }
         }
@@ -362,17 +362,34 @@ component QuickPage inherits VerticalLayout {
                 ChoiceTile { centred: true; icon: "sun"; label: @tr("Light"); selected: !Theme.dark; clicked => { Apply.set-theme-mode("light"); } }
                 ChoiceTile { centred: true; icon: "moon"; label: @tr("Dark"); selected: Theme.dark; clicked => { Apply.set-theme-mode("dark"); } }
             }
-            // The palette's own accent, or the wallpaper's, then the accents to pick from.
+            // The palette's own accent or the wallpaper's, the eyedropper, then the colours picked
+            // last; presets stand in until there are enough of those.
             for row in 3: HorizontalLayout {
                 spacing: 5px;
                 for column in 3: ChoiceTile {
-                    property <int> accent: row * 3 + column - 1;
+                    property <int> place: row * 3 + column - 2;
+                    property <string> picked: self.place >= 0 ? Prefs.accent-picks[self.place] : "";
+                    property <int> preset: self.place < 0 || self.picked != "" ? -1 : self.place - Prefs.accent-picks.length;
                     width: (348px - 10px) / 3;
-                    icon: self.accent < 0 ? "shapes" : "";
-                    swatch: Style.accents[self.accent];
-                    label: self.accent < 0 ? @tr("Auto") : [@tr("Sky"), @tr("Lavender"), @tr("Rose"), @tr("Teal"), @tr("Green"), @tr("Sand"), @tr("Peach"), @tr("Silver")][self.accent];
-                    selected: Prefs.accent == self.accent;
-                    clicked => { Apply.set-accent(self.accent); }
+                    icon: self.place == -2 ? "shapes" : self.place == -1 ? "pipette" : "";
+                    swatch: self.picked != "" ? Theme.color(self.picked) : Style.accents[self.preset];
+                    label: self.place == -2 ? @tr("Auto") : self.place == -1 ? @tr("Pick a colour") : self.picked != "" ? self.picked
+                        : [@tr("Sky"), @tr("Lavender"), @tr("Rose"), @tr("Teal"), @tr("Green"), @tr("Sand"), @tr("Peach")][self.preset];
+                    selected: self.place == -2 ? Prefs.accent < 0 && Prefs.accent-picked == ""
+                        : self.place == -1 ? false
+                        : self.picked != "" ? Prefs.accent-picked == self.picked
+                        : Prefs.accent-picked == "" && Prefs.accent == self.preset;
+                    clicked => {
+                        if self.place == -2 {
+                            Apply.set-accent(-1);
+                        } else if self.place == -1 {
+                            UI.open-overlay("eyedropper");
+                        } else if self.picked != "" {
+                            Apply.use-picked-accent(self.picked);
+                        } else {
+                            Apply.set-accent(self.preset);
+                        }
+                    }
                 }
             }
         }
@@ -468,10 +485,11 @@ component AppearancePage inherits Page {
         Divider { }
         Setting {
             title: @tr("Accent colour");
-            description: Prefs.accent < 0 ? @tr("The palette's own accent.") : @tr("Used by the shell and, on LunaDash, the whole desktop.");
+            description: Prefs.accent < 0 && Prefs.accent-picked == "" ? @tr("The palette's own accent.") : @tr("Used by the shell and, on LunaDash, the whole desktop.");
             HorizontalLayout {
                 spacing: Style.spacing-sm;
-                Swatches { colors: Style.accents; selected: Prefs.accent; chosen(i) => { Apply.set-accent(i); } }
+                IconButton { icon: "pipette"; size: 28px; y: (parent.height - self.height) / 2; active: Prefs.accent-picked != ""; clicked => { UI.open-overlay("eyedropper"); } }
+                Swatches { colors: Style.accents; selected: Prefs.accent-picked != "" ? -1 : Prefs.accent; chosen(i) => { Apply.set-accent(i); } }
                 IconButton { icon: "reboot"; size: 28px; y: (parent.height - self.height) / 2; clicked => { Apply.set-accent(-1); } }
             }
         }
