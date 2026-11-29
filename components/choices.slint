@@ -8,6 +8,8 @@ export component Segmented inherits Rectangle {
     in property <[string]> labels;
     // One before each label; without, the selected one gets a check.
     in property <[string]> icons;
+    // Equally wide buttons that take all the width there is.
+    in property <bool> fill;
     in property <int> selected;
     callback chosen(index: int);
     height: 40px;
@@ -28,7 +30,9 @@ export component Segmented inherits Rectangle {
             animate border-top-left-radius, border-bottom-left-radius, border-top-right-radius, border-bottom-right-radius {
                 duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0);
             }
-            min-width: self.preferred-width;
+            min-width: root.fill ? 0px : self.preferred-width;
+            preferred-width: root.fill ? 0px : row.preferred-width;
+            horizontal-stretch: 1;
             Rectangle {
                 border-top-left-radius: parent.border-top-left-radius;
                 border-bottom-left-radius: parent.border-bottom-left-radius;
@@ -37,7 +41,7 @@ export component Segmented inherits Rectangle {
                 background: (parent.on ? Style.accent-ink : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
                 animate background { duration: Style.motion-fast; }
             }
-            HorizontalLayout {
+            row := HorizontalLayout {
                 padding-left: root.icons.length > 0 ? 12px : 16px;
                 padding-right: root.icons.length > 0 ? 14px : 16px;
                 spacing: 6px;

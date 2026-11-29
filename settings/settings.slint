@@ -153,23 +153,42 @@ component QuickSwitch inherits HorizontalLayout {
     }
 }
 
-// A choice under its icon and name.
+// A choice over the whole width of its card, under its icon, its name and what is chosen.
 component QuickChoice inherits Rectangle {
     in property <string> icon;
     in property <string> label;
-    border-radius: Style.radius-medium + 2px;
-    background: Style.surface.with-alpha(0.55);
+    in property <[string]> labels;
+    in property <[string]> icons;
+    in property <int> selected;
+    callback chosen(index: int);
+    border-radius: Style.radius-medium + 6px;
+    background: Style.surface.with-alpha(0.72);
     VerticalLayout {
         padding: Style.spacing-md;
-        spacing: 10px;
+        spacing: Style.spacing-md;
         HorizontalLayout {
-            spacing: 9px;
-            Icon { y: (parent.height - self.height) / 2; name: root.icon; width: 17px; height: 17px; color: Style.text; }
-            Text { text: root.label; color: Style.text; vertical-alignment: center; overflow: elide; }
+            spacing: Style.spacing-md;
+            Rectangle {
+                width: 38px;
+                height: 38px;
+                border-radius: 13px * Style.corner-scale;
+                background: Style.tonal;
+                Icon { name: root.icon; width: 19px; height: 19px; color: Style.on-tonal; }
+            }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                spacing: 1px;
+                Text { text: root.label; color: Style.text; font-weight: 600; overflow: elide; }
+                Text { text: root.labels[root.selected]; color: Style.muted; font-size: Style.font-small; overflow: elide; }
+            }
         }
-        HorizontalLayout {
-            alignment: center;
-            @children
+        Segmented {
+            fill: true;
+            labels: root.labels;
+            icons: root.icons;
+            selected: root.selected;
+            chosen(i) => { root.chosen(i); }
         }
     }
 }
@@ -314,21 +333,23 @@ component QuickPage inherits VerticalLayout {
                 width: root.half;
                 icon: "panel";
                 label: @tr("Bar position");
-                Segmented {
-                    labels: [@tr("Top"), @tr("Left"), @tr("Bottom"), @tr("Right")];
-                    icons: ["arrow-up", "arrow-left", "arrow-down", "arrow-right"];
-                    selected: Style.bar-edge == "left" ? 1 : Style.bar-edge == "bottom" ? 2 : Style.bar-edge == "right" ? 3 : 0;
-                    chosen(i) => { Store.set-string("bar-position", ["top", "left", "bottom", "right"][i]); }
-                }
+                labels: [@tr("Top"), @tr("Left"), @tr("Bottom"), @tr("Right")];
+                icons: ["arrow-up", "arrow-left", "arrow-down", "arrow-right"];
+                selected: Style.bar-edge == "left" ? 1 : Style.bar-edge == "bottom" ? 2 : Style.bar-edge == "right" ? 3 : 0;
+                chosen(i) => { Store.set-string("bar-position", ["top", "left", "bottom", "right"][i]); }
             }
             QuickChoice {
                 width: root.half;
-                icon: "shapes";
-                label: @tr("Corners");
-                Segmented {
-                    labels: [@tr("Compact"), @tr("Default"), @tr("Round")];
-                    selected: Prefs.corners == "compact" ? 0 : Prefs.corners == "round" ? 2 : 1;
-                    chosen(i) => { Store.set-string("corners", ["compact", "default", "round"][i]); }
+                icon: "music";
+                label: @tr("Audio lines on the desktop");
+                labels: [@tr("Off"), @tr("Bottom"), @tr("Top")];
+                icons: ["close", "arrow-down", "arrow-up"];
+                selected: !Prefs.spectrum ? 0 : Prefs.spectrum-edge == "top" ? 2 : 1;
+                chosen(i) => {
+                    Store.set-bool("spectrum", i > 0);
+                    if i > 0 {
+                        Store.set-string("spectrum-edge", i == 2 ? "top" : "bottom");
+                    }
                 }
             }
         }
@@ -338,28 +359,38 @@ component QuickPage inherits VerticalLayout {
                 width: root.half;
                 icon: "cpu";
                 label: @tr("Processor and memory");
-                Segmented {
-                    labels: [@tr("Together"), @tr("Apart")];
-                    icons: ["minus", "grid"];
-                    selected: Prefs.usage-layout == "apart" ? 1 : 0;
-                    chosen(i) => { Store.set-string("bar-usage-layout", ["together", "apart"][i]); }
-                }
+                labels: [@tr("Together"), @tr("Apart")];
+                icons: ["minus", "grid"];
+                selected: Prefs.usage-layout == "apart" ? 1 : 0;
+                chosen(i) => { Store.set-string("bar-usage-layout", ["together", "apart"][i]); }
             }
             QuickChoice {
                 width: root.half;
-                icon: "music";
-                label: @tr("Audio lines on the desktop");
-                Segmented {
-                    labels: [@tr("Off"), @tr("Bottom"), @tr("Top")];
-                    icons: ["close", "arrow-down", "arrow-up"];
-                    selected: !Prefs.spectrum ? 0 : Prefs.spectrum-edge == "top" ? 2 : 1;
-                    chosen(i) => {
-                        Store.set-bool("spectrum", i > 0);
-                        if i > 0 {
-                            Store.set-string("spectrum-edge", i == 2 ? "top" : "bottom");
-                        }
-                    }
-                }
+                icon: "clock";
+                label: @tr("Clock");
+                labels: [@tr("Together"), @tr("Apart")];
+                icons: ["minus", "grid"];
+                selected: Prefs.clock-layout == "apart" ? 1 : 0;
+                chosen(i) => { Store.set-string("clock-layout", ["together", "apart"][i]); }
+            }
+        }
+        HorizontalLayout {
+            spacing: Style.spacing-md;
+            QuickChoice {
+                width: root.half;
+                icon: "shapes";
+                label: @tr("Corners");
+                labels: [@tr("Compact"), @tr("Default"), @tr("Round")];
+                selected: Prefs.corners == "compact" ? 0 : Prefs.corners == "round" ? 2 : 1;
+                chosen(i) => { Store.set-string("corners", ["compact", "default", "round"][i]); }
+            }
+            QuickChoice {
+                width: root.half;
+                icon: "workspace";
+                label: @tr("Workspace indicator");
+                labels: [@tr("Dots"), @tr("Numbers")];
+                selected: Prefs.workspace-style == "numbers" ? 1 : 0;
+                chosen(i) => { Store.set-string("workspace-style", i == 1 ? "numbers" : "dots"); }
             }
         }
     }
@@ -2323,7 +2354,7 @@ export component Settings inherits Overlay {
     name: "settings";
     namespace: "lunadash-settings";
     content-width: 1120px;
-    content-height: 760px;
+    content-height: 840px;
     drop-in: true;
 
     property <[{id: string, icon: string, label: string, lunadash: bool}]> pages: [
