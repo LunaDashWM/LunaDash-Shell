@@ -14,6 +14,7 @@ import { Icon } from "../components/icon.slint";
 import { Card, QuickToggle, Slider, IconButton, TextButton, IconBlob, Reveal, StateLayer } from "../components/controls.slint";
 import { Heading } from "../components/choices.slint";
 import { Cookie, MonthView } from "../components/calendar.slint";
+import { Ring } from "../components/ring.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
 import { Disc } from "../components/disc.slint";
@@ -60,29 +61,6 @@ component Bar inherits Rectangle {
         border-radius: 4px;
         background: root.ratio > 0.85 ? Style.danger : Style.accent;
         animate width { duration: Style.motion; }
-    }
-}
-
-// A ring that fills clockwise from the top, like M3's circular progress.
-component Ring inherits Rectangle {
-    in property <float> value;
-    in property <length> thickness: 6px;
-    in property <color> tint: Style.accent;
-    property <float> v: clamp(root.value, 0, 0.999);
-    Path {
-        viewbox-width: 100;
-        viewbox-height: 100;
-        stroke: Style.elevated;
-        stroke-width: root.thickness;
-        commands: "M 50 6 A 44 44 0 1 1 49.99 6";
-    }
-    if root.v > 0.005: Path {
-        viewbox-width: 100;
-        viewbox-height: 100;
-        stroke: root.tint;
-        stroke-width: root.thickness;
-        stroke-line-cap: round;
-        commands: "M 50 6 A 44 44 0 " + (root.v > 0.5 ? "1" : "0") + " 1 " + (50 + 44 * sin(root.v * 360deg)) + " " + (50 - 44 * cos(root.v * 360deg));
     }
 }
 

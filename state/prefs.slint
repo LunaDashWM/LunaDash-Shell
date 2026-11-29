@@ -80,6 +80,9 @@ export global Prefs {
     // A font family for the whole shell; "" uses theme.json's, else the desktop's.
     out property <string> font-family: Store.get-string("font-family", "", Store.revision);
 
+    // Lists every section of Settings.
+    out property <bool> settings-advanced: Store.get-bool("settings-advanced", true, Store.revision);
+
     // Notifications
     out property <bool> toasts: Store.get-bool("toasts", true, Store.revision);
     out property <int> toast-seconds: Store.get-number("toast-seconds", 5, Store.revision);
@@ -93,6 +96,8 @@ export global Prefs {
     // Session
     out property <string> language: Store.get-string("language", "", Store.revision);
     out property <int> lock-after-minutes: Store.get-number("lock-after-minutes", 10, Store.revision);
+    // Where the weather on the lock screen is for; "" for none, and then nothing is asked.
+    out property <string> weather-place: Store.get-string("weather-place", "", Store.revision);
     out property <bool> lock-before-sleep: Store.get-bool("lock-before-sleep", true, Store.revision);
     out property <bool> welcome-done: Store.get-bool("welcome-done", false, Store.revision);
 }

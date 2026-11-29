@@ -1,0 +1,19 @@
+// Weather in words and icons.
+
+export global Sky {
+    // `kind` as in SlintLu's Weather.
+    public pure function icon(kind: string, daylight: bool) -> string {
+        kind == "clear" ? (daylight ? "sun" : "moon")
+            : kind == "partly-cloudy" ? (daylight ? "cloud-sun" : "cloud-moon")
+            : kind == "cloudy" ? "cloud" : kind
+    }
+    public pure function label(kind: string) -> string {
+        kind == "clear" ? @tr("Clear sky")
+            : kind == "partly-cloudy" ? @tr("Partly cloudy")
+            : kind == "cloudy" ? @tr("Overcast")
+            : kind == "fog" ? @tr("Fog")
+            : kind == "rain" ? @tr("Rain")
+            : kind == "snow" ? @tr("Snow")
+            : @tr("Thunderstorm")
+    }
+}

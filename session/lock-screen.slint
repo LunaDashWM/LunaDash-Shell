@@ -1,17 +1,226 @@
-// The lock screen, shown on every screen while the session is locked.
+// The lock screen, shown on every screen while the session is locked: the clock and the
+// password in the middle, with the weather, the machine and what is playing on the left, and
+// gauges and who sent notifications on the right. It unfolds from a padlock, and folds back
+// into it before the session unlocks (see LockCurtain for what happens around it).
 
-import { LockWindow, Session, Battery, Media, Notifications } from "@slintlu";
+import { LockWindow, Session, Battery, Media, Notifications, System, Compositor, Clock, Weather, Workspaces } from "@slintlu";
 import { Style } from "../style/style.slint";
+import { Prefs } from "../state/prefs.slint";
 import { Time } from "../state/time.slint";
+import { Sky } from "../state/sky.slint";
 import { Icon } from "../components/icon.slint";
-import { IconButton } from "../components/controls.slint";
-import { Wallpapers } from "../wallpaper/wallpaper.slint";
+import { Picture } from "../components/picture.slint";
+import { Ring } from "../components/ring.slint";
+import { IconBlob, IconButton, StateLayer } from "../components/controls.slint";
+import { Backdrop } from "backdrop.slint";
+
+component Panel inherits Rectangle {
+    border-radius: Style.radius-large;
+    background: Style.base.with-alpha(0.62);
+    border-width: 1px;
+    border-color: Style.text.with-alpha(0.08);
+}
+
+component Line inherits Rectangle {
+    height: 1px;
+    background: Style.text.with-alpha(0.1);
+}
+
+// A section's name after its icon.
+component Title inherits HorizontalLayout {
+    in property <string> icon;
+    in property <string> text;
+    spacing: 8px;
+    Icon { y: (parent.height - self.height) / 2; name: root.icon; width: 15px; height: 15px; color: Style.muted; }
+    Text { horizontal-stretch: 1; text: root.text; color: Style.text; font-family: Style.font-mono; vertical-alignment: center; overflow: elide; }
+    @children
+}
+
+component WeatherSection inherits VerticalLayout {
+    spacing: Style.spacing-md;
+    Title {
+        icon: Sky.icon(Weather.kind, Weather.daylight);
+        text: Weather.place;
+        Text { text: Math.round(Weather.temperature) + "°C"; color: Style.accent; font-size: 22px; font-weight: 800; }
+    }
+    HorizontalLayout {
+        alignment: space-between;
+        Title { icon: Sky.icon(Weather.kind, Weather.daylight); text: Sky.label(Weather.kind); }
+        Title { icon: "droplet"; text: @tr("{}% humidity", Math.round(Weather.humidity)); }
+    }
+    days := Rectangle {
+        height: 66px;
+        // The days after today, which is above.
+        for day[i] in Weather.days: VerticalLayout {
+            visible: i > 0;
+            x: (i - 1) * self.width;
+            width: days.width / max(1, Weather.days.length - 1);
+            spacing: 5px;
+            Icon { x: (parent.width - self.width) / 2; name: Sky.icon(day.kind, true); width: 20px; height: 20px; color: Style.muted; }
+            Text { text: Math.round(day.high) + "°"; color: Style.text; font-family: Style.font-mono; horizontal-alignment: center; }
+            Text { text: Clock.format-date(day.year, day.month, day.day, "%a"); color: Style.muted; font-size: Style.font-small; horizontal-alignment: center; }
+        }
+    }
+}
+
+// The machine, as a fetch script prints it.
+component FetchSection inherits VerticalLayout {
+    spacing: 9px;
+    Title { icon: "chevron-right"; text: "systemfetch"; }
+    for line in [
+        { name: "OS", value: System.os },
+        { name: "KER", value: System.kernel },
+        { name: "WM", value: Compositor.name },
+        { name: "USR", value: Session.user },
+        { name: "UP", value: System.uptime },
+        { name: "BAT", value: Battery.available ? (Battery.charging ? "+ " : "") + Math.round(Battery.level * 100) + "%" : "" },
+    ]: HorizontalLayout {
+        visible: line.value != "";
+        height: line.value != "" ? self.preferred-height : 0px;
+        Text { width: 42px; text: line.name; color: Style.accent; font-family: Style.font-mono; font-weight: 700; }
+        Text { horizontal-stretch: 1; text: line.value; color: Style.text; font-family: Style.font-mono; overflow: elide; }
+    }
+}
+
+component MediaSection inherits VerticalLayout {
+    spacing: Style.spacing-md;
+    Title { icon: "music"; text: @tr("Now playing"); }
+    if Media.player.bus-name == "": Text {
+        text: @tr("No media");
+        color: Style.accent;
+        font-family: Style.font-mono;
+        font-size: Style.font-title;
+        horizontal-alignment: center;
+    }
+    if Media.player.bus-name != "": HorizontalLayout {
+        spacing: Style.spacing-md;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 52px;
+                height: 52px;
+                border-radius: 14px * Style.corner-scale;
+                background: Style.tonal;
+                cover := Picture { path: Media.player.art-path; radii: [parent.border-radius, parent.border-radius, parent.border-radius, parent.border-radius]; }
+                if !cover.loaded: Icon { name: "music"; width: 24px; height: 24px; color: Style.on-tonal; }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            Text { text: Media.player.title; color: Style.text; font-weight: 600; overflow: elide; }
+            Text { text: Media.player.artist; color: Style.muted; font-size: Style.font-small; overflow: elide; }
+        }
+        IconButton { y: (parent.height - self.height) / 2; icon: Media.player.playing ? "pause" : "play"; size: 38px; tonal: true; clicked => { Media.play-pause(); } }
+        IconButton { y: (parent.height - self.height) / 2; icon: "next"; size: 34px; clicked => { Media.next(); } }
+    }
+}
+
+component Gauge inherits Rectangle {
+    in property <string> icon;
+    in property <float> value;
+    horizontal-stretch: 1;
+    vertical-stretch: 1;
+    border-radius: 22px * Style.corner-scale;
+    background: Style.text.with-alpha(0.06);
+    Ring {
+        width: min(parent.width, parent.height) - 36px;
+        height: self.width;
+        thickness: 7px;
+        track: Style.text.with-alpha(0.08);
+        value: root.value;
+        animate value { duration: Style.motion-slow; easing: ease-out; }
+    }
+    Icon { name: root.icon; width: 26px; height: 26px; color: Style.accent; }
+}
+
+component GaugesSection inherits VerticalLayout {
+    spacing: Style.spacing-md;
+    Title { icon: "cpu"; text: @tr("System"); }
+    HorizontalLayout {
+        spacing: Style.spacing-sm;
+        Gauge { icon: "cpu"; value: System.cpu; }
+        Gauge { icon: "thermometer"; value: System.temperature / 100; }
+    }
+    HorizontalLayout {
+        spacing: Style.spacing-sm;
+        Gauge { icon: "memory"; value: System.memory; }
+        Gauge { icon: "disk"; value: System.disk; }
+    }
+}
+
+// Who sent notifications and when; what they say is nobody else's business.
+component NotificationsSection inherits VerticalLayout {
+    spacing: Style.spacing-sm;
+    Title { icon: "bell"; text: @tr("{} notifications", Notifications.count); }
+    if Notifications.count == 0: VerticalLayout {
+        vertical-stretch: 1;
+        alignment: center;
+        spacing: Style.spacing-sm;
+        Icon { x: (parent.width - self.width) / 2; name: "coffee"; width: 36px; height: 36px; color: Style.muted.with-alpha(0.6); }
+        Text { text: @tr("You're all caught up"); color: Style.muted; horizontal-alignment: center; }
+    }
+    for n[i] in Notifications.history: VerticalLayout {
+        // As many as there is room for.
+        if i < 3: HorizontalLayout {
+            spacing: Style.spacing-sm;
+            IconBlob { icon: "bell"; image: n.icon; size: 32px; }
+            Text { horizontal-stretch: 1; text: n.app-name; color: Style.text; vertical-alignment: center; overflow: elide; }
+            Text { text: n.time; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; }
+        }
+    }
+    Rectangle { vertical-stretch: 1; }
+}
+
+// A character of the password, which pops in.
+component Dot inherits Rectangle {
+    property <float> size: 0;
+    init => { self.size = 1; }
+    animate size { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+    width: 14px;
+    Rectangle {
+        width: 11px * root.size;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Style.text;
+    }
+}
 
 export component LockScreen inherits LockWindow {
     default-font-family: Style.font;
     property <bool> locked: Session.locked;
     property <string> message: Session.message;
+    property <bool> checking: Session.authenticating;
     property <length> shake;
+
+    // The padlock pops up, the cards unfold from it, and what is on them comes in; the other
+    // way round, and quicker, once the password was right.
+    property <bool> open;
+    property <float> padlock: root.open ? 1 : 0;
+    property <float> unfolded: root.open ? 1 : 0;
+    property <float> content: root.open ? 1 : 0;
+    animate padlock {
+        duration: root.open ? Style.motion-slow : Style.motion-fast;
+        delay: root.open ? 0ms : Style.lock-exit - Style.motion-fast;
+        easing: root.open ? cubic-bezier(0.38, 1.21, 0.22, 1.0) : ease-in;
+    }
+    animate unfolded {
+        duration: root.open ? Style.motion-slow : Style.motion;
+        delay: root.open ? Style.motion : Style.motion-fast / 2;
+        easing: root.open ? cubic-bezier(0.38, 1.21, 0.22, 1.0) : ease-in-out;
+    }
+    animate content {
+        duration: root.open ? Style.motion : Style.motion-fast;
+        delay: root.open ? Style.motion-slow + Style.motion-fast : 0ms;
+        easing: ease-out;
+    }
+    property <bool> unlocking: Session.unlocking;
+    changed unlocking => {
+        // Never left there: the session may be locked again before it has unlocked.
+        password.text = "";
+        root.open = !self.unlocking;
+        if root.open { password.focus(); }
+    }
 
     changed locked => {
         password.text = "";
@@ -20,12 +229,27 @@ export component LockScreen inherits LockWindow {
     changed message => {
         if self.message != "" {
             password.text = "";
-            shake-anim.running = true;
+            shaking.running = true;
         }
     }
     init => { password.focus(); }
+    // Opens once it is there: what a property starts with is not animated.
+    property <bool> opened;
+    Timer {
+        interval: 20ms;
+        running: !root.opened;
+        triggered => {
+            root.opened = true;
+            root.open = true;
+        }
+    }
+    function submit() {
+        if password.text != "" && !root.checking {
+            Session.authenticate(password.text);
+        }
+    }
 
-    shake-anim := Timer {
+    shaking := Timer {
         interval: 40ms;
         running: false;
         property <int> step;
@@ -40,121 +264,204 @@ export component LockScreen inherits LockWindow {
         }
     }
 
-    Image {
-        width: parent.width;
-        height: parent.height;
-        source: Wallpapers.current();
-        image-fit: cover;
-    }
-    Rectangle { background: #000000a0; }
+    // The middle card, and one on either side where there is room.
+    property <length> card-width: min(400px, root.width - 40px);
+    property <length> card-height: min(620px, root.height - 80px);
+    property <length> side-width: min(320px, (root.width - root.card-width) / 2 - 60px);
+    property <length> side-height: root.card-height - 40px;
+    property <bool> sides: root.side-width >= 240px;
+    property <length> gap: 24px;
+    // The side cards come out from behind the middle one.
+    property <length> side-travel: (1 - root.unfolded) * (root.side-width + root.gap) * 0.6;
 
-    VerticalLayout {
-        y: parent.height * 0.14;
-        height: self.preferred-height;
-        alignment: start;
-        spacing: 4px;
-        Text { text: Time.clock; color: #ffffff; font-size: 120px; font-weight: 200; horizontal-alignment: center; }
-        Text { text: Time.long-date; color: #ffffffd0; font-size: 22px; horizontal-alignment: center; }
-    }
+    Backdrop { }
 
-    VerticalLayout {
-        x: (parent.width - self.width) / 2 + root.shake;
-        y: parent.height * 0.56;
-        width: 360px;
-        height: self.preferred-height;
-        spacing: 14px;
-        Rectangle {
-            width: 84px;
-            height: 84px;
-            x: (parent.width - self.width) / 2;
-            border-radius: 42px;
-            background: #ffffff22;
-            border-width: 2px;
-            border-color: #ffffff55;
-            if Session.avatar-round.width > 0: Image { width: 100%; height: 100%; source: Session.avatar-round; image-fit: cover; }
-            if Session.avatar-round.width == 0: Icon { name: "user"; width: 40px; height: 40px; color: #ffffff; }
+    if root.sides: Panel {
+        x: (parent.width - root.card-width) / 2 - root.gap - self.width + root.side-travel;
+        y: (parent.height - self.height) / 2;
+        width: root.side-width;
+        height: root.side-height;
+        opacity: root.unfolded;
+        VerticalLayout {
+            padding: Style.spacing-xl;
+            spacing: Style.spacing-lg;
+            opacity: root.content;
+            alignment: space-between;
+            if Weather.available: WeatherSection { }
+            if Weather.available: Line { }
+            FetchSection { }
+            Line { }
+            MediaSection { }
         }
-        Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: #ffffff; font-size: 18px; font-weight: 600; horizontal-alignment: center; }
-        Rectangle {
-            height: 48px;
-            border-radius: 24px;
-            background: #ffffff1c;
-            border-width: 1px;
-            border-color: Session.message != "" ? Style.danger : password.has-focus ? #ffffff80 : #ffffff40;
-            HorizontalLayout {
-                padding-left: 20px;
-                padding-right: 6px;
-                spacing: 10px;
-                Icon { name: "lock"; width: 18px; height: 18px; y: (parent.height - self.height) / 2; color: #ffffffb0; }
+    }
+    if root.sides: Panel {
+        x: (parent.width + root.card-width) / 2 + root.gap - root.side-travel;
+        y: (parent.height - self.height) / 2;
+        width: root.side-width;
+        height: root.side-height;
+        opacity: root.unfolded;
+        VerticalLayout {
+            padding: Style.spacing-xl;
+            spacing: Style.spacing-lg;
+            opacity: root.content;
+            GaugesSection { height: root.side-width + 40px; }
+            Line { }
+            NotificationsSection { vertical-stretch: 1; }
+        }
+    }
+
+    card := Panel {
+        property <length> small: 104px * root.padlock;
+        x: (parent.width - self.width) / 2 + root.shake;
+        y: (parent.height - self.height) / 2;
+        width: max(0px, self.small + (root.card-width - self.small) * root.unfolded);
+        height: max(0px, self.small + (root.card-height - self.small) * root.unfolded);
+        border-radius: min(self.height / 2, 36px * Style.corner-scale);
+        background: Style.base.with-alpha(0.72);
+        opacity: min(1, root.padlock * 2);
+
+        Icon {
+            name: root.unlocking ? "lock-open" : "lock";
+            width: 44px * root.padlock;
+            height: self.width;
+            color: Style.accent;
+            opacity: 1 - root.unfolded * 2;
+            transform-rotation: (1 - root.padlock) * -180deg;
+        }
+
+        // Laid out as it will be, whatever the card's size.
+        VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: root.card-width;
+            height: root.card-height;
+            opacity: root.content;
+            padding: Style.spacing-xxl;
+            spacing: Style.spacing-lg;
+            alignment: space-between;
+            VerticalLayout {
+                spacing: Style.spacing-sm;
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: 6px;
+                    Text { text: Prefs.clock-24h ? Time.two(Clock.hour) : Math.mod(Clock.hour + 11, 12) + 1; color: Style.text; font-size: 84px; font-weight: 800; }
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 16px;
+                        for dot in 2: Rectangle { width: 12px; height: 12px; border-radius: 3px; background: Style.accent; }
+                    }
+                    Text { text: Time.two(Clock.minute); color: Style.text; font-size: 84px; font-weight: 800; }
+                    if !Prefs.clock-24h: VerticalLayout {
+                        alignment: center;
+                        padding-left: 6px;
+                        Rectangle {
+                            width: half.preferred-width + 16px;
+                            height: 24px;
+                            border-radius: 12px;
+                            background: Style.tonal;
+                            half := Text { text: Clock.hour < 12 ? "AM" : "PM"; color: Style.on-tonal; font-size: Style.font-small; font-weight: 700; }
+                        }
+                    }
+                }
+                Text { text: Time.long-date; color: Style.muted; font-family: Style.font-mono; horizontal-alignment: center; overflow: elide; }
+            }
+            Line { }
+            VerticalLayout {
+                spacing: Style.spacing-md;
                 Rectangle {
-                    password := TextInput {
-                        width: 100%;
-                        height: 100%;
-                        vertical-alignment: center;
-                        input-type: InputType.password;
-                        single-line: true;
-                        color: #ffffff;
-                        font-size: 16px;
-                        enabled: !Session.authenticating;
-                        accepted => {
-                            if self.text != "" {
-                                Session.authenticate(self.text);
+                    height: 128px;
+                    Rectangle {
+                        width: 128px;
+                        border-radius: self.width / 2;
+                        background: Style.accent;
+                        Rectangle {
+                            width: parent.width - 8px;
+                            height: self.width;
+                            border-radius: self.width / 2;
+                            background: Style.primary-container;
+                            if Session.avatar-round.width > 0: Image { width: 100%; height: 100%; source: Session.avatar-round; image-fit: cover; }
+                            if Session.avatar-round.width == 0: Icon { name: "user"; width: 46%; height: 46%; color: Style.on-primary-container; }
+                        }
+                    }
+                }
+                Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: Style.text; font-size: Style.font-title; font-weight: 700; horizontal-alignment: center; overflow: elide; }
+            }
+            VerticalLayout {
+                spacing: Style.spacing-sm;
+                Rectangle {
+                    height: 56px;
+                    border-radius: self.height / 2;
+                    background: Style.base.with-alpha(0.5);
+                    border-width: 3px;
+                    border-color: root.message != "" ? Style.danger : password.has-focus ? Style.accent : Style.border;
+                    animate border-color { duration: Style.motion-fast; }
+                    TouchArea { mouse-cursor: MouseCursor.text; clicked => { password.focus(); } }
+                    HorizontalLayout {
+                        padding: 9px;
+                        spacing: Style.spacing-sm;
+                        // It turns while the password is checked.
+                        Rectangle {
+                            width: self.height;
+                            Ring {
+                                width: parent.width - 8px;
+                                height: self.width;
+                                visible: root.checking;
+                                value: 0.3;
+                                thickness: 3px;
+                                track: transparent;
+                                transform-rotation: root.checking ? Math.mod(animation-tick() / 1ms, 900) * 0.4deg : 0deg;
+                            }
+                            Icon { name: "lock"; width: 17px; height: 17px; color: Style.muted; }
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            clip: true;
+                            // Takes the keys; the dots stand in for what is typed.
+                            password := TextInput {
+                                width: 100%;
+                                height: 100%;
+                                opacity: 0;
+                                input-type: InputType.password;
+                                single-line: true;
+                                enabled: !root.checking && !root.unlocking;
+                                accepted => { root.submit(); }
+                            }
+                            if password.text == "": Text {
+                                text: root.checking ? @tr("Checking…") : @tr("Password");
+                                color: Style.muted;
+                                font-family: Style.font-mono;
+                            }
+                            dots := HorizontalLayout {
+                                // Centred until they no longer fit, then the last ones show.
+                                x: min((parent.width - self.width) / 2, parent.width - self.width);
+                                width: self.preferred-width;
+                                for character in password.text.character-count: Dot { }
+                            }
+                        }
+                        Rectangle {
+                            width: self.height;
+                            border-radius: go.pressed ? 10px : self.height / 2;
+                            background: password.text != "" ? Style.accent : Style.elevated;
+                            animate background { duration: Style.motion-fast; }
+                            animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+                            StateLayer { border-radius: parent.border-radius; hovered: go.has-hover; pressed: go.pressed; ink: Style.accent-ink; }
+                            Icon { name: "arrow-right"; width: 18px; height: 18px; color: password.text != "" ? Style.accent-ink : Style.muted; }
+                            go := TouchArea {
+                                mouse-cursor: MouseCursor.pointer;
+                                clicked => { root.submit(); }
                             }
                         }
                     }
-                    if password.text == "": Text {
-                        width: 100%;
-                        height: 100%;
-                        vertical-alignment: center;
-                        text: Session.authenticating ? @tr("Checking…") : @tr("Password");
-                        color: #ffffff90;
-                        font-size: 16px;
-                    }
                 }
-                IconButton {
-                    icon: "chevron-right";
-                    size: 36px;
-                    y: (parent.height - self.height) / 2;
-                    active: password.text != "";
-                    clicked => {
-                        if password.text != "" {
-                            Session.authenticate(password.text);
-                        }
-                    }
+                Text {
+                    text: root.message != "" ? root.message : Workspaces.keyboard-layout != "" ? @tr("Layout: {}", Workspaces.keyboard-layout) : "";
+                    color: root.message != "" ? Style.danger : Style.muted;
+                    font-family: Style.font-mono;
+                    font-size: Style.font-small;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
                 }
             }
-        }
-        Text {
-            text: Session.message;
-            color: #ffb4b4;
-            horizontal-alignment: center;
-            wrap: word-wrap;
-        }
-    }
-
-    // Status along the bottom.
-    HorizontalLayout {
-        y: parent.height - 56px;
-        height: 32px;
-        padding-left: 32px;
-        padding-right: 32px;
-        spacing: 18px;
-        if Media.player.bus-name != "": HorizontalLayout {
-            spacing: 8px;
-            Icon { name: "music"; width: 16px; height: 16px; y: (parent.height - self.height) / 2; color: #ffffffc0; }
-            Text { text: Media.player.title + (Media.player.artist != "" ? " — " + Media.player.artist : ""); color: #ffffffc0; vertical-alignment: center; overflow: elide; max-width: 420px; }
-            IconButton { icon: Media.player.playing ? "pause" : "play"; tint: #ffffff; clicked => { Media.play-pause(); } }
-        }
-        Rectangle { horizontal-stretch: 1; }
-        if Notifications.count > 0: HorizontalLayout {
-            spacing: 6px;
-            Icon { name: "bell"; width: 16px; height: 16px; y: (parent.height - self.height) / 2; color: #ffffffc0; }
-            Text { text: Notifications.count; color: #ffffffc0; vertical-alignment: center; }
-        }
-        if Battery.available: HorizontalLayout {
-            spacing: 6px;
-            Icon { name: Battery.charging ? "battery-charging" : "battery"; width: 16px; height: 16px; y: (parent.height - self.height) / 2; color: #ffffffc0; }
-            Text { text: Math.round(Battery.level * 100) + "%"; color: #ffffffc0; vertical-alignment: center; }
         }
     }
 }

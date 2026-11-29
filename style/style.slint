@@ -91,6 +91,8 @@ export global Style {
     out property <string> font: Theme.font-family;
     // Numbers in columns (the task manager): the desktop's monospace family.
     out property <string> font-mono: Theme.monospace-font;
+    // Large titles in Settings.
+    out property <string> font-serif: "Noto Serif CJK TC";
     out property <length> font-size: Theme.font-size * root.text-scale;
     out property <length> font-small: (Theme.font-size - 1.5px) * root.text-scale;
     out property <length> font-title: (Theme.font-size + 5px) * root.text-scale;
@@ -138,6 +140,8 @@ export global Style {
     out property <duration> motion: Prefs.animations ? 400ms * root.motion-scale : 0ms;
     out property <duration> motion-fast: Prefs.animations ? 200ms * root.motion-scale : 0ms;
     out property <duration> motion-slow: Prefs.animations ? 500ms * root.motion-scale : 0ms;
+    // The lock screen folding up before the session unlocks; SlintLu waits a second at most.
+    out property <duration> lock-exit: min(1s, root.motion-slow + root.motion-fast);
     // A wallpaper change, like noctalia's wallpaper transitions.
     out property <duration> wallpaper-transition: Prefs.animations && Prefs.wallpaper-transition != "none" ? 1200ms * root.motion-scale : 0ms;
 }

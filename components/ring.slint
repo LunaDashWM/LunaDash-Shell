@@ -1,0 +1,26 @@
+// A ring that fills clockwise from the top, like M3's circular progress.
+
+import { Style } from "../style/style.slint";
+
+export component Ring inherits Rectangle {
+    in property <float> value;
+    in property <length> thickness: 6px;
+    in property <color> tint: Style.accent;
+    in property <color> track: Style.elevated;
+    property <float> v: clamp(root.value, 0, 0.999);
+    Path {
+        viewbox-width: 100;
+        viewbox-height: 100;
+        stroke: root.track;
+        stroke-width: root.thickness;
+        commands: "M 50 6 A 44 44 0 1 1 49.99 6";
+    }
+    if root.v > 0.005: Path {
+        viewbox-width: 100;
+        viewbox-height: 100;
+        stroke: root.tint;
+        stroke-width: root.thickness;
+        stroke-line-cap: round;
+        commands: "M 50 6 A 44 44 0 " + (root.v > 0.5 ? "1" : "0") + " 1 " + (50 + 44 * sin(root.v * 360deg)) + " " + (50 - 44 * cos(root.v * 360deg));
+    }
+}

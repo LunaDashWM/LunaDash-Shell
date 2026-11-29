@@ -1,0 +1,62 @@
+// What is behind the lock screen, and the curtain that draws it over the desktop before the
+// session locks and off it once it has unlocked.
+
+import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Session, Files, I18n, Weather } from "@slintlu";
+import { Style } from "../style/style.slint";
+import { Prefs } from "../state/prefs.slint";
+import { Wallpapers } from "../wallpaper/wallpaper.slint";
+
+// The wallpaper, blurred and toned down.
+export component Backdrop inherits Rectangle {
+    property <image> blurred: Files.blurred(Wallpapers.still, 320, 7, Files.revision);
+    background: Style.base;
+    clip: true;
+    Image {
+        width: 100%;
+        height: 100%;
+        source: root.blurred.width > 0 ? root.blurred : Wallpapers.current();
+        image-fit: cover;
+        image-rendering: smooth;
+    }
+    Rectangle { background: Style.base.with-alpha(0.45); }
+}
+
+export component LockCurtain inherits PanelWindow {
+    namespace: "lunadash-lock-curtain";
+    layer: Layer.overlay;
+    exclusive-mode: ExclusiveMode.ignore;
+    anchor-top: true;
+    anchor-bottom: true;
+    anchor-left: true;
+    anchor-right: true;
+    // Nothing reaches the desktop any more while it closes; all of it does while it opens.
+    // It asks for the keyboard as long as the session is locked. The lock screen has it then,
+    // and keeps it: when another panel closes or lets go of the keyboard, LunaDash gives it to
+    // a panel that asks, which the lock refuses; without one it takes it from the lock screen.
+    keyboard-mode: root.closed ? KeyboardMode.exclusive : KeyboardMode.none;
+    click-through: !root.closed;
+    // Closed behind the lock screen, so that it is there the moment the session unlocks.
+    property <bool> closed: Session.locking || Session.locked;
+    property <float> cover: root.closed ? 1 : 0;
+    animate cover { duration: Style.motion; easing: ease-in-out; }
+    shown: root.closed || root.cover > 0;
+
+    // What the lock screen needs before it shows: its picture, its weather, and time to move.
+    property <string> picture: Wallpapers.still;
+    property <duration> closing: Style.motion;
+    property <duration> folding: Style.lock-exit;
+    property <string> place: Prefs.weather-place;
+    property <string> language: I18n.language;
+    changed picture => { Files.blurred(self.picture, 320, 7, 0); }
+    changed closing => { root.prepare(); }
+    changed folding => { root.prepare(); }
+    changed place => { root.prepare(); }
+    changed language => { root.prepare(); }
+    ready => { root.prepare(); }
+    function prepare() {
+        Session.set-transitions(root.closing, root.folding);
+        Weather.watch(root.place, root.language);
+    }
+
+    if root.shown: Backdrop { opacity: root.cover; }
+}
