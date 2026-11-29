@@ -70,7 +70,8 @@ export global Prefs {
     out property <int> text-scale: Store.get-number("text-scale", 100, Store.revision);
     // An accent from Style.accents, or -1 for the palette's own.
     out property <int> accent: Store.get-number("accent", -1, Store.revision);
-    // One picked with the eyedropper ("#rrggbb"), which wins, and those picked of late.
+    // One picked with the colour wheel or the eyedropper ("#rrggbb"), which wins, and those
+    // picked of late.
     out property <string> accent-picked: Store.get-string("accent-picked", "", Store.revision);
     out property <[string]> accent-picks: Store.get-list("picked-accents", Store.revision);
     // "auto", "dark" or "light", and a palette name ("" for the LunaDash palettes).

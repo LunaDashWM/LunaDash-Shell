@@ -36,10 +36,17 @@ export global Style {
         : !root.wallpaper-colours ? Theme.accent
         : root.from-wallpaper != transparent ? root.from-wallpaper
         : Compositor.preference-color("accent", Theme.accent, Compositor.preferences-revision);
+    // One the user picked is taken as it is, only never so dark, or on light surfaces so light,
+    // that what it colours could not be seen.
+    property <color> picked-readable: Theme.dark
+        ? hsv(root.picked.to-hsv().hue, root.picked.to-hsv().saturation, max(0.55, root.picked.to-hsv().value))
+        : hsv(root.picked.to-hsv().hue, root.picked.to-hsv().saturation, min(0.78, root.picked.to-hsv().value));
     out property <color> accent: root.own-accent && !root.wallpaper-colours ? Theme.accent
+        : Prefs.accent-picked != "" ? root.picked-readable
         : Theme.dark ? root.picked : root.picked.darker(0.45);
-    // On top of the primary colour.
-    out property <color> accent-ink: Theme.dark ? root.accent.mix(#000000, 0.28) : #ffffff;
+    // On top of the primary colour: dark on light ones, white on dark ones.
+    property <bool> accent-light: 0.299 * root.accent.red + 0.587 * root.accent.green + 0.114 * root.accent.blue > 135;
+    out property <color> accent-ink: root.accent-light ? root.accent.mix(#000000, 0.28) : #ffffff;
     // M3 primary / secondary containers: the accent steeped into the surface.
     out property <color> primary-container: Theme.dark ? root.accent.mix(Theme.background, 0.3) : root.accent.mix(#ffffff, 0.22);
     out property <color> on-primary-container: Theme.dark ? root.accent.mix(#ffffff, 0.35) : root.accent.mix(#000000, 0.45);

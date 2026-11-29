@@ -48,7 +48,6 @@ export global Apply {
             Compositor.set-preference-string("accent", Style.accent-hex[index]);
         }
     }
-    // One picked with the eyedropper, or picked before: kept among the last seven.
     public function use-picked-accent(hex: string) {
         Store.set-number("accent", -1);
         Store.set-string("accent-picked", hex);
@@ -57,12 +56,13 @@ export global Apply {
             Compositor.set-preference-string("accent", hex);
         }
     }
-    public function pick-accent(picked: string) {
-        if !Store.list-contains("picked-accents", Theme.accent-like(picked), Store.revision) {
-            Store.list-insert("picked-accents", 0, Theme.accent-like(picked));
-            Store.list-remove-at("picked-accents", 7);
+    // One picked with the colour wheel or the eyedropper: also kept among the last eight.
+    public function pick-accent(hex: string) {
+        if !Store.list-contains("picked-accents", hex, Store.revision) {
+            Store.list-insert("picked-accents", 0, hex);
+            Store.list-remove-at("picked-accents", 8);
         }
-        root.use-picked-accent(Theme.accent-like(picked));
+        root.use-picked-accent(hex);
     }
     // LunaDash colours the desktop after the wallpaper; a picked accent would hide it.
     public function set-wallpaper-colours(on: bool) {
