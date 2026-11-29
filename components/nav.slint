@@ -1,0 +1,68 @@
+// Sidebars, as in Settings and the launcher.
+
+import { System } from "@slintlu";
+import { Style } from "../style/style.slint";
+import { Brand } from "../state/brand.slint";
+import { StateLayer } from "controls.slint";
+
+// What heads one: the system's mark, its name and what the window is.
+export component Masthead inherits Rectangle {
+    in property <string> name;
+    height: 64px;
+    border-radius: Style.radius;
+    border-width: 1px;
+    border-color: Style.line;
+    HorizontalLayout {
+        padding: 14px;
+        spacing: 14px;
+        Image { y: (parent.height - self.height) / 2; width: 28px; height: 28px; source: Brand.system.logo; image-fit: contain; colorize: Style.text; }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 2px;
+            Text { text: "LUNADASH " + System.os.to-uppercase(); color: Style.text; letter-spacing: 2px; overflow: elide; }
+            Text { text: root.name; color: Style.muted; font-size: Style.font-small - 1px; letter-spacing: 2px; }
+        }
+    }
+}
+
+// Slides to the section shown.
+export component NavHighlight inherits Rectangle {
+    x: 0px;
+    height: 34px;
+    border-radius: Style.radius;
+    background: Style.chosen;
+    animate opacity { duration: Style.motion-fast; }
+    animate y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+}
+
+// A section, with its name in kanji too; the sidebar slides a NavHighlight behind the one
+// shown.
+export component NavItem inherits Rectangle {
+    in property <string> label;
+    in property <string> kanji;
+    in property <bool> selected;
+    callback clicked();
+    height: 34px;
+    property <color> ink: root.selected ? Style.on-chosen : Style.text;
+    StateLayer { border-radius: Style.radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+        if root.selected: Text { text: "//"; color: root.ink.with-alpha(0.6); vertical-alignment: center; }
+        Text {
+            horizontal-stretch: 1;
+            text: root.label;
+            color: root.ink;
+            font-weight: root.selected ? 700 : 400;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        Text { text: root.kanji; color: root.ink.with-alpha(0.55); font-size: Style.font-small; vertical-alignment: center; }
+    }
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.clicked(); }
+    }
+}

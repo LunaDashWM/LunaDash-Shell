@@ -1,0 +1,26 @@
+// The LunaDash emblem, stamped in a double frame.
+
+import { Style } from "../style/style.slint";
+
+export component Emblem inherits Rectangle {
+    in property <length> size: 72px;
+    width: root.size;
+    height: root.size;
+    border-radius: Style.radius;
+    border-width: 1px;
+    border-color: Style.chosen;
+    Rectangle {
+        width: parent.width - 8px;
+        height: self.width;
+        border-radius: Style.corner(2px);
+        border-width: 1px;
+        border-color: Style.line;
+    }
+    Image {
+        width: parent.width - 22px;
+        height: self.width;
+        source: @image-url("../assets/luna-emblem.svg");
+        image-fit: contain;
+        colorize: Style.chosen;
+    }
+}

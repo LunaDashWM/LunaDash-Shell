@@ -5,24 +5,25 @@ import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compos
 import { PluginSettingsPage } from "@plugins";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
-import { Look } from "../style/look.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
 import { Brand } from "../state/brand.slint";
 import { Author } from "../state/author.slint";
 import { OsLogos } from "../state/os-logos.slint";
-import { SystemBadge } from "../components/system-badge.slint";
+import { Emblem } from "../components/emblem.slint";
+import { SystemBadge, Palette } from "../components/system-badge.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
-import { Switch, IconButton, TextButton, TextField, Card, IconBlob, Keycap, StateLayer } from "../components/controls.slint";
-import { ChoiceTile, ColourDot, Group, Cell, CardHead, Setting, SwitchCard, ActionCard, ChoiceCard, SliderCard, ColourCard } from "../components/choices.slint";
+import { Switch, IconButton, TextButton, TextField, Card, IconBox, Keycap, StateLayer } from "../components/controls.slint";
+import { ChoiceTile, ColourDot, Title, Wave, Group, Cell, CardHead, Setting, SwitchCard, ActionCard, ChoiceCard, SliderCard, ColourCard } from "../components/choices.slint";
+import { Masthead, NavHighlight, NavItem } from "../components/nav.slint";
 import { ColourWheel } from "../components/colour-wheel.slint";
 import { Picture } from "../components/picture.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 import { Apply } from "../state/apply.slint";
 import { DesktopMenu } from "../state/desktop-menu.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
-import { Widgets, WidgetKind } from "../state/widgets.slint";
+import { Widgets } from "../state/widgets.slint";
 import { Profiles } from "../state/profiles.slint";
 
 component Page inherits VerticalLayout {
@@ -31,27 +32,13 @@ component Page inherits VerticalLayout {
     @children
 }
 
-// A hand-drawn rule.
-component Wave inherits Rectangle {
-    width: 160px;
-    height: 10px;
-    Path {
-        width: 100%;
-        height: 100%;
-        fit: preserve;
-        stroke: Style.text;
-        stroke-width: 1.5px;
-        commands: "M 0 5 Q 5 0 10 5 T 20 5 T 30 5 T 40 5 T 50 5 T 60 5 T 70 5 T 80 5 T 90 5 T 100 5 T 110 5 T 120 5 T 130 5 T 140 5 T 150 5 T 160 5";
-    }
-}
-
 // The account picture as a circle, or a person without one.
 component Avatar inherits Rectangle {
     in property <length> size: 88px;
     width: root.size;
     height: root.size;
     border-radius: root.size / 2;
-    background: Style.primary-container;
+    background: Style.elevated;
     if Session.avatar-round.width > 0: Image {
         width: 100%;
         height: 100%;
@@ -62,7 +49,7 @@ component Avatar inherits Rectangle {
         name: "user";
         width: root.size * 0.5;
         height: root.size * 0.5;
-        color: Style.on-primary-container;
+        color: Style.text;
     }
 }
 
@@ -135,15 +122,7 @@ component AccountPage inherits Page {
     HorizontalLayout {
         spacing: Style.spacing-xl;
         alignment: start;
-        HorizontalLayout {
-            for colour in [Style.accent, Style.primary-container, Style.tonal, Style.elevated, Style.surface, Style.text]: Rectangle {
-                width: 34px;
-                height: 34px;
-                background: colour;
-                border-width: 1px;
-                border-color: Look.line;
-            }
-        }
+        Palette { }
         HorizontalLayout {
             spacing: 2px;
             for bar in 34: Rectangle { width: 1px + Math.mod(bar * bar * 5 + bar, 4) * 1px; height: 34px; background: Style.text; }
@@ -203,7 +182,6 @@ component WorkspaceStyleCard inherits ChoiceCard {
 // What is changed most, at a glance: the wallpaper and colours, then the bar and the screen.
 component QuickPage inherits Page {
     Group {
-    icon: "image";
     title: @tr("Wallpaper and colours");
     HorizontalLayout {
         preferred-width: 4000px;
@@ -211,7 +189,7 @@ component QuickPage inherits Page {
         spacing: Style.spacing-md;
         Rectangle {
             horizontal-stretch: 1;
-            border-radius: Look.corner(22px * Style.corner-scale);
+            border-radius: Style.radius;
             background: Style.elevated;
             preview := Picture {
                 path: Wallpapers.still;
@@ -233,11 +211,12 @@ component QuickPage inherits Page {
                 y: parent.height - self.height - 12px;
                 width: 56px;
                 height: 56px;
-                border-radius: Look.corner(pick.pressed ? 12px : 19px * Style.corner-scale);
-                background: Style.tonal;
-                animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-                StateLayer { border-radius: parent.border-radius; hovered: pick.has-hover; pressed: pick.pressed; ink: Style.on-tonal; }
-                Icon { name: "pipette"; width: 24px; height: 24px; color: Style.on-tonal; }
+                border-radius: Style.radius;
+                background: Style.sheet;
+                border-width: 1px;
+                border-color: Style.line;
+                StateLayer { border-radius: parent.border-radius; hovered: pick.has-hover; pressed: pick.pressed; ink: Style.text; }
+                Icon { name: "pipette"; width: 24px; height: 24px; color: Style.text; }
                 pick := TouchArea {
                     mouse-cursor: MouseCursor.pointer;
                     clicked => { UI.open-overlay("eyedropper"); }
@@ -266,7 +245,7 @@ component QuickPage inherits Page {
                     // Where the wheel is, also while it is dragged.
                     Rectangle {
                         height: 52px;
-                        border-radius: Look.corner(16px * Style.corner-scale);
+                        border-radius: Style.radius;
                         background: wheel.current;
                         Text {
                             text: Theme.hex(wheel.current);
@@ -321,7 +300,6 @@ component QuickPage inherits Page {
     }
     }
     Group {
-        icon: "monitor";
         title: @tr("Bar and screen");
         ChoiceCard {
             icon: "panel";
@@ -342,7 +320,6 @@ component QuickPage inherits Page {
 component AppearancePage inherits Page {
     property <string> font-query;
     Group {
-        icon: "palette";
         title: @tr("Theme");
         ChoiceCard {
             icon: "brightness";
@@ -361,7 +338,6 @@ component AppearancePage inherits Page {
         }
     }
     Group {
-        icon: "shapes";
         title: @tr("Glass and shape");
         SwitchCard {
             icon: "layers";
@@ -390,7 +366,6 @@ component AppearancePage inherits Page {
         }
     }
     Group {
-        icon: "play";
         title: @tr("Motion");
         SwitchCard {
             icon: "play";
@@ -413,8 +388,7 @@ component AppearancePage inherits Page {
         }
     }
     Group {
-        icon: "text";
-        title: @tr("Font · {}", Theme.font-family == "" ? @tr("Default") : Theme.font-family);
+        title: @tr("Font · {}", Style.font);
         TextField { preferred-width: 4000px; icon: "search"; placeholder: @tr("Search installed fonts"); text <=> root.font-query; }
         ChoiceTile {
             min-width: 240px;
@@ -435,7 +409,6 @@ component AppearancePage inherits Page {
         }
     }
     Group {
-        icon: "palette";
         title: @tr("Palette · {}", Theme.name);
         ChoiceTile {
             min-width: 240px;
@@ -467,7 +440,7 @@ component WallpaperPage inherits Page {
         Rectangle {
             preferred-width: 4000px;
             height: 280px;
-            border-radius: Look.corner(22px * Style.corner-scale);
+            border-radius: Style.radius;
             clip: true;
             background: Style.elevated;
             Image { x: 0px; width: parent.width; height: parent.height; source: Wallpapers.current(); image-fit: cover; }
@@ -513,7 +486,6 @@ component WallpaperPage inherits Page {
         }
     }
     Group {
-        icon: "monitor";
         title: @tr("Display");
         ChoiceCard {
             icon: "maximize";
@@ -560,7 +532,6 @@ component WidgetsPage inherits Page {
         }
     }
     Group {
-        icon: "music";
         title: @tr("Audio lines");
         SpectrumCard { wide: true; }
         if Prefs.spectrum: SliderCard {
@@ -576,7 +547,6 @@ component WidgetsPage inherits Page {
         if Prefs.spectrum: ColourCard { selected: Prefs.spectrum-color; chosen(i) => { Store.set-number("spectrum-color", i); } }
     }
     Group {
-        icon: "plus";
         title: @tr("Add a widget");
         for kind in Widgets.kinds: ActionCard {
             icon: kind.icon;
@@ -686,7 +656,6 @@ component CommandGroup inherits Group {
     callback cancelled();
     // What the name is for.
     in property <string> name-description;
-    icon: "terminal";
     title: root.editing ? @tr("Edit command") : @tr("Your own command");
     Setting {
         wide: true;
@@ -722,19 +691,18 @@ component MarkTile inherits Rectangle {
     in property <image> mark;
     in property <bool> selected;
     callback clicked();
-    border-radius: Look.corner(touch.pressed ? 10px : root.selected ? self.height / 2 : 15px * Style.corner-scale);
-    background: root.selected ? Look.chosen : Look.choice;
-    border-width: root.selected ? 0px : Look.outline;
-    border-color: Look.line;
+    border-radius: Style.radius;
+    background: root.selected ? Style.chosen : transparent;
+    border-width: root.selected ? 0px : 1px;
+    border-color: Style.line;
     animate background { duration: Style.motion-fast; }
-    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Look.on-chosen : Style.text; }
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.on-chosen : Style.text; }
     Image {
         width: 26px;
         height: 26px;
         source: root.mark;
         image-fit: contain;
-        colorize: root.selected ? Look.on-chosen : Style.text;
+        colorize: root.selected ? Style.on-chosen : Style.text;
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -769,7 +737,6 @@ component PanelPage inherits Page {
         WorkspaceStyleCard { }
     }
     Group {
-        icon: "window";
         title: @tr("Window title");
         SliderCard {
             icon: "text";
@@ -785,13 +752,11 @@ component PanelPage inherits Page {
         ColourCard { selected: Prefs.title-color; chosen(i) => { Store.set-number("bar-title-color", i); } }
     }
     Group {
-        icon: "cpu";
         title: @tr("Processor and memory");
         UsageLayoutCard { title: @tr("Layout"); }
         ColourCard { selected: Prefs.usage-color; chosen(i) => { Store.set-number("bar-usage-color", i); } }
     }
     Group {
-        icon: "clock";
         title: @tr("Clock");
         ClockLayoutCard { title: @tr("Layout"); }
         ColourCard { selected: Prefs.clock-color; chosen(i) => { Store.set-number("clock-color", i); } }
@@ -801,7 +766,6 @@ component PanelPage inherits Page {
         SwitchCard { icon: "calendar"; title: @tr("Weeks start on Monday"); on: Prefs.week-starts-monday; toggled => { Store.set-bool("week-starts-monday", !Prefs.week-starts-monday); } }
     }
     Group {
-        icon: "apps";
         title: @tr("Launcher button") + " · " + Brand.launcher-name;
         ChoiceTile { beside: true; icon: "luna"; label: "LunaDash"; selected: Prefs.launcher-mark == "luna"; clicked => { Store.set-string("bar-launcher-mark", "luna"); } }
         ChoiceTile { beside: true; icon: "monitor"; label: @tr("This system"); selected: Prefs.launcher-mark == "system"; clicked => { Store.set-string("bar-launcher-mark", "system"); } }
@@ -875,7 +839,6 @@ component PanelItemsPage inherits Page {
         }
     }
     Group {
-        icon: "plus";
         title: @tr("Add");
         for id in ["spacer", "separator"]: ActionCard {
             icon: PanelLayout.icon(id);
@@ -901,7 +864,6 @@ component PanelItemsPage inherits Page {
         }
     }
     Group {
-        icon: "search";
         title: @tr("Application launcher");
         TextField { preferred-width: 4000px; icon: "search"; placeholder: @tr("Search applications"); text <=> root.app-query; }
         for app in root.app-results: ActionCard {
@@ -1013,7 +975,6 @@ component DesktopMenuPage inherits Page {
         }
     }
     Group {
-        icon: "plus";
         title: @tr("Add");
         ActionCard {
             wide: true;
@@ -1074,7 +1035,6 @@ component WindowsPage inherits Page {
         }
     }
     Group {
-        icon: "window";
         title: @tr("Layout");
         ChoiceCard {
             wide: true;
@@ -1104,7 +1064,6 @@ component WindowsPage inherits Page {
         }
     }
     Group {
-        icon: "palette";
         title: @tr("Look");
         SliderCard {
             wide: true;
@@ -1146,8 +1105,8 @@ component BindingRow inherits Card {
     callback remove();
     // Keys pressed while recording; the row takes them, so the page stays where it is.
     callback key(event: KeyEvent) -> EventResult;
-    border-width: root.recording ? 2px : Look.outline;
-    border-color: root.recording ? Style.accent : Look.line;
+    border-width: root.recording ? 2px : 1px;
+    border-color: root.recording ? Style.accent : Style.line;
     keys := FocusScope {
         width: 0px;
         height: 0px;
@@ -1180,7 +1139,7 @@ component BindingRow inherits Card {
             spacing: Style.spacing-xs;
             for key in root.binding.keys: Keycap { key: key; y: (parent.height - self.height) / 2; }
         }
-        IconButton { icon: root.recording ? "close" : "edit"; tonal: true; clicked => { root.change(); } }
+        IconButton { icon: root.recording ? "close" : "edit"; outlined: true; clicked => { root.change(); } }
         IconButton { icon: "trash"; clicked => { root.remove(); } }
     }
 }
@@ -1376,7 +1335,6 @@ component ShortcutsPage inherits Page {
         }
     }
     Group {
-        icon: "plus";
         title: @tr("Add a shortcut");
         Setting {
             wide: true;
@@ -1423,12 +1381,11 @@ component ShortcutsPage inherits Page {
         }
     }
     for group in [
-        { id: "windows", icon: "window", title: @tr("Windows") },
-        { id: "workspaces", icon: "workspace", title: @tr("Workspaces") },
-        { id: "apps", icon: "apps", title: @tr("Applications and desktop") },
-        { id: "overview", icon: "dashboard", title: @tr("In the overview") },
+        { id: "windows", title: @tr("Windows") },
+        { id: "workspaces", title: @tr("Workspaces") },
+        { id: "apps", title: @tr("Applications and desktop") },
+        { id: "overview", title: @tr("In the overview") },
     ]: Group {
-        icon: group.icon;
         title: group.title;
         VerticalLayout {
             preferred-width: 4000px;
@@ -1526,7 +1483,6 @@ component NotificationsPage inherits Page {
         }
     }
     Group {
-        icon: "search";
         title: @tr("Launcher");
         ChoiceCard {
             icon: "list";
@@ -1611,7 +1567,7 @@ component InfoTile inherits Cell {
     HorizontalLayout {
         padding: Style.spacing-md;
         spacing: Style.spacing-md;
-        IconBlob { y: 0px; icon: root.icon; }
+        IconBox { y: 0px; icon: root.icon; }
         VerticalLayout {
             alignment: start;
             horizontal-stretch: 1;
@@ -1642,7 +1598,7 @@ component Tag inherits Rectangle {
     in property <bool> warns;
     width: label.preferred-width + 20px;
     height: 24px;
-    border-radius: Look.corner(12px);
+    border-radius: Style.radius;
     background: root.warns ? Style.danger-container : Style.elevated;
     label := Text { text: root.text; color: root.warns ? Style.danger : Style.muted; font-size: Style.font-small; }
 }
@@ -1735,37 +1691,15 @@ component PluginsPage inherits Page {
 
 component AboutPage inherits Page {
     Card {
-        height: 140px;
-        clip: true;
-        Rectangle {
-            background: @linear-gradient(120deg, Style.accent.with-alpha(0.22) 0%, transparent 70%);
-        }
         HorizontalLayout {
-            padding: Style.spacing-xl;
+            padding: Style.spacing-lg;
             spacing: Style.spacing-lg;
-            Rectangle {
-                width: 84px;
-                Rectangle {
-                    width: 128px;
-                    height: 128px;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
-                    border-radius: self.width / 2;
-                    background: @radial-gradient(circle, #9db8ff40 0%, #9db8ff00 70%);
-                }
-                Image {
-                    source: @image-url("../assets/luna-mark.svg");
-                    width: 84px;
-                    height: 84px;
-                    y: (parent.height - self.height) / 2;
-                    image-fit: contain;
-                }
-            }
+            Emblem { size: 108px; y: (parent.height - self.height) / 2; }
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
                 spacing: 2px;
-                Text { text: "LunaDash"; color: Style.text; font-size: 28px; font-weight: 700; }
+                Text { text: "LunaDash"; color: Style.text; font-family: Style.font-serif; font-size: 30px; font-weight: 700; }
                 Text { text: @tr("Desktop shell written in Slint, running on SlintLu {}", Shell.version); color: Style.muted; wrap: word-wrap; }
                 HorizontalLayout {
                     padding-top: Style.spacing-sm;
@@ -1777,8 +1711,9 @@ component AboutPage inherits Page {
                     ]: Rectangle {
                         height: 26px;
                         width: chip-row.preferred-width;
-                        border-radius: Look.corner(13px);
-                        background: Style.surface.with-alpha(0.7);
+                        border-radius: Style.radius;
+                        border-width: 1px;
+                        border-color: Style.line;
                         chip-row := HorizontalLayout {
                             padding-left: 9px;
                             padding-right: 11px;
@@ -1792,7 +1727,6 @@ component AboutPage inherits Page {
         }
     }
     Group {
-        icon: "cpu";
         title: @tr("Hardware");
         InfoTile {
             icon: "cpu";
@@ -1850,7 +1784,6 @@ component AboutPage inherits Page {
         }
     }
     Group {
-        icon: "layers";
         title: @tr("Software");
         Cell {
             wide: true;
@@ -1867,36 +1800,6 @@ component AboutPage inherits Page {
     }
 }
 
-// A section in the sidebar, under its name in kanji too; the selection highlight behind it
-// belongs to the sidebar, which slides it from section to section.
-component NavItem inherits Rectangle {
-    in property <string> label;
-    in property <string> kanji;
-    in property <bool> selected;
-    callback clicked();
-    property <color> ink: root.selected ? Look.on-chosen : Style.text;
-    StateLayer { border-radius: Look.corner(8px); hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
-    HorizontalLayout {
-        padding-left: 12px;
-        padding-right: 12px;
-        spacing: 8px;
-        if root.selected: Text { text: "//"; color: root.ink.with-alpha(0.6); vertical-alignment: center; }
-        Text {
-            horizontal-stretch: 1;
-            text: root.label;
-            color: root.ink;
-            font-weight: root.selected ? 700 : 400;
-            vertical-alignment: center;
-            overflow: elide;
-        }
-        Text { text: root.kanji; color: root.ink.with-alpha(0.55); font-size: Style.font-small; vertical-alignment: center; }
-    }
-    touch := TouchArea {
-        mouse-cursor: MouseCursor.pointer;
-        clicked => { root.clicked(); }
-    }
-}
-
 // The name of a group of sections, numbered.
 component NavGroup inherits HorizontalLayout {
     in property <string> number;
@@ -1907,7 +1810,7 @@ component NavGroup inherits HorizontalLayout {
     Text { text: root.number + " " + root.label; color: Style.muted; font-size: Style.font-small - 1px; font-weight: 700; letter-spacing: 2px; vertical-alignment: center; overflow: elide; }
     Rectangle {
         horizontal-stretch: 1;
-        Rectangle { height: 1px; background: Look.line; }
+        Rectangle { height: 1px; background: Style.line; }
         Rectangle { x: parent.width - 3px; width: 1px; height: 7px; background: Style.muted; }
     }
 }
@@ -1948,8 +1851,6 @@ export component Settings inherits Overlay {
     content-width: 1160px;
     content-height: 840px;
     drop-in: true;
-    default-font-family: Style.font-mono;
-    init => { Look.printed = true; }
 
     property <[NavEntry]> entries: [
         { id: "", label: @tr("OVERVIEW"), kanji: "01" },
@@ -1991,24 +1892,7 @@ export component Settings inherits Overlay {
             padding: Style.spacing-xl;
             padding-right: Style.spacing-lg;
             spacing: Style.spacing-md;
-            Rectangle {
-                height: 64px;
-                border-radius: Look.corner(8px);
-                border-width: 1px;
-                border-color: Look.line;
-                HorizontalLayout {
-                    padding: 14px;
-                    spacing: 14px;
-                    Image { y: (parent.height - self.height) / 2; width: 28px; height: 28px; source: Brand.system.logo; image-fit: contain; colorize: Style.text; }
-                    VerticalLayout {
-                        alignment: center;
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: "LUNADASH " + System.os.to-uppercase(); color: Style.text; letter-spacing: 2px; overflow: elide; }
-                        Text { text: @tr("SETTINGS"); color: Style.muted; font-size: Style.font-small - 1px; letter-spacing: 2px; }
-                    }
-                }
-            }
+            Masthead { name: @tr("SETTINGS"); }
             search := TextField { placeholder: @tr("Search settings…"); }
             // Fills what is left, however few there are.
             Rectangle {
@@ -2018,16 +1902,10 @@ export component Settings inherits Overlay {
                     height: 100%;
                     content-height: items.preferred-height;
                     content-width: self.width;
-                    Rectangle {
-                        x: 0px;
+                    NavHighlight {
                         y: root.highlight-y;
                         width: parent.width - 12px;
-                        height: 34px;
-                        border-radius: Look.corner(8px);
-                        background: Look.chosen;
                         opacity: root.highlighted ? 1 : 0;
-                        animate opacity { duration: Style.motion-fast; }
-                        animate y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
                     }
                     items := VerticalLayout {
                         width: parent.width - 12px;
@@ -2078,7 +1956,7 @@ export component Settings inherits Overlay {
                     }
                 }
             }
-            Rectangle { height: 1px; background: Look.line; }
+            Rectangle { height: 1px; background: Style.line; }
             HorizontalLayout {
                 Text { horizontal-stretch: 1; text: @tr("Advanced"); color: Style.text; font-weight: 700; vertical-alignment: center; }
                 Switch { on: Prefs.settings-advanced; toggled => { Store.set-bool("settings-advanced", !Prefs.settings-advanced); } }
@@ -2087,7 +1965,7 @@ export component Settings inherits Overlay {
         // The spine.
         Rectangle {
             width: 28px;
-            Rectangle { x: 0px; y: Style.spacing-xl; width: 1px; height: parent.height - 2 * Style.spacing-xl; background: Look.line; }
+            Rectangle { x: 0px; y: Style.spacing-xl; width: 1px; height: parent.height - 2 * Style.spacing-xl; background: Style.line; }
             // Upright: the software renderer does not turn text.
             VerticalLayout {
                 alignment: center;
@@ -2109,25 +1987,12 @@ export component Settings inherits Overlay {
             content := VerticalLayout {
                 padding: Style.spacing-xl;
                 padding-top: Style.spacing-lg;
-                VerticalLayout {
+                Title {
                     padding-bottom: Style.spacing-lg;
-                    spacing: 2px;
-                    Text {
-                        text: root.entries[max(0, root.current)].kanji + " · " + UI.settings-page.to-uppercase();
-                        color: Style.muted;
-                        font-size: Style.font-small;
-                        letter-spacing: 3px;
-                    }
-                    Text {
-                        text: UI.settings-page != "account" ? root.entries[max(0, root.current)].label
-                            : Session.real-name != "" ? Session.real-name : Session.user;
-                        color: Style.text;
-                        font-family: Style.font-serif;
-                        font-size: 52px;
-                        font-weight: 700;
-                        overflow: elide;
-                    }
-                    HorizontalLayout { padding-top: 6px; alignment: start; Wave { } }
+                    size: 52px;
+                    caption: root.entries[max(0, root.current)].kanji + " · " + UI.settings-page.to-uppercase();
+                    title: UI.settings-page != "account" ? root.entries[max(0, root.current)].label
+                        : Session.real-name != "" ? Session.real-name : Session.user;
                 }
                 if UI.settings-page == "quick": Section { direction: root.direction; QuickPage { } }
                 if UI.settings-page == "account": Section { direction: root.direction; AccountPage { } }
@@ -2149,7 +2014,7 @@ export component Settings inherits Overlay {
                 if UI.settings-page == "about": Section { direction: root.direction; AboutPage { } }
             }
         }
-        IconButton { icon: "close"; size: 38px; tonal: true; y: 14px; clicked => { UI.close-all(); } }
+        IconButton { icon: "close"; size: 38px; outlined: true; y: 14px; clicked => { UI.close-all(); } }
         Rectangle { width: 10px; }
     }
 }

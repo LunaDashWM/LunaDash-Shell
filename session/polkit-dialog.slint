@@ -4,7 +4,7 @@ import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Polkit, Icons } from "
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Surface, TextButton } from "../components/controls.slint";
-import { CardHead } from "../components/choices.slint";
+import { CardHead, Title } from "../components/choices.slint";
 
 export component PolkitDialog inherits PanelWindow {
     namespace: "lunadash-polkit";
@@ -35,20 +35,19 @@ export component PolkitDialog inherits PanelWindow {
         content := VerticalLayout {
             padding: Style.spacing-xl;
             spacing: Style.spacing-md;
+            Title { caption: "認証 · POLKIT"; title: @tr("Authentication required"); }
             CardHead {
                 icon: "lock";
                 image: Polkit.icon-name != "" ? Icons.lookup(Polkit.icon-name, 28) : @image-url("");
-                title: @tr("Authentication required");
+                title: Polkit.message;
                 description: Polkit.action-id;
             }
-            Text { text: Polkit.message; color: Style.text; wrap: word-wrap; }
             Text { text: @tr("Authenticating as {}", Polkit.user); color: Style.muted; font-size: Style.font-small; }
             Rectangle {
                 height: 44px;
-                border-radius: self.height / 2;
-                background: Style.elevated;
+                border-radius: Style.radius;
                 border-width: 1px;
-                border-color: Polkit.error != "" ? Style.danger : answer.has-focus ? Style.accent : Style.border;
+                border-color: Polkit.error != "" ? Style.danger : answer.has-focus ? Style.chosen : Style.line;
                 answer := TextInput {
                     x: 14px;
                     width: parent.width - 28px;

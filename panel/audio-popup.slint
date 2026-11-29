@@ -4,7 +4,7 @@ import { Audio } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { PanelPopup } from "popup.slint";
 import { Card, Slider } from "../components/controls.slint";
-import { ActionCard, CardHead, Heading } from "../components/choices.slint";
+import { ActionCard, CardHead, Heading, Title } from "../components/choices.slint";
 
 // A volume: what it belongs to, how loud it is, and a slider whose icon mutes it.
 component VolumeCard inherits Card {
@@ -45,10 +45,10 @@ export component AudioPopup inherits PanelPopup {
     namespace: "lunadash-audio";
     preferred-width: 380px;
 
+    Title { caption: "音 · SOUND"; title: @tr("Sound"); }
     if !Audio.available: CardHead {
         icon: "volume-mute";
-        title: @tr("Sound");
-        description: @tr("No sound server (PipeWire or PulseAudio) is running.");
+        title: @tr("No sound server (PipeWire or PulseAudio) is running.");
     }
     if Audio.available: VolumeCard {
         icon: "volume";
@@ -71,7 +71,7 @@ export component AudioPopup inherits PanelPopup {
     }
     if Audio.outputs.length > 1: VerticalLayout {
         spacing: Style.spacing-sm;
-        Heading { icon: "list"; title: @tr("Devices"); }
+        Heading { title: @tr("Devices"); }
         for device in Audio.outputs: ActionCard {
             icon: "volume";
             title: device.description;

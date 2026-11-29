@@ -5,6 +5,18 @@ import { System } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Brand } from "../state/brand.slint";
 
+// The colours the shell is wearing.
+export component Palette inherits HorizontalLayout {
+    in property <length> size: 34px;
+    for colour in [Style.accent, Style.chosen, Style.muted, Style.elevated, Style.surface, Style.text]: Rectangle {
+        width: root.size;
+        height: root.size;
+        background: colour;
+        border-width: 1px;
+        border-color: Style.line;
+    }
+}
+
 export component SystemBadge inherits HorizontalLayout {
     in property <length> logo-size: 88px;
     // A third line under the kernel.
@@ -22,24 +34,13 @@ export component SystemBadge inherits HorizontalLayout {
         alignment: center;
         horizontal-stretch: 1;
         spacing: 3px;
-        Text { text: System.os; color: Style.text; font-size: Style.font-title + 2px; font-weight: 700; overflow: elide; }
+        Text { text: System.os; color: Style.text; font-family: Style.font-serif; font-size: Style.font-title + 2px; font-weight: 700; overflow: elide; }
         Text { text: @tr("Kernel {}", System.kernel); color: Style.muted; font-size: Style.font-size; overflow: elide; }
         if root.detail != "": Text { text: root.detail; color: Style.muted; font-size: Style.font-small; overflow: elide; }
         HorizontalLayout {
-            padding-top: Style.spacing-sm;
+            padding-top: 4px;
             alignment: start;
-            // Overlapping, like a fan of swatches.
-            for swatch[i] in [Style.accent.mix(#ffffff, 0.55), Style.accent, Style.on-tonal, Style.danger, Style.primary-container, Style.elevated]: Rectangle {
-                width: 17px;
-                Rectangle {
-                    x: 0px;
-                    width: 20px;
-                    height: 20px;
-                    border-radius: 10px;
-                    background: swatch;
-                }
-            }
-            Rectangle { width: 3px; height: 20px; }
+            Palette { size: 14px; }
         }
     }
 }

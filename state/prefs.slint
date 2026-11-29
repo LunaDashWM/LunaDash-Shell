@@ -31,7 +31,7 @@ export global Prefs {
     out property <bool> clock-seconds: Store.get-bool("clock-seconds", false, Store.revision);
     out property <bool> week-starts-monday: Store.get-bool("week-starts-monday", false, Store.revision);
     // The bar's processor-and-memory and clock items: "together" in one island or "apart",
-    // a pill each, and their colour from Style.accents (-1: the accent).
+    // an island each, and their colour from Style.accents (-1: the theme's own).
     out property <string> usage-layout: Store.get-string("bar-usage-layout", "together", Store.revision);
     out property <int> usage-color: Store.get-number("bar-usage-color", -1, Store.revision);
     out property <string> clock-layout: Store.get-string("clock-layout", "together", Store.revision);
@@ -39,11 +39,11 @@ export global Prefs {
     // The widest the focused window's title may be on the bar, in logical px; longer titles
     // end in "…".
     out property <int> title-width: Store.get-number("bar-title-width", 360, Store.revision);
-    // The window title's colour, from Style.accents (-1: the accent).
+    // The window title's colour, from Style.accents (-1: the theme's own).
     out property <int> title-color: Store.get-number("bar-title-color", -1, Store.revision);
 
     // Lines of what is playing along an edge of the desktop ("bottom" or "top"), their height in
-    // logical px and colour from Style.accents (-1: the accent).
+    // logical px and colour from Style.accents (-1: the theme's own).
     out property <bool> spectrum: Store.get-bool("spectrum", true, Store.revision);
     out property <string> spectrum-edge: Store.get-string("spectrum-edge", "bottom", Store.revision);
     out property <int> spectrum-height: Store.get-number("spectrum-height", 140, Store.revision);

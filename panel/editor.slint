@@ -11,20 +11,20 @@ import { Icon } from "../components/icon.slint";
 import { IconButton, TextButton } from "../components/controls.slint";
 import { BarItem } from "bar.slint";
 
-// A handle to drag: a pill that lights up under the pointer.
+// A handle to drag, which lights up under the pointer.
 component Grip inherits Rectangle {
     in property <bool> across;
     callback moved(delta: length);
     callback released();
     width: root.across ? 10px : 56px;
     height: root.across ? 56px : 10px;
-    border-radius: 5px;
+    border-radius: Style.radius;
     background: touch.pressed || touch.has-hover ? Style.accent : Style.text.with-alpha(0.7);
     drop-shadow-blur: 6px;
     drop-shadow-color: Style.shadow;
     animate background { duration: Style.motion-fast; }
     touch := TouchArea {
-        // Grow the target beyond the thin pill.
+        // Grow the target beyond the thin handle.
         x: -10px;
         y: -10px;
         width: parent.width + 20px;
@@ -43,9 +43,9 @@ component Grip inherits Rectangle {
 component EdgeSlot inherits Rectangle {
     in property <string> edge;
     in property <string> label;
-    border-radius: 14px;
+    border-radius: Style.radius;
     background: Style.panel.with-alpha(touch.has-hover ? 0.9 : 0.55);
-    border-width: 2px;
+    border-width: 1px;
     border-color: touch.has-hover ? Style.accent : Style.text.with-alpha(0.25);
     animate background, border-color { duration: Style.motion-fast; }
     HorizontalLayout {
@@ -156,8 +156,8 @@ export component BarEditor inherits PanelWindow {
             y: root.bar-y;
             width: root.bar-w;
             height: root.bar-h;
-            border-radius: 14px;
-            border-width: 2px;
+            border-radius: Style.radius;
+            border-width: 1px;
             border-color: Style.accent.with-alpha(0.6);
             background: Style.text.with-alpha(0.04);
             if root.horizontal: HorizontalLayout {
@@ -229,7 +229,9 @@ export component BarEditor inherits PanelWindow {
             x: (root.width - self.width) / 2;
             y: (root.height - self.height) / 2 - 60px + (1 - root.entrance) * 24px;
             opacity: root.entrance;
-            border-radius: self.height / 2;
+            border-radius: Style.panel-radius;
+            border-width: 1px;
+            border-color: Style.line;
             background: Style.sheet;
             drop-shadow-blur: 20px;
             drop-shadow-color: Style.shadow;
@@ -238,7 +240,7 @@ export component BarEditor inherits PanelWindow {
                 padding-left: 14px;
                 padding-right: 8px;
                 spacing: 6px;
-                Icon { y: (parent.height - self.height) / 2; name: "panel"; width: 20px; height: 20px; color: Style.accent; }
+                Icon { y: (parent.height - self.height) / 2; name: "panel"; width: 20px; height: 20px; color: Style.text; }
                 Text { text: @tr("Arrange the bar"); color: Style.text; font-weight: 700; vertical-alignment: center; }
                 Rectangle { width: 6px; }
                 TextButton { y: (parent.height - self.height) / 2; icon: root.adding ? "close" : "plus"; text: @tr("Add item"); clicked => { root.adding = !root.adding; } }
@@ -247,19 +249,20 @@ export component BarEditor inherits PanelWindow {
                     y: (parent.height - self.height) / 2;
                     height: 40px;
                     width: gap-row.preferred-width;
-                    border-radius: 20px;
-                    background: Style.tonal;
+                    border-radius: Style.radius;
+                    border-width: 1px;
+                    border-color: Style.line;
                     gap-row := HorizontalLayout {
                         padding-left: 4px;
                         padding-right: 4px;
                         spacing: 4px;
-                        IconButton { y: (parent.height - self.height) / 2; icon: "minus"; size: 32px; tint: Style.on-tonal; clicked => { Store.set-number("bar-spacing", max(0, PanelLayout.spacing / 1px - 2)); } }
-                        Text { text: @tr("Gap {}", PanelLayout.spacing / 1px); color: Style.on-tonal; font-size: Style.font-small; font-weight: 600; vertical-alignment: center; }
-                        IconButton { y: (parent.height - self.height) / 2; icon: "plus"; size: 32px; tint: Style.on-tonal; clicked => { Store.set-number("bar-spacing", min(24, PanelLayout.spacing / 1px + 2)); } }
+                        IconButton { y: (parent.height - self.height) / 2; icon: "minus"; size: 32px; clicked => { Store.set-number("bar-spacing", max(0, PanelLayout.spacing / 1px - 2)); } }
+                        Text { text: @tr("Gap {}", PanelLayout.spacing / 1px); color: Style.text; font-size: Style.font-small; font-weight: 600; vertical-alignment: center; }
+                        IconButton { y: (parent.height - self.height) / 2; icon: "plus"; size: 32px; clicked => { Store.set-number("bar-spacing", min(24, PanelLayout.spacing / 1px + 2)); } }
                     }
                 }
                 IconButton { y: (parent.height - self.height) / 2; icon: "reboot"; size: 40px; clicked => { PanelLayout.reset(); } }
-                TextButton { y: (parent.height - self.height) / 2; text: @tr("Cancel"); outlined: true; clicked => { PanelLayout.cancel-arranging(); } }
+                TextButton { y: (parent.height - self.height) / 2; text: @tr("Cancel"); clicked => { PanelLayout.cancel-arranging(); } }
                 TextButton { y: (parent.height - self.height) / 2; icon: "check"; text: @tr("Done"); primary: true; clicked => { UI.close-all(); } }
             }
         }
@@ -268,7 +271,7 @@ export component BarEditor inherits PanelWindow {
             y: toolbar.y + toolbar.height + 12px;
             width: hint.preferred-width + 24px;
             height: 28px;
-            border-radius: 14px;
+            border-radius: Style.radius;
             background: #000000.with-alpha(0.45 * root.entrance);
             hint := Text {
                 text: @tr("Drag items along the bar · drag its inner edge or its ends to resize · click another edge to move it");
@@ -282,7 +285,9 @@ export component BarEditor inherits PanelWindow {
             y: toolbar.y + toolbar.height + 52px;
             width: min(root.width - 40px, 720px);
             height: addable.preferred-height;
-            border-radius: Style.radius-medium + 8px;
+            border-radius: Style.panel-radius;
+            border-width: 1px;
+            border-color: Style.line;
             background: Style.sheet;
             drop-shadow-blur: 20px;
             drop-shadow-color: Style.shadow;
@@ -308,7 +313,6 @@ export component BarEditor inherits PanelWindow {
                     alignment: start;
                     TextButton {
                         horizontal-stretch: 0;
-                        outlined: true;
                         icon: "apps";
                         text: @tr("Applications and commands…");
                         clicked => { UI.open-settings("panel-items"); }

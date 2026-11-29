@@ -1,5 +1,5 @@
-// The application launcher: search at the top, categories on the left, the applications
-// (icon, name and what each is) on the right. Type to search, Up / Down to move, Tab to change
+// The application launcher: categories on the left; search and the applications (icon, name
+// and what each is) on the right. Type to search, Up / Down to move, Tab to change
 // category, Enter to start.
 
 import { Apps, AppInfo, Store, Compositor, Shell, Plugins, PluginItem } from "@slintlu";
@@ -9,11 +9,12 @@ import { UI } from "../state/ui.slint";
 import { Prefs } from "../state/prefs.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
+import { Masthead, NavHighlight, NavItem } from "../components/nav.slint";
 
 // A group of freedesktop categories ("" in `filter` is every application).
 struct Category {
     label: string,
-    icon: string,
+    kanji: string,
     filter: string,
 }
 
@@ -29,8 +30,8 @@ component AppRow inherits Rectangle {
     in property <bool> pinned;
     callback clicked();
     callback pin();
-    border-radius: Style.radius-small;
-    background: root.selected ? Style.accent : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
+    border-radius: Style.radius;
+    background: root.selected ? Style.chosen : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     HorizontalLayout {
         padding-left: 10px;
@@ -41,8 +42,9 @@ component AppRow inherits Rectangle {
             Rectangle {
                 width: root.icon-size + 12px;
                 height: root.icon-size + 12px;
-                border-radius: Style.radius-small;
-                background: root.selected ? Style.accent-ink.with-alpha(0.12) : Style.elevated;
+                border-radius: Style.radius;
+                border-width: 1px;
+                border-color: root.selected ? Style.on-chosen.with-alpha(0.2) : Style.line;
                 Image {
                     source: root.icon;
                     width: root.icon-size;
@@ -51,31 +53,32 @@ component AppRow inherits Rectangle {
                 }
                 if root.icon.width == 0 && root.glyph != "": Text {
                     text: root.glyph;
-                    color: root.selected ? Style.accent-ink : Style.text;
+                    color: root.selected ? Style.on-chosen : Style.text;
                     font-size: root.icon-size * 0.72;
                 }
                 if root.icon.width == 0 && root.glyph == "": Icon {
                     name: "puzzle";
                     width: root.icon-size * 0.6;
                     height: self.width;
-                    color: root.selected ? Style.accent-ink : Style.text;
+                    color: root.selected ? Style.on-chosen : Style.text;
                 }
             }
         }
+        if root.selected: Text { text: "//"; color: Style.on-chosen.with-alpha(0.6); vertical-alignment: center; }
         VerticalLayout {
             alignment: center;
             horizontal-stretch: 1;
             spacing: 2px;
             Text {
                 text: root.name;
-                color: root.selected ? Style.accent-ink : Style.text;
+                color: root.selected ? Style.on-chosen : Style.text;
                 font-size: Style.font-size;
                 font-weight: 600;
                 overflow: elide;
             }
             if root.detail != "": Text {
                 text: root.detail;
-                color: root.selected ? Style.accent-ink.with-alpha(0.78) : Style.muted;
+                color: root.selected ? Style.on-chosen.with-alpha(0.78) : Style.muted;
                 font-size: Style.font-small;
                 overflow: elide;
             }
@@ -83,11 +86,11 @@ component AppRow inherits Rectangle {
         // Pinned to the dock.
         if root.pinned: VerticalLayout {
             alignment: center;
-            Icon { name: "dock"; width: 16px; height: 16px; color: root.selected ? Style.accent-ink : Style.muted; }
+            Icon { name: "dock"; width: 16px; height: 16px; color: root.selected ? Style.on-chosen : Style.muted; }
         }
         if root.selected: VerticalLayout {
             alignment: center;
-            Icon { name: "enter"; width: 16px; height: 16px; color: Style.accent-ink; }
+            Icon { name: "enter"; width: 16px; height: 16px; color: Style.on-chosen; }
         }
     }
     touch := TouchArea {
@@ -100,55 +103,25 @@ component AppRow inherits Rectangle {
     }
 }
 
-// One category in the rail.
-component CategoryItem inherits Rectangle {
-    in property <string> label;
-    in property <string> icon;
-    in property <bool> selected;
-    callback clicked();
-    height: 40px;
-    border-radius: 20px;
-    background: root.selected ? Style.tonal : area.has-hover ? Style.hover : transparent;
-    animate background { duration: Style.motion-fast; }
-    HorizontalLayout {
-        padding-left: 14px;
-        padding-right: 12px;
-        spacing: 12px;
-        VerticalLayout {
-            alignment: center;
-            Icon { name: root.icon; width: 18px; height: 18px; color: root.selected ? Style.on-tonal : Style.muted; }
-        }
-        Text {
-            text: root.label;
-            color: root.selected ? Style.on-tonal : Style.text;
-            font-weight: root.selected ? 600 : 400;
-            vertical-alignment: center;
-            overflow: elide;
-            horizontal-stretch: 1;
-        }
-    }
-    area := TouchArea { clicked => { root.clicked(); } }
-}
-
 export component Launcher inherits Overlay {
     name: "launcher";
     namespace: "lunadash-launcher";
     // Rises from the bottom of the desktop.
     edge: "bottom";
-    content-width: 900px;
+    content-width: 960px;
     content-height: 620px;
 
     property <[Category]> categories: [
-        { label: @tr("All"), icon: "apps", filter: "" },
-        { label: @tr("Internet"), icon: "globe", filter: "Network" },
-        { label: @tr("Office"), icon: "document", filter: "Office" },
-        { label: @tr("Graphics"), icon: "image", filter: "Graphics" },
-        { label: @tr("Multimedia"), icon: "video", filter: "AudioVideo;Audio;Video" },
-        { label: @tr("Development"), icon: "terminal", filter: "Development" },
-        { label: @tr("Games"), icon: "diamond", filter: "Game" },
-        { label: @tr("Education"), icon: "info", filter: "Education;Science" },
-        { label: @tr("System"), icon: "settings", filter: "System;Settings" },
-        { label: @tr("Utilities"), icon: "grid", filter: "Utility;Accessories" },
+        { label: @tr("All"), kanji: "全部", filter: "" },
+        { label: @tr("Internet"), kanji: "網", filter: "Network" },
+        { label: @tr("Office"), kanji: "事務", filter: "Office" },
+        { label: @tr("Graphics"), kanji: "画像", filter: "Graphics" },
+        { label: @tr("Multimedia"), kanji: "映像", filter: "AudioVideo;Audio;Video" },
+        { label: @tr("Development"), kanji: "開発", filter: "Development" },
+        { label: @tr("Games"), kanji: "遊戯", filter: "Game" },
+        { label: @tr("Education"), kanji: "学習", filter: "Education;Science" },
+        { label: @tr("System"), kanji: "設定", filter: "System;Settings" },
+        { label: @tr("Utilities"), kanji: "道具", filter: "Utility;Accessories" },
     ];
     property <int> category: 0;
     property <string> query;
@@ -212,140 +185,141 @@ export component Launcher inherits Overlay {
     // Typing goes to the search field as soon as the launcher opens.
     opened => { search.focus(); }
 
-    VerticalLayout {
+    HorizontalLayout {
         padding: Style.spacing-xl;
         spacing: Style.spacing-lg;
-
-        // Search: the first thing, and where the keyboard is.
-        Rectangle {
-            height: 56px;
-            border-radius: 28px;
-            background: Style.surface;
-            border-width: search.has-focus ? 2px : 1px;
-            border-color: search.has-focus ? Style.accent : Style.hairline;
-            HorizontalLayout {
-                padding-left: 22px;
-                padding-right: 10px;
-                spacing: 14px;
-                VerticalLayout {
-                    alignment: center;
-                    Icon { name: "search"; width: 22px; height: 22px; color: search.has-focus ? Style.accent : Style.muted; }
-                }
-                Rectangle {
-                    horizontal-stretch: 1;
-                    search := TextInput {
-                        width: 100%;
-                        height: 100%;
-                        vertical-alignment: center;
-                        color: Style.text;
-                        font-size: 18px;
-                        single-line: true;
-                        edited => {
-                            root.query = self.text;
-                            root.selected = 0;
-                            list.content-y = 0;
-                        }
-                        accepted => {
-                            root.choose(root.selected);
-                        }
-                        key-pressed(event) => {
-                            if event.text == Key.DownArrow {
-                                root.selected = min(root.total - 1, root.selected + 1);
-                                return accept;
-                            }
-                            if event.text == Key.UpArrow {
-                                root.selected = max(0, root.selected - 1);
-                                return accept;
-                            }
-                            if event.text == Key.PageDown {
-                                root.selected = min(root.total - 1, root.selected + 8);
-                                return accept;
-                            }
-                            if event.text == Key.PageUp {
-                                root.selected = max(0, root.selected - 8);
-                                return accept;
-                            }
-                            if event.text == Key.Tab && root.query == "" {
-                                root.choose-category(Math.mod(root.category + 1, root.categories.length));
-                                return accept;
-                            }
-                            if event.text == Key.Backtab && root.query == "" {
-                                root.choose-category(Math.mod(root.category - 1 + root.categories.length, root.categories.length));
-                                return accept;
-                            }
-                            if event.text == Key.Escape {
-                                UI.close-all();
-                                return accept;
-                            }
-                            reject
-                        }
-                    }
-                    if search.text == "" && !(search.has-focus && Shell.composing): Text {
-                        width: 100%;
-                        height: 100%;
-                        vertical-alignment: center;
-                        text: @tr("Search applications");
-                        color: Style.muted;
-                        font-size: 18px;
-                    }
+        VerticalLayout {
+            width: 228px;
+            spacing: Style.spacing-lg;
+            Masthead { name: @tr("APPLICATIONS"); }
+            Rectangle {
+                vertical-stretch: 1;
+                NavHighlight {
+                    y: root.category * 36px;
+                    width: parent.width;
+                    // A search is in all of them.
+                    opacity: root.query == "" ? 1 : 0;
                 }
                 VerticalLayout {
-                    alignment: center;
-                    Rectangle {
-                        width: count.preferred-width + 22px;
-                        height: 32px;
-                        border-radius: 16px;
-                        background: Style.tonal;
-                        count := Text {
-                            text: root.total;
-                            color: Style.on-tonal;
-                            font-size: Style.font-small;
-                            font-weight: 600;
+                    y: 0px;
+                    spacing: 2px;
+                    alignment: start;
+                    for entry[i] in root.categories: NavItem {
+                        label: entry.label;
+                        kanji: entry.kanji;
+                        selected: root.query == "" && i == root.category;
+                        clicked => {
+                            search.text = "";
+                            root.query = "";
+                            root.choose-category(i);
                         }
                     }
                 }
             }
         }
-
-        HorizontalLayout {
-            vertical-stretch: 1;
+        Rectangle { width: 1px; background: Style.line; }
+        VerticalLayout {
+            horizontal-stretch: 1;
             spacing: Style.spacing-lg;
-
-            // Categories, on the same opaque surface as the list.
+            // Search: the first thing, and where the keyboard is.
             Rectangle {
-                width: 204px;
-                border-radius: Style.radius-large * 0.6;
-                background: Style.surface;
-                VerticalLayout {
-                padding: Style.spacing-sm;
-                spacing: 2px;
-                alignment: start;
-                for entry[i] in root.categories: CategoryItem {
-                    label: entry.label;
-                    icon: entry.icon;
-                    selected: root.query == "" && i == root.category;
-                    clicked => {
-                        search.text = "";
-                        root.query = "";
-                        root.choose-category(i);
+                height: 56px;
+                border-radius: Style.radius;
+                border-width: 1px;
+                border-color: search.has-focus ? Style.chosen : Style.line;
+                HorizontalLayout {
+                    padding-left: 18px;
+                    padding-right: 10px;
+                    spacing: 14px;
+                    VerticalLayout {
+                        alignment: center;
+                        Icon { name: "search"; width: 22px; height: 22px; color: search.has-focus ? Style.chosen : Style.muted; }
+                    }
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        search := TextInput {
+                            width: 100%;
+                            height: 100%;
+                            vertical-alignment: center;
+                            color: Style.text;
+                            font-size: 18px;
+                            single-line: true;
+                            edited => {
+                                root.query = self.text;
+                                root.selected = 0;
+                                list.content-y = 0;
+                            }
+                            accepted => {
+                                root.choose(root.selected);
+                            }
+                            key-pressed(event) => {
+                                if event.text == Key.DownArrow {
+                                    root.selected = min(root.total - 1, root.selected + 1);
+                                    return accept;
+                                }
+                                if event.text == Key.UpArrow {
+                                    root.selected = max(0, root.selected - 1);
+                                    return accept;
+                                }
+                                if event.text == Key.PageDown {
+                                    root.selected = min(root.total - 1, root.selected + 8);
+                                    return accept;
+                                }
+                                if event.text == Key.PageUp {
+                                    root.selected = max(0, root.selected - 8);
+                                    return accept;
+                                }
+                                if event.text == Key.Tab && root.query == "" {
+                                    root.choose-category(Math.mod(root.category + 1, root.categories.length));
+                                    return accept;
+                                }
+                                if event.text == Key.Backtab && root.query == "" {
+                                    root.choose-category(Math.mod(root.category - 1 + root.categories.length, root.categories.length));
+                                    return accept;
+                                }
+                                if event.text == Key.Escape {
+                                    UI.close-all();
+                                    return accept;
+                                }
+                                reject
+                            }
+                        }
+                        if search.text == "" && !(search.has-focus && Shell.composing): Text {
+                            width: 100%;
+                            height: 100%;
+                            vertical-alignment: center;
+                            text: @tr("Search applications");
+                            color: Style.muted;
+                            font-size: 18px;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: count.preferred-width + 22px;
+                            height: 32px;
+                            border-radius: Style.radius;
+                            border-width: 1px;
+                            border-color: Style.line;
+                            count := Text {
+                                text: root.total;
+                                color: Style.text;
+                                font-size: Style.font-small;
+                                font-weight: 600;
+                            }
+                        }
                     }
                 }
-                }
             }
-
-            // The applications. The drawer shares the bar's translucent colour and edge
-            // drawers are not blurred, so the list sits on an opaque surface.
             sheet := Rectangle {
-                horizontal-stretch: 1;
-                border-radius: Style.radius-large * 0.6;
-                background: Style.surface;
+                vertical-stretch: 1;
                 clip: true;
                 property <bool> scrolls: rows.preferred-height > list.height;
                 list := ScrollArea {
-                    x: Style.spacing-sm;
-                    y: Style.spacing-sm;
-                    width: parent.width - 2 * Style.spacing-sm - (sheet.scrolls ? 14px : 0px);
-                    height: parent.height - 2 * Style.spacing-sm;
+                    x: 0px;
+                    y: 0px;
+                    width: parent.width - (sheet.scrolls ? 14px : 0px);
+                    height: parent.height;
                     content-height: rows.preferred-height;
                     rows := VerticalLayout {
                         spacing: root.row-gap;
@@ -389,14 +363,16 @@ export component Launcher inherits Overlay {
                 if sheet.scrolls: track := Rectangle {
                     property <length> range: rows.preferred-height - list.height;
                     property <length> thumb-height: max(32px, self.height * list.height / rows.preferred-height);
-                    x: sheet.width - self.width - 4px;
-                    y: Style.spacing-sm;
+                    x: sheet.width - self.width;
+                    y: 0px;
                     width: 8px;
-                    height: sheet.height - 2 * Style.spacing-sm;
+                    height: sheet.height;
                     Rectangle {
                         y: (track.height - track.thumb-height) * clamp(-list.content-y / track.range, 0, 1);
+                        x: parent.width - self.width;
+                        width: drag.pressed || drag.has-hover ? 6px : 3px;
                         height: track.thumb-height;
-                        border-radius: self.width / 2;
+                        animate width { duration: Style.motion-fast; }
                         background: drag.pressed ? Style.text.with-alpha(0.55) : Style.muted.with-alpha(drag.has-hover ? 0.55 : 0.4);
                     }
                     drag := TouchArea {
@@ -408,13 +384,12 @@ export component Launcher inherits Overlay {
                     }
                 }
             }
-        }
-
-        Text {
-            text: @tr("Enter to open · Tab for the next category · right-click to pin to the dock · Esc to close");
-            color: Style.muted;
-            font-size: Style.font-small;
-            horizontal-alignment: center;
+            Text {
+                text: @tr("Enter to open · Tab for the next category · right-click to pin to the dock · Esc to close");
+                color: Style.muted;
+                font-size: Style.font-small;
+                horizontal-alignment: center;
+            }
         }
     }
 

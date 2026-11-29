@@ -77,7 +77,7 @@ export global PanelLayout {
     public pure function joinable(id: string) -> bool {
         id != "" && id != "spacer" && id != "separator" && id != "title" && id != "media" && id != "usage" && id != "clock"
     }
-    // The window title has a pill of its own, and so have the usage meters and the clock
+    // The window title has a box of its own, and so have the usage meters and the clock
     // when set apart; gaps and the free space have none.
     public pure function has-island(id: string) -> bool {
         id != "spacer" && id != "separator" && id != "title"

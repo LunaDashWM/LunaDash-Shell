@@ -1,4 +1,4 @@
-// The menu that right-clicking the desktop opens: a glass card at the pointer with the entries
+// The menu that right-clicking the desktop opens: a card at the pointer with the entries
 // chosen in Settings → Desktop menu. A click beside it, or Escape, closes it; a right click
 // beside it opens it there instead.
 
@@ -14,7 +14,7 @@ component MenuEntry inherits Rectangle {
     in property <string> label;
     callback activated();
     height: 36px;
-    border-radius: Style.radius-small;
+    border-radius: Style.radius;
     background: touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     HorizontalLayout {
@@ -103,10 +103,10 @@ export component DesktopMenuWindow inherits PanelWindow {
             // Fades in; bound to `shown` itself, since the window is hidden until then.
             opacity: root.shown ? 1 : 0;
             animate opacity { duration: Style.motion-fast; easing: ease-out; }
-            border-radius: Style.radius-large * 0.6;
+            border-radius: Style.panel-radius;
             background: Style.glass-strong;
             border-width: 1px;
-            border-color: Style.hairline;
+            border-color: Style.line;
             drop-shadow-blur: 24px;
             drop-shadow-color: Style.shadow;
             drop-shadow-offset-y: 6px;
@@ -117,7 +117,7 @@ export component DesktopMenuWindow inherits PanelWindow {
                 content-height: list.preferred-height;
                 interactive: list.preferred-height > root.card-height;
                 list := VerticalLayout {
-                    padding: 4px;
+                    padding: 6px;
                     spacing: 0px;
                     if DesktopMenu.entries.length == 0: Text {
                         height: 36px;
@@ -131,7 +131,7 @@ export component DesktopMenuWindow inherits PanelWindow {
                     for id[i] in DesktopMenu.entries: VerticalLayout {
                         if id == "separator" && DesktopMenu.shows-separator(i): Rectangle {
                             height: 9px;
-                            Rectangle { x: 10px; width: parent.width - 20px; height: 1px; background: Style.hairline; }
+                            Rectangle { x: 10px; width: parent.width - 20px; height: 1px; background: Style.line; }
                         }
                         if id != "separator" && DesktopMenu.available(id): MenuEntry {
                             icon: DesktopMenu.icon(id);

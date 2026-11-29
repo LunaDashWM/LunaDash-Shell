@@ -10,30 +10,31 @@ import { Icon } from "../components/icon.slint";
 import { StateLayer } from "../components/controls.slint";
 
 // A window: its picture (the compositor's, once taken; its icon until then) with its icon in a
-// badge on the corner, and nothing else. The selected one lifts a little and wears an accent
-// ring.
+// box on the corner, and nothing else. The selected one lifts a little and wears a frame.
 component WindowTile inherits Rectangle {
     in property <SwitcherEntry> entry;
     in property <bool> selected;
     callback clicked();
     property <length> lift: root.selected ? 6px : touch.has-hover ? 3px : 0px;
     animate lift { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    // The ring.
+    // The frame.
     Rectangle {
         x: -5px;
         y: -root.lift - 5px;
         width: parent.width + 10px;
         height: parent.height + 10px;
-        border-radius: Style.radius-medium + 11px;
-        border-width: 3px;
-        border-color: root.selected ? Style.accent : transparent;
+        border-radius: Style.radius;
+        border-width: 2px;
+        border-color: root.selected ? Style.chosen : transparent;
         animate border-color { duration: Style.motion-fast; }
     }
-    // The picture, inset from the rounded corners it cannot be clipped to.
+    // The picture, inset from the corners it cannot be clipped to.
     preview := Rectangle {
         y: -root.lift;
-        border-radius: Style.radius-medium + 6px;
-        background: Style.surface;
+        border-radius: Style.radius;
+        border-width: 1px;
+        border-color: Style.line;
+        background: Style.card;
         opacity: root.entry.minimized ? 0.55 : 1;
         if root.entry.preview.width > 0: Image {
             x: 8px;
@@ -58,12 +59,14 @@ component WindowTile inherits Rectangle {
         y: preview.y + preview.height - self.height - 14px;
         width: 44px;
         height: 44px;
-        border-radius: 15px;
+        border-radius: Style.radius;
+        border-width: 1px;
+        border-color: Style.line;
         background: Style.sheet;
         drop-shadow-blur: 10px;
         drop-shadow-color: Style.shadow;
         if root.entry.icon.width > 0: Image { width: 28px; height: 28px; source: root.entry.icon; image-fit: contain; }
-        if root.entry.icon.width == 0: Icon { name: "window"; width: 22px; height: 22px; color: Style.accent; }
+        if root.entry.icon.width == 0: Icon { name: "window"; width: 22px; height: 22px; color: Style.text; }
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -76,17 +79,19 @@ component WorkspaceTile inherits Rectangle {
     in property <SwitcherEntry> entry;
     in property <bool> selected;
     callback clicked();
-    border-radius: root.selected ? Style.radius-medium + 10px : Style.radius-medium + 4px;
-    background: root.selected ? Style.accent : Style.surface;
+    border-radius: Style.radius;
+    border-width: root.selected ? 0px : 1px;
+    border-color: Style.line;
+    background: root.selected ? Style.chosen : Style.card;
     animate background { duration: Style.motion-fast; }
-    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.accent-ink : Style.text; }
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.on-chosen : Style.text; }
     HorizontalLayout {
         padding: Style.spacing-md;
         spacing: Style.spacing-md;
         Text {
             text: root.entry.id;
-            color: root.selected ? Style.accent-ink : Style.text;
+            color: root.selected ? Style.on-chosen : Style.text;
+            font-family: Style.font-serif;
             font-size: 40px;
             font-weight: 700;
             vertical-alignment: center;
@@ -144,13 +149,15 @@ export component WindowSwitcher inherits PanelWindow {
         width: min(root.width - 40px, max(360px, self.grid-width) + 2 * Style.spacing-xl);
         height: min(root.height - 80px, grid.content-height - 2 * root.room + 2 * Style.spacing-xl);
         opacity: root.appear;
-        border-radius: Style.panel-radius + 6px;
+        border-radius: Style.panel-radius;
+        border-width: 1px;
+        border-color: Style.line;
         background: Style.sheet;
         drop-shadow-blur: 30px;
         drop-shadow-color: Style.shadow;
         drop-shadow-offset-y: 8px;
         TouchArea { }
-        // With room inside for the selected tile's lift and ring.
+        // With room inside for the selected tile's lift and frame.
         grid := ScrollArea {
             x: Style.spacing-xl - root.room;
             y: Style.spacing-xl - root.room;

@@ -18,8 +18,8 @@ import { Icon } from "../components/icon.slint";
 import { IconButton } from "../components/controls.slint";
 import { Picture } from "../components/picture.slint";
 
-// The workspaces as a pill of buttons, like waybar's: occupied ones on a tonal track, the
-// active one a primary-coloured capsule. The windows themselves are in the taskbar after it.
+// A workspace: a box with its number, or a bare mark, filled when it is the current one. The
+// windows themselves are in the taskbar after it.
 component WorkspaceDot inherits Rectangle {
     in property <bool> vertical;
     in property <bool> numbers;
@@ -30,7 +30,7 @@ component WorkspaceDot inherits Rectangle {
     in property <int> id;
     callback clicked();
     // Dots: a bare mark per workspace (dim when empty, brighter with windows) that stretches
-    // into an accent capsule for the current one. Numbers: a capsule holding the number.
+    // for the current one. Numbers: a box holding the number.
     property <length> long: root.numbers ? (root.active ? 36px : 24px) : root.active ? 26px : 10px;
     property <length> short: root.numbers ? 24px : 10px;
     width: root.vertical ? 24px : max(root.long, root.numbers ? marks.preferred-width : 0px) + (root.numbers ? 0px : 8px);
@@ -39,9 +39,11 @@ component WorkspaceDot inherits Rectangle {
     Rectangle {
         width: root.vertical ? root.short : parent.width - (root.numbers ? 0px : 8px);
         height: root.vertical ? parent.height - (root.numbers ? 0px : 8px) : root.short;
-        border-radius: min(self.width, self.height) / 2;
-        background: root.active ? Style.accent : root.urgent ? Style.danger
-            : root.numbers ? (touch.has-hover ? Style.hover : root.occupied ? Style.elevated : transparent)
+        border-radius: Style.radius;
+        border-width: root.numbers && root.occupied && !root.active && !root.urgent ? 1px : 0px;
+        border-color: Style.line;
+        background: root.active ? Style.chosen : root.urgent ? Style.danger
+            : root.numbers ? (touch.has-hover ? Style.hover : transparent)
             : root.occupied ? Style.text.with-alpha(touch.has-hover ? 0.85 : 0.6) : Style.muted.with-alpha(touch.has-hover ? 0.6 : 0.3);
         animate background { duration: Style.motion-fast; }
     }
@@ -52,7 +54,7 @@ component WorkspaceDot inherits Rectangle {
         if root.numbers: Text {
             width: 12px;
             text: root.index;
-            color: root.active ? Style.accent-ink : root.occupied ? Style.text : Style.muted;
+            color: root.active ? Style.on-chosen : root.urgent ? Style.base : root.occupied ? Style.text : Style.muted;
             font-size: Style.font-small;
             font-weight: root.active ? 700 : 500;
             horizontal-alignment: center;
@@ -121,8 +123,10 @@ component TaskIcon inherits Rectangle {
     in property <WindowInfo> window;
     width: 28px;
     height: 24px;
-    border-radius: 8px;
-    background: root.window.focused ? Style.accent-soft : touch.has-hover ? Style.hover : transparent;
+    border-radius: Style.radius;
+    border-width: root.window.focused ? 1px : 0px;
+    border-color: Style.line;
+    background: touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     if root.window.icon.width > 0: Image {
         x: (parent.width - self.width) / 2;
@@ -138,7 +142,7 @@ component TaskIcon inherits Rectangle {
         name: "window";
         width: 16px;
         height: 16px;
-        color: root.window.focused ? Style.accent : Style.muted;
+        color: root.window.focused ? Style.text : Style.muted;
     }
     // The focused window is underlined.
     Rectangle {
@@ -147,8 +151,7 @@ component TaskIcon inherits Rectangle {
         y: parent.height - 3px;
         width: 12px;
         height: 2px;
-        border-radius: 1px;
-        background: Style.accent;
+        background: Style.chosen;
     }
     touch := TouchArea {
         clicked => {
@@ -186,7 +189,7 @@ component Taskbar inherits Rectangle {
     }
 }
 
-// An icon in the status pill. `anchor` is where its popout should line up.
+// One of the status icons. `anchor` is where its popout should line up.
 component StatusIcon inherits Rectangle {
     in property <string> icon;
     in property <string> label;
@@ -200,10 +203,10 @@ component StatusIcon inherits Rectangle {
 
     width: Style.bar-horizontal ? max(30px, row.preferred-width + 16px) : 30px;
     height: Style.bar-horizontal ? 28px : (root.label != "" ? 44px : 30px);
-    border-radius: 15px;
-    background: root.highlighted ? Style.accent : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
+    border-radius: Style.radius;
+    background: root.highlighted ? Style.chosen : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
-    property <color> ink: root.highlighted ? Style.accent-ink : root.tint;
+    property <color> ink: root.highlighted ? Style.on-chosen : root.tint;
     // Side bar: icon over a small label.
     if !Style.bar-horizontal: VerticalLayout {
         alignment: center;
@@ -214,7 +217,7 @@ component StatusIcon inherits Rectangle {
         }
         if root.label != "": Text {
             text: root.label;
-            color: root.highlighted ? Style.accent-ink : Style.muted;
+            color: root.highlighted ? Style.on-chosen : Style.muted;
             font-size: 10px;
             font-weight: 500;
             horizontal-alignment: center;
@@ -232,7 +235,7 @@ component StatusIcon inherits Rectangle {
             text: root.label;
             max-width: 110px;
             overflow: elide;
-            color: root.highlighted ? Style.accent-ink : Style.text;
+            color: root.highlighted ? Style.on-chosen : Style.text;
             font-size: Style.font-small;
             font-weight: 500;
             vertical-alignment: center;
@@ -243,7 +246,7 @@ component StatusIcon inherits Rectangle {
         y: (parent.height - 18px) / 2 - 1px;
         width: 7px;
         height: 7px;
-        border-radius: 3.5px;
+        border-radius: Style.corner(3.5px);
         background: Style.danger;
     }
     touch := TouchArea {
@@ -309,7 +312,7 @@ component NotificationStatus inherits StatusIcon {
 }
 
 // The system status icons side by side.
-component StatusPill inherits Rectangle {
+component StatusIcons inherits Rectangle {
     in property <bool> vertical;
     out property <length> anchor: root.vertical ? Style.bar-offset + self.absolute-position.y + self.height / 2 : Style.bar-offset + self.absolute-position.x + self.width / 2;
     width: root.vertical ? 36px : row.preferred-width;
@@ -337,30 +340,22 @@ component StatusPill inherits Rectangle {
 }
 
 // The LunaDash logo: the launcher (right-click: the dashboard). The mark alone — the app
-// icon's tile would turn into a dark smudge at bar size — in the accent over a soft halo that
-// brightens on hover; on a tonal disc, in its ink, while the launcher is open.
+// icon's tile would turn into a dark smudge at bar size — in the accent, or in its ink on a
+// filled box while the launcher is open.
 component LunaButton inherits Rectangle {
     property <bool> open: UI.overlay == "launcher";
     width: 36px;
-    height: 36px;
-    border-radius: 18px;
-    background: root.open ? Style.tonal : luna.pressed ? Style.pressed : transparent;
+    height: 28px;
+    border-radius: Style.radius;
+    background: root.open ? Style.chosen : luna.pressed ? Style.pressed : luna.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
-    Rectangle {
-        width: 34px;
-        height: 34px;
-        border-radius: 17px;
-        opacity: root.open ? 0 : luna.has-hover ? 1 : 0.4;
-        background: @radial-gradient(circle, Style.accent.with-alpha(0.45) 0%, Style.accent.with-alpha(0.12) 45%, transparent 70%);
-        animate opacity { duration: Style.motion-fast; }
-    }
     Image {
-        width: luna.pressed ? 20px : luna.has-hover ? 27px : 25px;
+        width: luna.pressed ? 18px : luna.has-hover ? 24px : 22px;
         height: self.width;
         source: Brand.launcher;
         image-fit: contain;
         // Tinted like the rest of the bar, so it follows the theme's colours.
-        colorize: root.open ? Style.on-tonal : Style.accent;
+        colorize: root.open ? Style.on-chosen : Style.accent;
         animate width { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
         animate colorize { duration: Style.motion-fast; }
     }
@@ -378,8 +373,8 @@ component LunaButton inherits Rectangle {
 component MediaChip inherits Rectangle {
     property <MediaPlayerInfo> player: Media.player;
     width: row.preferred-width;
-    height: 36px;
-    border-radius: 18px;
+    height: 32px;
+    border-radius: Style.radius;
     background: touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     touch := TouchArea { clicked => { UI.open-dashboard(1); } }
@@ -388,12 +383,13 @@ component MediaChip inherits Rectangle {
         padding-right: 6px;
         spacing: 8px;
         Rectangle {
-            width: 28px;
-            height: 28px;
-            border-radius: 14px;
-            background: Style.tonal;
-            cover := Picture { path: root.player.art-path; radii: [14px, 14px, 14px, 14px]; }
-            if !cover.loaded: Icon { name: "music"; width: 15px; height: 15px; color: Style.on-tonal; }
+            width: 24px;
+            height: 24px;
+            border-radius: Style.radius;
+            border-width: 1px;
+            border-color: Style.line;
+            cover := Picture { path: root.player.art-path; radii: [Style.radius, Style.radius, Style.radius, Style.radius]; }
+            if !cover.loaded: Icon { name: "music"; width: 14px; height: 14px; color: Style.text; }
         }
         VerticalLayout {
             alignment: center;
@@ -415,8 +411,8 @@ component MediaChip inherits Rectangle {
         IconButton {
             y: (parent.height - self.height) / 2;
             icon: root.player.playing ? "pause" : "play";
-            size: 26px;
-            icon-size: 14px;
+            size: 24px;
+            icon-size: 13px;
             active: root.player.playing;
             clicked => {
                 UI.close-popup();
@@ -426,22 +422,20 @@ component MediaChip inherits Rectangle {
     }
 }
 
-// Processor and memory use as two small meters. Opens the performance tab.
-// One reading as the bar shows it: a coloured disc with its icon, and the value.
+// One reading as the bar shows it: its icon in its colour in a box, and the value.
 component Reading inherits HorizontalLayout {
     in property <string> icon;
     in property <string> value;
     in property <color> tint;
-    in property <color> ink;
     spacing: 6px;
     Rectangle {
         y: (parent.height - self.height) / 2;
-        width: 24px;
-        height: 24px;
-        border-radius: 12px;
-        background: root.tint;
-        animate background { duration: Style.motion-fast; }
-        Icon { name: root.icon; width: 14px; height: 14px; color: root.ink; }
+        width: 22px;
+        height: 22px;
+        border-radius: Style.radius;
+        border-width: 1px;
+        border-color: root.tint.with-alpha(0.5);
+        Icon { name: root.icon; width: 14px; height: 14px; color: root.tint; }
     }
     Text {
         text: root.value;
@@ -453,19 +447,18 @@ component Reading inherits HorizontalLayout {
 }
 
 // Processor, memory and temperature as readings in the colour chosen in Settings, together on
-// the item's island or each on a pill of its own (Prefs.usage-layout). A busy one turns red.
+// the item's island or each on one of its own (Prefs.usage-layout). A busy one turns red.
 component UsageChip inherits Rectangle {
     property <bool> apart: Prefs.usage-layout == "apart";
     property <color> tint: Style.tint(Prefs.usage-color);
-    property <color> ink: Style.on-tint(Prefs.usage-color);
     property <[{icon: string, value: string, busy: bool}]> readings: [
         { icon: "cpu", value: Math.round(System.cpu * 100) + "%", busy: System.cpu > 0.85 },
         { icon: "memory", value: Math.round(System.memory * 100) + "%", busy: System.memory > 0.85 },
         { icon: "thermometer", value: System.temperature > 0 ? Math.round(System.temperature) + "°C" : "", busy: System.temperature > 85 },
     ];
     width: row.preferred-width;
-    height: root.apart ? Style.island : 36px;
-    border-radius: self.height / 2;
+    height: root.apart ? Style.island : 28px;
+    border-radius: Style.radius;
     background: !root.apart && touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     touch := TouchArea { clicked => { UI.open-dashboard(2); } }
@@ -475,17 +468,18 @@ component UsageChip inherits Rectangle {
         spacing: root.apart ? PanelLayout.spacing : 12px;
         for reading in root.readings: Rectangle {
             visible: reading.value != "";
-            width: self.visible ? pill.preferred-width : 0px;
-            border-radius: self.height / 2;
+            width: self.visible ? content.preferred-width : 0px;
+            border-radius: Style.radius;
+            border-width: root.apart ? 1px : 0px;
+            border-color: Style.line;
             background: root.apart ? (touch.has-hover ? Style.panel.mix(Style.hover, 0.5) : Style.panel) : transparent;
-            pill := HorizontalLayout {
-                padding-left: root.apart ? 6px : 0px;
+            content := HorizontalLayout {
+                padding-left: root.apart ? 7px : 0px;
                 padding-right: root.apart ? 12px : 0px;
                 Reading {
                     icon: reading.icon;
                     value: reading.value;
                     tint: reading.busy ? Style.danger : root.tint;
-                    ink: reading.busy ? Style.base : root.ink;
                 }
             }
         }
@@ -497,8 +491,8 @@ component WindowTitle inherits Rectangle {
     in property <bool> vertical;
     property <AppInfo> app: Apps.get(Workspaces.focused-window.app-id + ".desktop");
     property <bool> has-title: Workspaces.focused-window.title != "";
-    // The title without the application's name it often ends with ("… - Discord"): the pill
-    // shows the name already.
+    // The title without the application's name it often ends with ("… - Discord"): the
+    // name is shown already.
     pure function bare(title: string, name: string) -> string {
         name == "" || title == name ? title
             : title.ends-with(" - " + name) ? title.replace-all(" - " + name, "")
@@ -507,10 +501,10 @@ component WindowTitle inherits Rectangle {
             : title.ends-with(" | " + name) ? title.replace-all(" | " + name, "")
             : title
     }
-    // Along a top or bottom bar: a pill of its own hugging the icon, the application's name and
+    // Along a top or bottom bar: a box of its own hugging the icon, the application's name and
     // the title on one line, at most as wide as the free space and as Settings allows (the
     // title then ends in "…"), easing to each new title's width.
-    if root.has-title && !root.vertical: pill := Rectangle {
+    if root.has-title && !root.vertical: box := Rectangle {
         property <string> name: root.app.name != "" ? root.app.name : Workspaces.focused-window.app-id;
         property <string> title: root.bare(Workspaces.focused-window.title, self.name);
         property <color> tint: Style.tint(Prefs.title-color);
@@ -518,20 +512,23 @@ component WindowTitle inherits Rectangle {
         width: min(parent.width, Prefs.title-width * 1px, line.preferred-width);
         height: Style.island;
         y: (parent.height - self.height) / 2;
-        border-radius: self.height / 2;
+        border-radius: Style.radius;
+        border-width: 1px;
+        border-color: Style.line;
         background: Style.panel;
         animate width { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
         clip: true;
         line := HorizontalLayout {
-            padding-left: (Style.island - 26px) / 2;
+            padding-left: (Style.island - 24px) / 2;
             padding-right: 5px;
             spacing: 10px;
             Rectangle {
                 y: (parent.height - self.height) / 2;
-                width: 26px;
-                height: 26px;
-                border-radius: 13px;
-                background: Style.tonal;
+                width: 24px;
+                height: 24px;
+                border-radius: Style.radius;
+                border-width: 1px;
+                border-color: Style.line;
                 if Workspaces.focused-window.icon.width > 0: Image {
                     width: 17px;
                     height: 17px;
@@ -542,33 +539,33 @@ component WindowTitle inherits Rectangle {
                     name: "window";
                     width: 15px;
                     height: 15px;
-                    color: Style.on-tonal;
+                    color: Style.text;
                 }
             }
-            if pill.name != "": Text {
+            if box.name != "": Text {
                 max-width: 140px;
-                text: pill.name;
-                color: pill.tint;
+                text: box.name;
+                color: box.tint;
                 font-size: Style.font-small;
                 font-weight: 600;
                 vertical-alignment: center;
                 overflow: elide;
             }
-            // The title on a capsule of its own, like the clock's time and the readings.
-            if pill.title != pill.name: Rectangle {
+            // The title on a block of its own, like the clock's time.
+            if box.title != box.name: Rectangle {
                 y: (parent.height - self.height) / 2;
                 horizontal-stretch: 1;
                 min-width: 0px;
                 preferred-width: title.preferred-width + 24px;
                 height: Style.island - 10px;
-                border-radius: self.height / 2;
-                background: pill.tint;
+                border-radius: Style.radius;
+                background: box.tint;
                 animate background { duration: Style.motion-fast; }
                 title := Text {
                     x: 12px;
                     width: parent.width - 24px;
-                    text: pill.title;
-                    color: pill.ink;
+                    text: box.title;
+                    color: box.ink;
                     font-size: Style.font-small + 0.5px;
                     font-weight: 600;
                     vertical-alignment: center;
@@ -577,37 +574,40 @@ component WindowTitle inherits Rectangle {
             }
         }
     }
-    // Down a side bar: the icon, and the title turned to run down the bar.
-    if root.has-title && root.vertical && Workspaces.focused-window.icon.width > 0: Image {
-        x: (parent.width - self.width) / 2;
-        width: 18px;
-        height: 18px;
-        source: Workspaces.focused-window.icon;
-        image-fit: contain;
-    }
-    if root.has-title && root.vertical && Workspaces.focused-window.icon.width == 0: Icon {
-        x: (parent.width - self.width) / 2;
-        name: "window";
-        width: 16px;
-        height: 16px;
-        color: Style.accent;
-    }
+    // Down a side bar: the icon, and the title turned to run down the bar under it.
     if root.has-title && root.vertical: Rectangle {
-        y: 28px;
-        height: parent.height - self.y;
-        clip: true;
-        Text {
-            // Laid out horizontally, then turned to run down the bar.
-            width: parent.height;
-            height: 20px;
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
-            transform-rotation: 90deg;
-            text: Workspaces.focused-window.title;
-            color: Style.text;
-            font-size: Style.font-small;
-            vertical-alignment: center;
-            overflow: elide;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: Style.island;
+        height: min(parent.height, 34px + turned.preferred-width + 10px, Prefs.title-width * 1px);
+        border-radius: Style.radius;
+        border-width: 1px;
+        border-color: Style.line;
+        background: Style.panel;
+        animate height { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+        if Workspaces.focused-window.icon.width > 0: Image {
+            y: 8px;
+            width: 18px;
+            height: 18px;
+            source: Workspaces.focused-window.icon;
+            image-fit: contain;
+        }
+        if Workspaces.focused-window.icon.width == 0: Icon { y: 9px; name: "window"; width: 16px; height: 16px; color: Style.text; }
+        Rectangle {
+            y: 34px;
+            height: parent.height - self.y - 8px;
+            clip: true;
+            turned := Text {
+                // Laid out horizontally, then turned.
+                width: parent.height;
+                height: 20px;
+                transform-rotation: 90deg;
+                text: Workspaces.focused-window.title;
+                color: Style.text;
+                font-size: Style.font-small;
+                vertical-alignment: center;
+                overflow: elide;
+            }
         }
     }
 }
@@ -616,9 +616,9 @@ component TrayIcon inherits Rectangle {
     in property <string> id;
     in property <image> icon;
     in property <bool> is-menu;
-    width: 30px;
-    height: 30px;
-    border-radius: 15px;
+    width: 28px;
+    height: 28px;
+    border-radius: Style.radius;
     background: touch.has-hover ? Style.hover : transparent;
     property <length> anchor: Style.bar-horizontal ? Style.bar-offset + self.absolute-position.x + self.width / 2 : Style.bar-offset + self.absolute-position.y + self.height / 2;
     Image { source: root.icon; width: 18px; height: 18px; image-fit: contain; }
@@ -655,8 +655,8 @@ component ClockItem inherits Rectangle {
     property <color> ink: Style.on-tint(Prefs.clock-color);
     property <length> anchor: root.vertical ? Style.bar-offset + self.absolute-position.y + self.height / 2 : Style.bar-offset + self.absolute-position.x + self.width / 2;
     width: root.vertical ? 36px : line.preferred-width;
-    height: root.vertical ? stack.preferred-height + 12px : root.apart ? Style.island : 36px;
-    border-radius: 18px;
+    height: root.vertical ? stack.preferred-height + 12px : root.apart ? Style.island : 32px;
+    border-radius: Style.radius;
     background: root.vertical && root.open ? root.tint : !root.apart && !root.open && touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     stack := VerticalLayout {
@@ -682,15 +682,17 @@ component ClockItem inherits Rectangle {
             horizontal-alignment: center;
         }
     }
-    // The date, then the time on a pill in the clock's colour; on the item's island together,
-    // or the date on a pill of its own (Prefs.clock-layout).
+    // The date, then the time on a block in the clock's colour; on the item's island together,
+    // or the date on one of its own (Prefs.clock-layout).
     line := HorizontalLayout {
         padding-left: root.apart ? 0px : 6px;
         padding-right: root.apart ? 0px : 5px;
         spacing: root.apart ? PanelLayout.spacing : 8px;
         if !root.vertical && Prefs.clock-date: Rectangle {
             width: date.preferred-width + (root.apart ? 28px : 8px);
-            border-radius: self.height / 2;
+            border-radius: Style.radius;
+            border-width: root.apart ? 1px : 0px;
+            border-color: Style.line;
             background: root.apart ? (touch.has-hover ? Style.panel.mix(Style.hover, 0.5) : Style.panel) : transparent;
             date := Text {
                 text: Time.short-date;
@@ -704,13 +706,13 @@ component ClockItem inherits Rectangle {
         if !root.vertical: Rectangle {
             y: (parent.height - self.height) / 2;
             width: time.preferred-width + 24px;
-            height: root.apart ? parent.height : parent.height - 10px;
-            border-radius: self.height / 2;
-            background: root.open ? Style.text : root.tint;
+            height: root.apart ? parent.height : parent.height - 6px;
+            border-radius: Style.radius;
+            background: root.open ? Style.accent : root.tint;
             animate background { duration: Style.motion-fast; }
             time := Text {
                 text: Time.clock;
-                color: root.open ? Style.base : root.ink;
+                color: root.open ? Style.accent-ink : root.ink;
                 font-size: root.time-size;
                 font-weight: 700;
                 horizontal-alignment: center;
@@ -723,7 +725,7 @@ component ClockItem inherits Rectangle {
 
 component SettingsButton inherits IconButton {
     icon: "settings";
-    size: 30px;
+    size: 28px;
     icon-size: 17px;
     active: UI.overlay == "settings";
     clicked => { UI.toggle-overlay("settings"); }
@@ -731,16 +733,16 @@ component SettingsButton inherits IconButton {
 
 component WidgetsButton inherits IconButton {
     icon: "widgets";
-    size: 30px;
+    size: 28px;
     icon-size: 17px;
     clicked => { Widgets.edit(); }
 }
 
 component PowerButton inherits IconButton {
     icon: "power";
-    size: 30px;
+    size: 28px;
     icon-size: 17px;
-    tint: UI.overlay == "power" ? Style.accent-ink : Style.danger;
+    tint: UI.overlay == "power" ? Style.on-chosen : Style.danger;
     active: UI.overlay == "power";
     clicked => { UI.toggle-overlay("power"); }
 }
@@ -750,9 +752,9 @@ component AppButton inherits Rectangle {
     in property <string> app;
     // Mentioning Apps.all looks the application up again once the background scan has found it.
     property <AppInfo> info: Apps.all.length >= 0 ? Apps.get(root.app) : Apps.get(root.app);
-    width: 30px;
-    height: 30px;
-    border-radius: 15px;
+    width: 28px;
+    height: 28px;
+    border-radius: Style.radius;
     background: touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     if root.info.icon.width > 0: Image { width: 20px; height: 20px; source: root.info.icon; image-fit: contain; }
@@ -771,9 +773,9 @@ component CommandButton inherits Rectangle {
     in property <bool> vertical;
     property <string> label: PanelLayout.command-label(root.item);
     property <bool> compact: root.vertical || root.label == "";
-    width: root.compact ? 30px : row.preferred-width;
-    height: 30px;
-    border-radius: 15px;
+    width: root.compact ? 28px : row.preferred-width;
+    height: 28px;
+    border-radius: Style.radius;
     background: touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     if root.compact: Icon { name: "terminal"; width: 17px; height: 17px; color: Style.text; }
@@ -808,7 +810,7 @@ export component BarItem inherits Rectangle {
     // Its place in PanelLayout.entries.
     in property <int> index;
     in property <bool> vertical;
-    // The status pill moved: where the clipboard popout lines up when a shortcut opens it.
+    // The status icons moved: where the clipboard popout lines up when a shortcut opens it.
     callback status-moved(anchor: length);
     // Arranging (panel/editor.slint): the editor's copy of the bar shows every item, the empty
     // ones and the spacers too, and lets them be dragged along it and taken out. `dragged` is
@@ -833,8 +835,8 @@ export component BarItem inherits Rectangle {
     z: root.in-hand ? 1 : 0;
     property <bool> grows: PanelLayout.stretches(root.id);
     property <length> extent: root.vertical ? box.preferred-height : box.preferred-width;
-    // Its piece of an island: joined to the neighbours that share it, rounded where the island
-    // starts or ends, with a little room inside those ends.
+    // Its piece of an island: joined to the neighbours that share it, with a little room
+    // inside where the island starts or ends.
     property <bool> island: PanelLayout.has-island(root.id) && root.extent > 0;
     property <bool> joins-before: PanelLayout.joins(root.index, -1, root.vertical);
     property <bool> joins-after: PanelLayout.joins(root.index, 1, root.vertical);
@@ -858,16 +860,25 @@ export component BarItem inherits Rectangle {
         y: root.in-hand && root.vertical ? root.pointer - root.centre : 0px;
         width: parent.width;
         height: parent.height;
+        // Outlined, but not where it goes on in a neighbour: that side lies outside the clip.
         if root.island: Rectangle {
+            property <length> over-before: root.joins-before ? 16px : 0px;
+            property <length> over-after: root.joins-after ? 16px : 0px;
             x: root.vertical ? (parent.width - Style.island) / 2 : root.before;
             y: root.vertical ? root.before : (parent.height - Style.island) / 2;
             width: root.vertical ? Style.island : parent.width - root.before - root.after;
             height: root.vertical ? parent.height - root.before - root.after : Style.island;
-            background: Style.panel;
-            border-top-left-radius: root.joins-before ? 0px : Style.island / 2;
-            border-top-right-radius: (root.vertical ? root.joins-before : root.joins-after) ? 0px : Style.island / 2;
-            border-bottom-left-radius: (root.vertical ? root.joins-after : root.joins-before) ? 0px : Style.island / 2;
-            border-bottom-right-radius: root.joins-after ? 0px : Style.island / 2;
+            clip: true;
+            Rectangle {
+                x: root.vertical ? 0px : -parent.over-before;
+                y: root.vertical ? -parent.over-before : 0px;
+                width: parent.width + (root.vertical ? 0px : parent.over-before + parent.over-after);
+                height: parent.height + (root.vertical ? parent.over-before + parent.over-after : 0px);
+                background: Style.panel;
+                border-radius: Style.radius;
+                border-width: 1px;
+                border-color: Style.line;
+            }
         }
         if root.id == "title": WindowTitle {
             x: root.vertical ? 0px : PanelLayout.spacing / 2;
@@ -895,7 +906,7 @@ export component BarItem inherits Rectangle {
                 for item in Tray.items: TrayIcon { visible: item.status != "passive"; id: item.id; icon: item.icon; is-menu: item.item-is-menu; }
             }
             if root.id == "clock": ClockItem { vertical: root.vertical; }
-            if root.id == "status": StatusPill {
+            if root.id == "status": StatusIcons {
                 vertical: root.vertical;
                 changed anchor => { root.status-moved(self.anchor); }
             }
@@ -921,7 +932,7 @@ export component BarItem inherits Rectangle {
             y: root.vertical ? PanelLayout.spacing / 2 : (parent.height - self.height) / 2;
             width: root.vertical ? Style.island : parent.width - PanelLayout.spacing;
             height: root.vertical ? parent.height - PanelLayout.spacing : Style.island;
-            border-radius: Style.island / 2;
+            border-radius: Style.radius;
             border-width: 1px;
             border-color: Style.text.with-alpha(0.35);
             background: Style.panel.with-alpha(0.5);
@@ -940,7 +951,6 @@ export component BarItem inherits Rectangle {
             y: !root.vertical ? (parent.height - self.height) / 2 : root.lands-before ? -2px : parent.height - 2px;
             width: root.vertical ? Style.island : 4px;
             height: root.vertical ? 4px : Style.island;
-            border-radius: 2px;
             background: Style.accent;
         }
         if root.in-hand || hold.has-hover: Rectangle {
@@ -948,7 +958,7 @@ export component BarItem inherits Rectangle {
             y: root.vertical ? PanelLayout.spacing / 2 - 2px : (parent.height - self.height) / 2;
             width: root.vertical ? Style.island + 4px : parent.width - PanelLayout.spacing + 4px;
             height: root.vertical ? parent.height - PanelLayout.spacing + 4px : Style.island + 4px;
-            border-radius: self.height / 2;
+            border-radius: Style.radius;
             border-width: 2px;
             border-color: Style.accent;
         }
@@ -969,7 +979,7 @@ export component BarItem inherits Rectangle {
             y: root.vertical ? PanelLayout.spacing / 2 : (parent.height - Style.island) / 2 - 6px;
             width: 20px;
             height: 20px;
-            border-radius: 10px;
+            border-radius: Style.radius;
             background: Style.danger;
             Icon { name: "close"; width: 12px; height: 12px; color: Style.base; }
             remove := TouchArea { clicked => { PanelLayout.remove(root.index); } }

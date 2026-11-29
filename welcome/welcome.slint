@@ -7,8 +7,9 @@ import { UI } from "../state/ui.slint";
 import { Author } from "../state/author.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
+import { Emblem } from "../components/emblem.slint";
 import { TextButton, Keycap } from "../components/controls.slint";
-import { Group, Setting } from "../components/choices.slint";
+import { Group, Setting, Title } from "../components/choices.slint";
 
 // A labelled shortcut with the keys LunaDash currently binds to `action`.
 component ShortcutPreview inherits Setting {
@@ -24,7 +25,7 @@ export component Welcome inherits Overlay {
     name: "welcome";
     namespace: "lunadash-welcome";
     content-width: 760px;
-    content-height: 600px;
+    content-height: 630px;
 
     // Seen: not shown again, and LunaDash's first-run setup is complete, so later
     // sessions start the user's startup applications.
@@ -47,19 +48,11 @@ export component Welcome inherits Overlay {
         // The project on the left, its author on the right.
         HorizontalLayout {
             spacing: Style.spacing-lg;
-            // 128 px, scaled with a good filter: drawing the 512 px logo at 64 px aliased it.
-            Image {
-                source: @image-url("../assets/lunadash-128.png");
-                width: 64px;
-                height: 64px;
-                y: (parent.height - self.height) / 2;
-                image-fit: contain;
-            }
+            Emblem { y: (parent.height - self.height) / 2; }
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
-                Text { text: @tr("Welcome to LunaDash"); color: Style.text; font-size: 26px; font-weight: 700; overflow: elide; }
-                Text { text: @tr("Here is how to get around."); color: Style.muted; overflow: elide; }
+                Title { caption: "歓迎 · " + @tr("Here is how to get around."); title: @tr("Welcome to LunaDash"); }
             }
             HorizontalLayout {
                 spacing: Style.spacing-md;
@@ -79,7 +72,7 @@ export component Welcome inherits Overlay {
                                 name: "globe";
                                 width: 16px;
                                 height: 16px;
-                                color: link-touch.has-hover ? Style.text : Style.accent;
+                                color: link-touch.has-hover ? Style.text : Style.muted;
                             }
                             clicked => { Shell.exec("xdg-open https://" + Author.github); }
                         }
@@ -90,8 +83,8 @@ export component Welcome inherits Overlay {
                     height: 56px;
                     y: (parent.height - self.height) / 2;
                     border-radius: self.width / 2;
-                    border-width: 2px;
-                    border-color: Style.accent-soft;
+                    border-width: 1px;
+                    border-color: Style.line;
                     clip: true;
                     Image {
                         source: @image-url("../assets/author-avatar.png");
@@ -104,7 +97,6 @@ export component Welcome inherits Overlay {
         }
 
         if Compositor.bindings.length > 0: Group {
-            icon: "keyboard";
             title: @tr("Keyboard shortcuts");
             ShortcutPreview { action: "toggle-launcher"; title: @tr("Launcher"); icon: "apps"; }
             ShortcutPreview { action: "fullscreen-window"; title: @tr("Fullscreen"); icon: "maximize"; }
@@ -119,7 +111,6 @@ export component Welcome inherits Overlay {
         }
         // Where the compositor does not report its shortcuts (anything but LunaDash).
         if Compositor.bindings.length == 0: Group {
-            icon: "info";
             title: @tr("Getting around");
             Setting { wide: true; icon: "apps"; title: @tr("Launcher"); description: @tr("Click the diamond in the panel or the apps button in the dock."); }
             Setting { wide: true; icon: "dashboard"; title: @tr("Dashboard"); description: @tr("Click the moon in the panel for quick settings, media, performance and notifications."); }

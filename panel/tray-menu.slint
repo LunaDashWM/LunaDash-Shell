@@ -16,9 +16,9 @@ export component TrayMenu inherits PanelPopup {
     if Tray.menu.length == 0: Text { text: @tr("Loading…"); color: Style.muted; }
     for entry in Tray.menu: Rectangle {
         height: entry.separator ? 9px : 30px;
-        border-radius: 8px;
+        border-radius: Style.radius;
         background: !entry.separator && entry.enabled && !entry.has-children && touch.has-hover ? Style.hover : transparent;
-        if entry.separator: Rectangle { height: 1px; background: Style.hairline; }
+        if entry.separator: Rectangle { height: 1px; background: Style.line; }
         if !entry.separator: HorizontalLayout {
             padding-left: 8px + entry.depth * 14px;
             padding-right: 8px;
@@ -26,7 +26,7 @@ export component TrayMenu inherits PanelPopup {
             Text {
                 width: 14px;
                 text: entry.checked ? (entry.toggle-type == "radio" ? "●" : "✓") : "";
-                color: Style.accent;
+                color: Style.text;
                 vertical-alignment: center;
             }
             Text {

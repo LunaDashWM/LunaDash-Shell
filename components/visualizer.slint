@@ -44,7 +44,9 @@ export component Visualizer inherits Rectangle {
     Rectangle {
         y: root.base - 1px;
         height: 2px;
-        border-radius: 1px;
         background: root.tint.with-alpha(0.5);
+        // It fades in with the sound.
+        opacity: root.active ? 1 : 0;
+        animate opacity { duration: Style.motion-slow; easing: ease-out; }
     }
 }

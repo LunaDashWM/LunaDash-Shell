@@ -5,7 +5,7 @@ import { UI } from "../state/ui.slint";
 import { Style } from "../style/style.slint";
 import { PanelPopup } from "popup.slint";
 import { TextButton, TextField, IconButton } from "../components/controls.slint";
-import { ActionCard, CardHead, Heading, Setting, SwitchCard } from "../components/choices.slint";
+import { ActionCard, CardHead, Heading, Setting, SwitchCard, Title } from "../components/choices.slint";
 import { ScrollArea } from "../components/scroll.slint";
 
 export component NetworkPopup inherits PanelPopup {
@@ -41,6 +41,7 @@ export component NetworkPopup inherits PanelPopup {
     }
     Timer { interval: 15s; running: root.showing; triggered => { Network.scan(); } }
 
+    Title { caption: "網 · NETWORK"; title: @tr("Network"); }
     if !Network.available: CardHead { icon: "wifi-off"; title: @tr("Network"); description: @tr("NetworkManager is not running."); }
     if Network.available: Setting {
         icon: !Network.connected ? "wifi-off" : Network.kind == "wifi" ? "wifi" : "ethernet";
@@ -60,7 +61,7 @@ export component NetworkPopup inherits PanelPopup {
     if Network.available && Network.wifi-enabled && (Network.networks.length > 0 || Network.error != ""): VerticalLayout {
         spacing: Style.spacing-sm;
         HorizontalLayout {
-            Heading { horizontal-stretch: 1; icon: "wifi"; title: @tr("Wi-Fi networks"); }
+            Heading { horizontal-stretch: 1; title: @tr("Wi-Fi networks"); }
             IconButton { icon: "reboot"; clicked => { Network.scan(); } }
         }
         if Network.error != "": Text {

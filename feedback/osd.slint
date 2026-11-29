@@ -56,27 +56,29 @@ export component Osd inherits PanelWindow {
             padding: 12px;
             padding-top: 14px;
             spacing: 10px;
-            // A thick M3 track that fills from the bottom.
-            track := Rectangle {
+            // A scale that fills from the bottom, with the sign of what it is of under it.
+            Rectangle {
                 vertical-stretch: 1;
                 width: 34px;
-                border-radius: 17px;
-                background: Style.elevated;
-                clip: true;
+                border-radius: Style.radius;
+                border-width: 1px;
+                border-color: Style.line;
                 Rectangle {
-                    y: parent.height - self.height;
-                    height: max(parent.width, parent.height * clamp(root.value, 0, 1));
-                    border-radius: 17px;
-                    background: root.value > 1 ? Style.warning : Style.accent;
+                    x: 4px;
+                    y: parent.height - self.height - 4px;
+                    width: parent.width - 8px;
+                    height: (parent.height - 8px) * clamp(root.value, 0, 1);
+                    border-radius: Style.corner(2px);
+                    background: root.value > 1 ? Style.warning : Style.chosen;
                     animate height { duration: Style.motion-fast; }
                 }
-                Icon {
-                    y: parent.height - self.height - 9px;
-                    name: root.kind == "brightness" ? "brightness" : root.muted ? "volume-mute" : root.volume < 0.4 ? "volume-low" : "volume";
-                    width: 16px;
-                    height: 16px;
-                    color: root.value > 0.05 ? Style.accent-ink : Style.text;
-                }
+            }
+            Icon {
+                x: (parent.width - self.width) / 2;
+                name: root.kind == "brightness" ? "brightness" : root.muted ? "volume-mute" : root.volume < 0.4 ? "volume-low" : "volume";
+                width: 16px;
+                height: 16px;
+                color: Style.text;
             }
             Text {
                 text: Math.round(root.value * 100);

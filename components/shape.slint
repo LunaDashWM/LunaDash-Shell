@@ -2,8 +2,8 @@
 
 import { Style } from "../style/style.slint";
 
-// A card in the sheet colour, rounded all round and lifted by a shadow; drawers slide it in
-// from a screen edge.
+// A card in the sheet colour, outlined and lifted by a shadow; drawers slide it in from a
+// screen edge.
 export component Drawer {
     in property <length> body-width: 300px;
     in property <length> body-height: 200px;
@@ -19,6 +19,8 @@ export component Drawer {
         cache-rendering-hint: root.moving;
         background: root.color;
         border-radius: Style.panel-radius;
+        border-width: 1px;
+        border-color: Style.line;
         drop-shadow-blur: 22px;
         drop-shadow-color: Style.shadow;
         drop-shadow-offset-y: 6px;

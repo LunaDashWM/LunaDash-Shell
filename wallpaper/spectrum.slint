@@ -36,6 +36,6 @@ export component DesktopSpectrum inherits PanelWindow {
         owner: "desktop@" + Shell.screen.name;
         active: root.playing;
         hanging: Prefs.spectrum-edge == "top";
-        tint: Style.tint(Prefs.spectrum-color);
+        tint: Prefs.spectrum-color < 0 ? Style.accent : Style.tint(Prefs.spectrum-color);
     }
 }

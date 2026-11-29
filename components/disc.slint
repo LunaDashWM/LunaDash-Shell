@@ -50,16 +50,16 @@ export component Disc inherits Rectangle {
             border-width: 1px;
             border-color: #ffffff12;
         }
-        // The label: the cover, or the accent with a note.
+        // The label: the cover, or a note.
         label := Rectangle {
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             width: parent.width * 0.64;
             height: self.width;
             border-radius: self.width / 2;
-            background: Style.primary-container;
+            background: Style.elevated;
             cover := Picture { path: root.art; radii: [label.width / 2, label.width / 2, label.width / 2, label.width / 2]; }
-            if !cover.loaded: Icon { name: "music"; width: 34%; height: 34%; color: Style.on-primary-container; }
+            if !cover.loaded: Icon { name: "music"; width: 34%; height: 34%; color: Style.text; }
         }
         // The spindle hole.
         Rectangle {

@@ -1,0 +1,19 @@
+// The last minute of something in 0..1, as columns.
+
+import { Style } from "../style/style.slint";
+
+export component History inherits Rectangle {
+    in property <[float]> values;
+    border-radius: Style.radius;
+    border-width: 1px;
+    border-color: Style.line;
+    clip: true;
+    for value[i] in root.values: Rectangle {
+        x: i * parent.width / max(1, root.values.length);
+        y: parent.height - self.height;
+        width: parent.width / max(1, root.values.length) - 1px;
+        height: parent.height * clamp(value, 0, 1);
+        background: Style.accent.with-alpha(0.35 + 0.65 * clamp(value, 0, 1));
+        animate height { duration: Style.motion; easing: ease-out; }
+    }
+}

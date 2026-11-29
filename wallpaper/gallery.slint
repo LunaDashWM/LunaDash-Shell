@@ -9,7 +9,7 @@ import { UI } from "../state/ui.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
 import { TextButton, IconButton } from "../components/controls.slint";
-import { ChoiceTile, Heading } from "../components/choices.slint";
+import { ChoiceTile, Title } from "../components/choices.slint";
 import { Picture } from "../components/picture.slint";
 import { Wallpapers } from "wallpaper.slint";
 
@@ -22,11 +22,11 @@ component Thumb inherits Rectangle {
     in property <bool> folder;
     in property <bool> video;
     callback clicked();
-    border-radius: Style.radius-medium;
-    background: Style.elevated;
+    border-radius: Style.radius;
+    background: Style.card;
     border-width: root.selected ? 3px : touch.has-hover ? 1px : 0;
-    border-color: root.selected ? Style.accent : Style.border;
-    property <length> inner: root.border-radius - 3px;
+    border-color: root.selected ? Style.chosen : Style.line;
+    property <length> inner: max(0px, root.border-radius - 3px);
     if root.path == "": Image {
         x: 3px;
         y: 3px;
@@ -50,7 +50,7 @@ component Thumb inherits Rectangle {
         y: 10px;
         width: 26px;
         height: 26px;
-        border-radius: 13px;
+        border-radius: Style.radius;
         background: #000000a0;
         Icon { name: "play"; width: 12px; height: 12px; color: #ffffff; }
     }
@@ -81,9 +81,9 @@ component Thumb inherits Rectangle {
         y: 8px;
         width: 22px;
         height: 22px;
-        border-radius: 11px;
-        background: Style.accent;
-        Icon { name: "check"; width: 14px; height: 14px; color: Style.accent-ink; }
+        border-radius: Style.radius;
+        background: Style.chosen;
+        Icon { name: "check"; width: 14px; height: 14px; color: Style.on-chosen; }
     }
     touch := TouchArea { clicked => { root.clicked(); } }
 }
@@ -123,14 +123,11 @@ export component Gallery inherits Overlay {
         // Places
         Rectangle {
             width: 220px;
-            background: Style.surface.with-alpha(0.5);
-            border-top-left-radius: Style.radius;
-            border-bottom-left-radius: Style.radius;
             VerticalLayout {
                 padding: Style.spacing-lg;
                 spacing: 2px;
                 alignment: start;
-                Heading { padding-bottom: Style.spacing-md; icon: "image"; title: @tr("Wallpaper"); }
+                Title { padding-bottom: Style.spacing-md; caption: "壁紙 · GALLERY"; title: @tr("Wallpaper"); }
                 for place in root.places: VerticalLayout {
                     padding-bottom: place.path != "" ? 6px : 0px;
                     if place.path != "": ChoiceTile {
@@ -147,7 +144,7 @@ export component Gallery inherits Overlay {
                 TextButton { icon: "file"; text: @tr("Choose file…"); clicked => { Wallpapers.pick-file(); } }
             }
         }
-        Rectangle { width: 1px; background: Style.hairline; }
+        Rectangle { width: 1px; background: Style.line; }
         VerticalLayout {
             horizontal-stretch: 1;
             padding: Style.spacing-xl;
@@ -157,16 +154,16 @@ export component Gallery inherits Overlay {
                 IconButton {
                     icon: "arrow-up";
                     size: 36px;
+                    outlined: true;
                     y: (parent.height - self.height) / 2;
                     clicked => { root.go(Files.parent(root.dir)); }
                 }
                 Rectangle {
                     horizontal-stretch: 1;
                     height: 36px;
-                    border-radius: 18px;
-                    background: Style.elevated;
+                    border-radius: Style.radius;
                     border-width: 1px;
-                    border-color: folder.has-focus ? Style.accent.with-alpha(0.6) : Style.border;
+                    border-color: folder.has-focus ? Style.chosen : Style.line;
                     HorizontalLayout {
                         padding-left: 14px;
                         padding-right: 14px;
@@ -181,7 +178,7 @@ export component Gallery inherits Overlay {
                         }
                     }
                 }
-                IconButton { icon: "close"; size: 36px; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
+                IconButton { icon: "close"; size: 36px; outlined: true; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
             }
             ScrollArea {
                 vertical-stretch: 1;

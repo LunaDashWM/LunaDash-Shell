@@ -4,7 +4,7 @@ import { PanelWindow, Layer, ExclusiveMode, Notifications } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
-import { Card, IconBlob, IconButton, TextButton } from "../components/controls.slint";
+import { Card, IconBox, IconButton, TextButton } from "../components/controls.slint";
 import { Drawer } from "../components/shape.slint";
 
 export component Toasts inherits PanelWindow {
@@ -58,14 +58,14 @@ export component Toasts inherits PanelWindow {
             row := HorizontalLayout {
                 padding: Style.spacing-md;
                 spacing: Style.spacing-md;
-                if n.image.width == 0: IconBlob { size: 42px; icon: "bell"; image: n.icon; }
+                if n.image.width == 0: IconBox { size: 42px; icon: "bell"; image: n.icon; }
                 // An attached picture keeps its corners: `clip` cannot round it.
                 if n.image.width > 0: Image { width: 42px; height: 42px; source: n.image; image-fit: cover; }
                 VerticalLayout {
                     horizontal-stretch: 1;
                     spacing: 2px;
                     HorizontalLayout {
-                        Text { text: n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; overflow: elide; }
+                        Text { text: "// " + n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; overflow: elide; }
                         Text { text: n.time; color: Style.muted; font-size: Style.font-small; }
                     }
                     Text { text: n.summary; color: Style.text; font-weight: 600; wrap: word-wrap; }

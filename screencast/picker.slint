@@ -8,7 +8,7 @@ import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Overlay } from "../components/overlay.slint";
 import { TextButton } from "../components/controls.slint";
-import { ActionCard, CardHead, Heading } from "../components/choices.slint";
+import { ActionCard, Heading, Title } from "../components/choices.slint";
 
 export component ScreenCastPicker inherits Overlay {
     name: "screencast";
@@ -45,12 +45,8 @@ export component ScreenCastPicker inherits Overlay {
     VerticalLayout {
         padding: Style.spacing-xl;
         spacing: Style.spacing-md;
-        CardHead {
-            vertical-stretch: 0;
-            icon: "monitor";
-            title: @tr("Share your screen");
-            description: @tr("An application wants to record a screen or a window.");
-        }
+        Title { vertical-stretch: 0; caption: "共有 · SCREENCAST"; title: @tr("Share your screen"); }
+        Text { text: @tr("An application wants to record a screen or a window."); color: Style.muted; wrap: word-wrap; }
         ScrollArea {
             vertical-stretch: 1;
             content-height: sources.preferred-height;
@@ -60,7 +56,7 @@ export component ScreenCastPicker inherits Overlay {
                     { icon: "monitor", title: @tr("Screens"), screens: true },
                     { icon: "window", title: @tr("Windows"), screens: false },
                 ]: VerticalLayout {
-                    Heading { padding-bottom: Style.spacing-sm; icon: group.icon; title: group.title; }
+                    Heading { padding-bottom: Style.spacing-sm; title: group.title; }
                     for label[i] in root.labels: VerticalLayout {
                         property <bool> listed: (root.kinds[i] == "monitor") == group.screens;
                         padding-bottom: self.listed ? 6px : 0px;

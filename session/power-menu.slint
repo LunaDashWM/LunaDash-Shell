@@ -14,18 +14,19 @@ component PowerButton inherits Rectangle {
     callback clicked();
     width: 92px;
     height: 92px;
-    border-radius: root.armed || touch.has-hover ? Style.radius-large : Style.radius-large * 0.6;
+    border-radius: Style.radius;
+    border-width: root.armed ? 0px : 1px;
+    border-color: Style.line;
     opacity: root.enabled ? 1 : 0.4;
-    background: root.armed ? Style.danger : touch.pressed ? Style.pressed : touch.has-hover ? Style.tonal : Style.surface;
+    background: root.armed ? Style.danger : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : Style.card;
     animate background { duration: Style.motion-fast; }
-    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
     VerticalLayout {
         alignment: center;
         spacing: 8px;
-        Icon { name: root.icon; width: 28px; height: 28px; x: (parent.width - self.width) / 2; color: root.armed ? Style.base : touch.has-hover ? Style.on-tonal : Style.text; }
+        Icon { name: root.icon; width: 28px; height: 28px; x: (parent.width - self.width) / 2; color: root.armed ? Style.base : Style.text; }
         Text {
             text: root.armed ? @tr("Click again") : root.label;
-            color: root.armed ? Style.base : touch.has-hover ? Style.on-tonal : Style.muted;
+            color: root.armed ? Style.base : touch.has-hover ? Style.text : Style.muted;
             font-size: Style.font-small;
             horizontal-alignment: center;
         }

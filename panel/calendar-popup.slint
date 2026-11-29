@@ -5,7 +5,7 @@ import { Style } from "../style/style.slint";
 import { Time } from "../state/time.slint";
 import { PanelPopup } from "popup.slint";
 import { Card } from "../components/controls.slint";
-import { CardHead } from "../components/choices.slint";
+import { Title } from "../components/choices.slint";
 import { MonthView } from "../components/calendar.slint";
 
 export component CalendarPopup inherits PanelPopup {
@@ -15,10 +15,9 @@ export component CalendarPopup inherits PanelPopup {
 
     changed shown => { month.offset = 0; }
 
-    CardHead {
-        icon: "calendar";
+    Title {
+        caption: "暦 · " + Clock.format-date(Clock.year, Clock.month, Clock.day, "%A") + " · " + Time.clock;
         title: Clock.format-date(Clock.year, Clock.month, Clock.day, @tr("%B %-d, %Y"));
-        description: Clock.format-date(Clock.year, Clock.month, Clock.day, "%A") + " · " + Time.clock;
     }
     Card {
         height: 320px;

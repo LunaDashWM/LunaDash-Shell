@@ -2,7 +2,7 @@
 // settings and style profiles); media, performance and notifications with the quick settings
 // beside them.
 
-import { Clock, System, Battery, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell, Plugins } from "@slintlu";
+import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell, Plugins } from "@slintlu";
 import { PluginDashTab } from "@plugins";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
@@ -11,9 +11,10 @@ import { UI } from "../state/ui.slint";
 import { Time } from "../state/time.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
-import { Card, QuickToggle, Slider, IconButton, TextButton, IconBlob, Reveal, StateLayer } from "../components/controls.slint";
+import { Card, QuickToggle, Slider, IconButton, TextButton, IconBox, Reveal, StateLayer } from "../components/controls.slint";
 import { Heading } from "../components/choices.slint";
-import { Cookie, MonthView } from "../components/calendar.slint";
+import { MonthView } from "../components/calendar.slint";
+import { History } from "../components/history.slint";
 import { Ring } from "../components/ring.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
@@ -23,43 +24,42 @@ import { Profiles } from "../state/profiles.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 
 component Tab inherits Rectangle {
-    in property <string> icon;
+    in property <string> kanji;
     in property <string> label;
     in property <bool> selected;
     callback clicked();
-    // An M3 primary tab: the selected one in the primary colour over a rounded indicator.
-    height: 48px;
-    border-radius: Style.radius-medium;
-    background: touch.has-hover ? Style.hover.with-alpha(0.6) : transparent;
+    // All equally wide.
+    min-width: 0px;
+    preferred-width: 0px;
+    height: 40px;
+    border-radius: Style.radius;
+    border-width: root.selected ? 0px : 1px;
+    border-color: Style.line;
+    background: root.selected ? Style.chosen : transparent;
     animate background { duration: Style.motion-fast; }
+    property <color> ink: root.selected ? Style.on-chosen : Style.text;
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
     HorizontalLayout {
-        alignment: center;
+        padding-left: 14px;
+        padding-right: 14px;
         spacing: 8px;
-        Icon { name: root.icon; width: 18px; height: 18px; y: (parent.height - self.height) / 2; color: root.selected ? Style.accent : Style.muted; }
-        Text { text: root.label; color: root.selected ? Style.accent : Style.muted; vertical-alignment: center; font-weight: 500; }
-    }
-    Rectangle {
-        y: parent.height - self.height;
-        width: root.selected ? min(parent.width - 24px, 64px) : 0px;
-        height: 3px;
-        border-top-left-radius: 3px;
-        border-top-right-radius: 3px;
-        background: Style.accent;
-        animate width { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+        if root.selected: Text { text: "//"; color: root.ink.with-alpha(0.6); vertical-alignment: center; }
+        Text { horizontal-stretch: 1; text: root.label; color: root.ink; font-weight: root.selected ? 700 : 400; vertical-alignment: center; overflow: elide; }
+        Text { text: root.kanji; color: root.ink.with-alpha(0.55); font-size: Style.font-small; vertical-alignment: center; }
     }
     touch := TouchArea { clicked => { root.clicked(); } }
 }
 
 component Bar inherits Rectangle {
     in property <float> ratio;
-    height: 8px;
-    border-radius: 4px;
-    background: Style.elevated;
+    height: 4px;
+    border-radius: Style.corner(2px);
+    background: Style.line;
     Rectangle {
         x: 0;
         width: parent.width * clamp(root.ratio, 0, 1);
-        border-radius: 4px;
-        background: root.ratio > 0.85 ? Style.danger : Style.accent;
+        border-radius: Style.corner(2px);
+        background: Style.accent;
         animate width { duration: Style.motion; }
     }
 }
@@ -74,16 +74,16 @@ component AvatarCard inherits Card {
             height: 84px;
             y: (parent.height - self.height) / 2;
             border-radius: self.width / 2;
-            background: Style.accent;
+            background: Style.chosen;
             Rectangle {
-                width: parent.width - 8px;
+                width: parent.width - 4px;
                 height: self.width;
                 border-radius: self.width / 2;
-                background: Style.primary-container;
+                background: Style.elevated;
                 if Session.avatar-round.width > 0: Image { width: 100%; height: 100%; source: Session.avatar-round; image-fit: cover; }
-                if Session.avatar-round.width == 0: Icon { name: "user"; width: 46%; height: 46%; color: Style.on-primary-container; }
+                if Session.avatar-round.width == 0: Icon { name: "user"; width: 46%; height: 46%; color: Style.text; }
             }
-            StateLayer { border-radius: parent.border-radius; hovered: account.has-hover; pressed: account.pressed; ink: Style.accent-ink; }
+            StateLayer { border-radius: parent.border-radius; hovered: account.has-hover; pressed: account.pressed; ink: Style.on-chosen; }
             account := TouchArea {
                 mouse-cursor: MouseCursor.pointer;
                 clicked => { UI.open-settings("account"); }
@@ -100,7 +100,8 @@ component AvatarCard inherits Card {
             Text {
                 text: Session.real-name != "" ? Session.real-name : Session.user;
                 color: Style.text;
-                font-size: 26px;
+                font-family: Style.font-serif;
+                font-size: 28px;
                 font-weight: 700;
                 overflow: elide;
             }
@@ -132,7 +133,7 @@ component ClockCard inherits Card {
         HorizontalLayout {
             alignment: center;
             spacing: 5px;
-            for dot in [0, 1, 2]: Rectangle { width: 6px; height: 6px; border-radius: 3px; background: Style.accent; }
+            for dot in [0, 1, 2]: Rectangle { width: 6px; height: 6px; background: Style.accent; }
         }
         Text { text: Time.two(Clock.minute); color: Style.text; font-size: 38px; font-weight: 700; horizontal-alignment: center; }
         if !Prefs.clock-24h: Text { text: Clock.hour < 12 ? "AM" : "PM"; color: Style.accent; font-weight: 700; horizontal-alignment: center; }
@@ -174,10 +175,9 @@ component ProfileTile inherits VerticalLayout {
     spacing: 6px;
     preview := Rectangle {
         vertical-stretch: 1;
-        border-radius: Style.radius-medium + 4px;
-        background: Style.elevated;
-        border-width: root.active ? 3px : 0px;
-        border-color: Style.accent;
+        border-radius: Style.radius;
+        border-width: root.active ? 2px : 1px;
+        border-color: root.active ? Style.chosen : Style.line;
         property <string> wallpaper: Store.profile-string(root.name, "wallpaper", Wallpapers.still, Store.revision);
         if self.wallpaper == "": Image {
             x: 4px;
@@ -193,7 +193,7 @@ component ProfileTile inherits VerticalLayout {
             width: parent.width - 8px;
             height: parent.height - 8px;
             path: parent.wallpaper;
-            radii: [Style.radius-medium, Style.radius-medium, Style.radius-medium, Style.radius-medium];
+            radii: [Style.radius, Style.radius, Style.radius, Style.radius];
         }
         StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: #ffffff; }
         if root.active: Rectangle {
@@ -201,9 +201,9 @@ component ProfileTile inherits VerticalLayout {
             y: 10px;
             width: 24px;
             height: 24px;
-            border-radius: 12px;
-            background: Style.accent;
-            Icon { name: "check"; width: 15px; height: 15px; color: Style.accent-ink; }
+            border-radius: Style.radius;
+            background: Style.chosen;
+            Icon { name: "check"; width: 15px; height: 15px; color: Style.on-chosen; }
         }
         touch := TouchArea {
             mouse-cursor: MouseCursor.pointer;
@@ -212,7 +212,7 @@ component ProfileTile inherits VerticalLayout {
     }
     Text {
         text: root.name;
-        color: root.active ? Style.accent : Style.text;
+        color: Style.text;
         font-size: Style.font-small;
         font-weight: root.active ? 700 : 500;
         horizontal-alignment: center;
@@ -240,7 +240,7 @@ component ProfilesCard inherits Card {
                     overflow: elide;
                 }
             }
-            IconButton { y: (parent.height - self.height) / 2; icon: "settings"; size: 34px; tonal: true; clicked => { UI.open-settings("profiles"); } }
+            IconButton { y: (parent.height - self.height) / 2; icon: "settings"; size: 34px; outlined: true; clicked => { UI.open-settings("profiles"); } }
         }
         if Profiles.names.length == 0: VerticalLayout {
             vertical-stretch: 1;
@@ -387,7 +387,7 @@ component MediaTab inherits VerticalLayout {
             alignment: center;
             spacing: Style.spacing-sm;
             Text { text: Media.player.identity; color: Style.accent; font-size: Style.font-small; }
-            Text { text: Media.player.title; color: Style.text; font-size: 26px; font-weight: 600; wrap: word-wrap; }
+            Text { text: Media.player.title; color: Style.text; font-family: Style.font-serif; font-size: 30px; font-weight: 700; wrap: word-wrap; }
             Text { text: Media.player.artist + (Media.player.album != "" ? " — " + Media.player.album : ""); color: Style.muted; wrap: word-wrap; }
             if Media.player.length > 0: VerticalLayout {
                 spacing: 4px;
@@ -401,13 +401,13 @@ component MediaTab inherits VerticalLayout {
             HorizontalLayout {
                 spacing: Style.spacing-md;
                 alignment: start;
-                IconButton { icon: "previous"; size: 44px; icon-size: 20px; clicked => { Media.previous(); } }
+                IconButton { icon: "previous"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.previous(); } }
                 IconButton { icon: Media.player.playing ? "pause" : "play"; size: 52px; icon-size: 22px; active: true; clicked => { Media.play-pause(); } }
-                IconButton { icon: "next"; size: 44px; icon-size: 20px; clicked => { Media.next(); } }
+                IconButton { icon: "next"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.next(); } }
             }
             if Media.players.length > 1: VerticalLayout {
                 spacing: 4px;
-                Heading { icon: "music"; title: @tr("Players"); }
+                Heading { title: @tr("Players"); }
                 for player in Media.players: Text {
                     text: (player.playing ? "▶ " : "") + player.identity + (player.title != "" ? " — " + player.title : "");
                     color: player.bus-name == Media.player.bus-name ? Style.text : Style.muted;
@@ -418,7 +418,7 @@ component MediaTab inherits VerticalLayout {
     }
     Visualizer {
         height: 150px;
-        border-radius: Style.radius-medium;
+        border-radius: Style.radius;
         owner: "dashboard@" + Shell.screen.name;
         active: root.shown && Media.player.playing;
     }
@@ -448,12 +448,12 @@ component Meter inherits Rectangle {
             vertical-alignment: center;
         }
         Rectangle {
-            border-radius: 3px;
+            border-radius: Style.corner(3px);
             background: Style.elevated;
             Rectangle {
                 x: 0;
                 width: parent.width * clamp(root.ratio, 0, 1);
-                border-radius: 3px;
+                border-radius: Style.corner(3px);
                 background: root.ratio > 0.8 ? Style.danger : root.ratio > 0.5 ? Style.warning : Style.success;
                 animate width { duration: Style.motion; easing: ease-out; }
                 animate background { duration: Style.motion-fast; }
@@ -481,22 +481,6 @@ component Summary inherits HorizontalLayout {
     Text { text: root.value; color: root.value-color; font-family: Style.font-mono; font-size: Style.font-small; overflow: elide; vertical-alignment: center; }
 }
 
-// The processor's last minute as columns.
-component History inherits Rectangle {
-    in property <[float]> values;
-    border-radius: 8px;
-    background: Style.elevated;
-    clip: true;
-    for value[i] in root.values: Rectangle {
-        x: i * parent.width / max(1, root.values.length);
-        y: parent.height - self.height;
-        width: parent.width / max(1, root.values.length) - 1px;
-        height: parent.height * clamp(value, 0, 1);
-        background: Style.accent.with-alpha(0.35 + 0.65 * clamp(value, 0, 1));
-        animate height { duration: Style.motion; easing: ease-out; }
-    }
-}
-
 // A column heading of the process list; the sortable ones say which order is in use.
 component ColumnHeading inherits Rectangle {
     in property <string> text;
@@ -504,13 +488,13 @@ component ColumnHeading inherits Rectangle {
     in property <bool> sortable;
     in property <TextHorizontalAlignment> alignment: right;
     callback clicked();
-    border-radius: 6px;
-    background: root.sorted ? Style.accent-ink.with-alpha(0.22) : touch.has-hover && root.sortable ? Style.accent-ink.with-alpha(0.12) : transparent;
+    border-radius: Style.radius;
+    background: root.sorted ? Style.on-chosen.with-alpha(0.22) : touch.has-hover && root.sortable ? Style.on-chosen.with-alpha(0.12) : transparent;
     Text {
         x: 6px;
         width: parent.width - 12px;
         text: root.text + (root.sorted ? " ▾" : "");
-        color: Style.accent-ink;
+        color: Style.on-chosen;
         font-size: Style.font-small;
         font-weight: 700;
         horizontal-alignment: root.alignment;
@@ -621,11 +605,11 @@ component PerformanceTab inherits VerticalLayout {
         VerticalLayout {
             padding: Style.spacing-sm;
             spacing: 4px;
-            // htop's heading bar, in the accent.
+            // htop's heading bar.
             Rectangle {
                 height: 28px;
-                border-radius: 9px;
-                background: Style.accent;
+                border-radius: Style.radius;
+                background: Style.chosen;
                 HorizontalLayout {
                     padding-left: 4px;
                     padding-right: 4px;
@@ -656,8 +640,8 @@ component PerformanceTab inherits VerticalLayout {
                 rows := VerticalLayout {
                     for process[i] in System.processes: Rectangle {
                         height: 24px;
-                        border-radius: 7px;
-                        background: row.has-hover ? Style.tonal : Math.mod(i, 2) == 1 ? Style.elevated.with-alpha(0.45) : transparent;
+                        border-radius: Style.radius;
+                        background: row.has-hover ? Style.hover : Math.mod(i, 2) == 1 ? Style.card : transparent;
                         HorizontalLayout {
                             padding-left: 4px;
                             padding-right: 4px;
@@ -697,7 +681,7 @@ component NotificationsTab inherits VerticalLayout {
     spacing: Style.spacing-md;
     HorizontalLayout {
         spacing: Style.spacing-sm;
-        Heading { horizontal-stretch: 1; icon: "bell"; title: @tr("{} notifications", Notifications.count); }
+        Heading { horizontal-stretch: 1; title: @tr("{} notifications", Notifications.count); }
         TextButton {
             horizontal-stretch: 0;
             icon: Notifications.do-not-disturb ? "bell-off" : "bell";
@@ -725,12 +709,12 @@ component NotificationsTab inherits VerticalLayout {
                 content := HorizontalLayout {
                     padding: Style.spacing-md;
                     spacing: Style.spacing-md;
-                    IconBlob { icon: "bell"; image: n.icon; }
+                    IconBox { icon: "bell"; image: n.icon; }
                     VerticalLayout {
                         horizontal-stretch: 1;
                         spacing: 2px;
                         HorizontalLayout {
-                            Text { text: n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; }
+                            Text { text: "// " + n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; }
                             Text { text: n.time; color: Style.muted; font-size: Style.font-small; }
                         }
                         Text { text: n.summary; color: Style.text; font-weight: 600; wrap: word-wrap; }
@@ -770,13 +754,13 @@ export component Dashboard inherits Overlay {
         HorizontalLayout {
             spacing: Style.spacing-sm;
             for tab[i] in [
-                { icon: "dashboard", label: @tr("Dashboard") },
-                { icon: "music", label: @tr("Media") },
-                { icon: "cpu", label: @tr("Performance") },
-                { icon: "bell", label: @tr("Notifications") },
+                { kanji: "盤面", label: @tr("Dashboard") },
+                { kanji: "音楽", label: @tr("Media") },
+                { kanji: "性能", label: @tr("Performance") },
+                { kanji: "知らせ", label: @tr("Notifications") },
             ]: Tab {
                 horizontal-stretch: 1;
-                icon: tab.icon;
+                kanji: tab.kanji;
                 label: tab.label;
                 selected: UI.dashboard-tab == i;
                 clicked => { UI.open-dashboard(i); }
@@ -786,12 +770,12 @@ export component Dashboard inherits Overlay {
                 visible: self.there;
                 horizontal-stretch: self.there ? 1 : 0;
                 max-width: self.there ? 100000px : 0px;
-                icon: "puzzle";
+                kanji: "補";
                 label: plugin.dash-title;
                 selected: UI.dashboard-tab == UI.plugin-tab && UI.dashboard-plugin == plugin.id;
                 clicked => { UI.open-dashboard-plugin(plugin.id); }
             }
-            IconButton { icon: "close"; size: 36px; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
+            IconButton { icon: "close"; size: 40px; outlined: true; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
         }
         if UI.dashboard-tab == 0: Reveal { vertical-stretch: 1; OverviewTab { } }
         // The other tabs keep the quick settings beside them.

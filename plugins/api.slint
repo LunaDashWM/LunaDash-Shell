@@ -15,17 +15,16 @@ import { SpectrumLines } from "../components/spectrum.slint";
 
 export { Style, Icon, Card, Switch, IconButton, TextButton, TextField, RangeSlider, StateLayer, Segmented, Setting, SpectrumLines }
 
-// An item of the bar like the shell's own: an icon on a disc, and a few words.
+// An item of the bar like the shell's own: an icon in a box, and a few words.
 export component PluginPill inherits Rectangle {
     in property <string> icon: "puzzle";
     in property <string> text;
     in property <color> tint: Style.accent;
-    in property <color> ink: Style.accent-ink;
     callback clicked();
     callback right-clicked();
-    min-width: 36px;
-    height: 36px;
-    border-radius: 18px;
+    min-width: 34px;
+    height: 28px;
+    border-radius: Style.radius;
     background: touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     HorizontalLayout {
@@ -34,11 +33,12 @@ export component PluginPill inherits Rectangle {
         spacing: 6px;
         Rectangle {
             y: (parent.height - self.height) / 2;
-            width: 24px;
-            height: 24px;
-            border-radius: 12px;
-            background: root.tint;
-            Icon { name: root.icon; width: 14px; height: 14px; color: root.ink; }
+            width: 22px;
+            height: 22px;
+            border-radius: Style.radius;
+            border-width: 1px;
+            border-color: root.tint.with-alpha(0.5);
+            Icon { name: root.icon; width: 14px; height: 14px; color: root.tint; }
         }
         if root.text != "": Text { text: root.text; color: Style.text; font-size: Style.font-small; font-weight: 600; vertical-alignment: center; }
     }

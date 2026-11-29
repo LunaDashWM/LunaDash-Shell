@@ -14,11 +14,11 @@ Sway, where it keeps its own settings.
 
 ## Features
 
-- **Look** — Material 3 Expressive in the style of [end4](https://github.com/end-4/dots-hyprland):
-  the bar is a row of floating islands over the wallpaper, and the dashboard, launcher, power
-  menu, dock, popouts, OSD and notifications are floating cards in the same colour that slide
-  in from their edge. The font is the desktop's interface font (or
-  `theme.json`'s `font-family`); the system's fallback fonts supply glyphs it lacks.
+- **Look** — like a printed form: thin outlines, nearly square corners, monospace with large
+  serif titles, and what is chosen in paper white. The bar is a row of floating islands over
+  the wallpaper, and the dashboard, launcher, power menu, dock, popouts, OSD and notifications
+  are floating cards that slide in from their edge. The font is the one picked in Settings,
+  else the desktop's monospace one; the system's fallback fonts supply glyphs it lacks.
 - **Bar** — on any screen edge, as islands: neighbouring items share one, separators split
   them, and the window title, media, CPU / memory and the clock float on their own. Items:
   the launcher (with the LunaDash logo or that of any of 54 operating systems, in the bar's

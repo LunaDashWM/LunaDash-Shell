@@ -7,8 +7,8 @@ import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { PanelPopup } from "popup.slint";
 import { Icon } from "../components/icon.slint";
-import { Card, IconBlob, IconButton, TextButton, StateLayer } from "../components/controls.slint";
-import { CardHead } from "../components/choices.slint";
+import { Card, IconBox, IconButton, TextButton, StateLayer } from "../components/controls.slint";
+import { Title } from "../components/choices.slint";
 
 component Entry inherits Card {
     in property <ClipboardEntry> entry;
@@ -29,7 +29,7 @@ component Entry inherits Card {
         padding-left: 12px;
         padding-right: 8px;
         spacing: 12px;
-        IconBlob { y: (parent.height - self.height) / 2; icon: root.current ? "check" : "clipboard"; on: root.current; }
+        IconBox { y: (parent.height - self.height) / 2; icon: root.current ? "check" : "clipboard"; on: root.current; }
         VerticalLayout {
             alignment: center;
             horizontal-stretch: 1;
@@ -56,7 +56,7 @@ component Entry inherits Card {
                 icon: "clipboard";
                 size: 34px;
                 icon-size: 16px;
-                tonal: true;
+                outlined: true;
                 clicked => { ClipboardHistory.copy(root.entry.id); }
             }
             remove := IconButton {
@@ -76,10 +76,12 @@ export component ClipboardPopup inherits PanelPopup {
     namespace: "lunadash-clipboard";
     preferred-width: 420px;
 
-    CardHead {
-        icon: "clipboard";
-        title: @tr("Clipboard");
-        description: ClipboardHistory.entries.length == 1 ? @tr("1 entry") : @tr("{} entries", ClipboardHistory.entries.length);
+    HorizontalLayout {
+        Title {
+            horizontal-stretch: 1;
+            caption: "写し · " + (ClipboardHistory.entries.length == 1 ? @tr("1 entry") : @tr("{} entries", ClipboardHistory.entries.length));
+            title: @tr("Clipboard");
+        }
         if ClipboardHistory.entries.length > 0: TextButton {
             horizontal-stretch: 0;
             y: (parent.height - self.height) / 2;

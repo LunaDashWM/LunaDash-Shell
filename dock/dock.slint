@@ -18,10 +18,11 @@ component DockItem inherits Rectangle {
     callback right-clicked();
     width: root.size;
     height: root.size;
-    border-radius: touch.has-hover || root.focused ? Style.radius-large * 0.6 : self.width / 2;
-    background: root.focused ? Style.tonal : touch.has-hover ? Style.hover : transparent;
+    border-radius: Style.radius;
+    border-width: root.focused ? 1px : 0px;
+    border-color: Style.chosen;
+    background: touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
-    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
     Image {
         source: root.icon;
         width: root.size * (touch.pressed ? 0.65 : touch.has-hover ? 0.8 : 0.73);
@@ -39,8 +40,8 @@ component DockItem inherits Rectangle {
         for i in min(root.windows, 3): Rectangle {
             width: root.focused && i == 0 ? 12px : 4px;
             height: 4px;
-            border-radius: 2px;
-            background: root.urgent ? Style.danger : root.focused ? Style.accent : Style.muted;
+            border-radius: Style.corner(2px);
+            background: root.urgent ? Style.danger : root.focused ? Style.chosen : Style.muted;
             animate width { duration: Style.motion; }
         }
     }
@@ -173,16 +174,17 @@ export component Dock inherits PanelWindow {
                 if Prefs.dock-launcher: Rectangle {
                     width: root.item-size;
                     height: root.item-size;
-                    border-radius: UI.overlay == "launcher" || launcher-touch.has-hover ? Style.radius-large * 0.6 : self.width / 2;
-                    background: UI.overlay == "launcher" ? Style.accent : launcher-touch.has-hover ? Style.hover : Style.surface;
-                    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-                    Icon { name: "apps"; width: root.item-size * 0.46; height: self.width; color: UI.overlay == "launcher" ? Style.accent-ink : Style.text; }
+                    border-radius: Style.radius;
+                    border-width: 1px;
+                    border-color: Style.line;
+                    background: UI.overlay == "launcher" ? Style.chosen : launcher-touch.has-hover ? Style.hover : transparent;
+                    Icon { name: "apps"; width: root.item-size * 0.46; height: self.width; color: UI.overlay == "launcher" ? Style.on-chosen : Style.text; }
                     launcher-touch := TouchArea { clicked => { UI.toggle-overlay("launcher"); } }
                 }
                 if Prefs.dock-launcher && root.items.length > 0: Rectangle {
                     width: 1px;
                     height: root.item-size * 0.5;
-                    background: Style.hairline;
+                    background: Style.line;
                 }
                 for item in root.items: DockItem {
                     size: root.item-size;

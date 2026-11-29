@@ -10,15 +10,17 @@ import { Time } from "../state/time.slint";
 import { Sky } from "../state/sky.slint";
 import { Icon } from "../components/icon.slint";
 import { Picture } from "../components/picture.slint";
+import { History } from "../components/history.slint";
+import { MonthView } from "../components/calendar.slint";
 import { Ring } from "../components/ring.slint";
-import { IconBlob, IconButton, StateLayer } from "../components/controls.slint";
+import { Card, IconBox, IconButton, StateLayer } from "../components/controls.slint";
 import { Backdrop } from "backdrop.slint";
 
 component Panel inherits Rectangle {
-    border-radius: Style.radius-large;
+    border-radius: Style.panel-radius;
     background: Style.base.with-alpha(0.62);
     border-width: 1px;
-    border-color: Style.text.with-alpha(0.08);
+    border-color: Style.line;
 }
 
 component Line inherits Rectangle {
@@ -32,7 +34,7 @@ component Title inherits HorizontalLayout {
     in property <string> text;
     spacing: 8px;
     Icon { y: (parent.height - self.height) / 2; name: root.icon; width: 15px; height: 15px; color: Style.muted; }
-    Text { horizontal-stretch: 1; text: root.text; color: Style.text; font-family: Style.font-mono; vertical-alignment: center; overflow: elide; }
+    Text { horizontal-stretch: 1; text: root.text; color: Style.text; vertical-alignment: center; overflow: elide; }
     @children
 }
 
@@ -57,13 +59,23 @@ component WeatherSection inherits VerticalLayout {
             width: days.width / max(1, Weather.days.length - 1);
             spacing: 5px;
             Icon { x: (parent.width - self.width) / 2; name: Sky.icon(day.kind, true); width: 20px; height: 20px; color: Style.muted; }
-            Text { text: Math.round(day.high) + "°"; color: Style.text; font-family: Style.font-mono; horizontal-alignment: center; }
+            Text { text: Math.round(day.high) + "°"; color: Style.text; horizontal-alignment: center; }
             Text { text: Clock.format-date(day.year, day.month, day.day, "%a"); color: Style.muted; font-size: Style.font-small; horizontal-alignment: center; }
         }
     }
 }
 
-// The machine, as a fetch script prints it.
+// A name and what it is, as a fetch script prints them; nothing without a value.
+component FetchLine inherits HorizontalLayout {
+    in property <string> name;
+    in property <string> value;
+    visible: root.value != "";
+    height: root.value != "" ? self.preferred-height : 0px;
+    Text { width: 42px; text: root.name; color: Style.accent; font-weight: 700; }
+    Text { horizontal-stretch: 1; text: root.value; color: Style.text; overflow: elide; }
+}
+
+// The machine.
 component FetchSection inherits VerticalLayout {
     spacing: 9px;
     Title { icon: "chevron-right"; text: "systemfetch"; }
@@ -74,12 +86,7 @@ component FetchSection inherits VerticalLayout {
         { name: "USR", value: Session.user },
         { name: "UP", value: System.uptime },
         { name: "BAT", value: Battery.available ? (Battery.charging ? "+ " : "") + Math.round(Battery.level * 100) + "%" : "" },
-    ]: HorizontalLayout {
-        visible: line.value != "";
-        height: line.value != "" ? self.preferred-height : 0px;
-        Text { width: 42px; text: line.name; color: Style.accent; font-family: Style.font-mono; font-weight: 700; }
-        Text { horizontal-stretch: 1; text: line.value; color: Style.text; font-family: Style.font-mono; overflow: elide; }
-    }
+    ]: FetchLine { name: line.name; value: line.value; }
 }
 
 component MediaSection inherits VerticalLayout {
@@ -88,7 +95,6 @@ component MediaSection inherits VerticalLayout {
     if Media.player.bus-name == "": Text {
         text: @tr("No media");
         color: Style.accent;
-        font-family: Style.font-mono;
         font-size: Style.font-title;
         horizontal-alignment: center;
     }
@@ -99,10 +105,11 @@ component MediaSection inherits VerticalLayout {
             Rectangle {
                 width: 52px;
                 height: 52px;
-                border-radius: 14px * Style.corner-scale;
-                background: Style.tonal;
+                border-radius: Style.radius;
+                border-width: 1px;
+                border-color: Style.line;
                 cover := Picture { path: Media.player.art-path; radii: [parent.border-radius, parent.border-radius, parent.border-radius, parent.border-radius]; }
-                if !cover.loaded: Icon { name: "music"; width: 24px; height: 24px; color: Style.on-tonal; }
+                if !cover.loaded: Icon { name: "music"; width: 24px; height: 24px; color: Style.text; }
             }
         }
         VerticalLayout {
@@ -111,65 +118,100 @@ component MediaSection inherits VerticalLayout {
             Text { text: Media.player.title; color: Style.text; font-weight: 600; overflow: elide; }
             Text { text: Media.player.artist; color: Style.muted; font-size: Style.font-small; overflow: elide; }
         }
-        IconButton { y: (parent.height - self.height) / 2; icon: Media.player.playing ? "pause" : "play"; size: 38px; tonal: true; clicked => { Media.play-pause(); } }
+        IconButton { y: (parent.height - self.height) / 2; icon: Media.player.playing ? "pause" : "play"; size: 38px; outlined: true; clicked => { Media.play-pause(); } }
         IconButton { y: (parent.height - self.height) / 2; icon: "next"; size: 34px; clicked => { Media.next(); } }
     }
 }
 
+// How much of something is used: a ring round its icon, and the figure.
 component Gauge inherits Rectangle {
     in property <string> icon;
+    in property <string> label;
+    in property <string> text;
     in property <float> value;
     horizontal-stretch: 1;
-    vertical-stretch: 1;
-    border-radius: 22px * Style.corner-scale;
-    background: Style.text.with-alpha(0.06);
-    Ring {
-        width: min(parent.width, parent.height) - 36px;
-        height: self.width;
-        thickness: 7px;
-        track: Style.text.with-alpha(0.08);
-        value: root.value;
-        animate value { duration: Style.motion-slow; easing: ease-out; }
+    preferred-width: 0px;
+    height: 76px;
+    border-radius: Style.radius;
+    border-width: 1px;
+    border-color: Style.line;
+    HorizontalLayout {
+        padding: 10px;
+        spacing: 10px;
+        Rectangle {
+            width: self.height;
+            Ring {
+                thickness: 5px;
+                track: Style.text.with-alpha(0.08);
+                value: root.value;
+                tint: root.value > 0.9 ? Style.danger : Style.accent;
+                animate value { duration: Style.motion-slow; easing: ease-out; }
+            }
+            Icon { name: root.icon; width: 18px; height: 18px; color: Style.text; }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 2px;
+            Text { text: root.text; color: Style.text; font-size: 17px; font-weight: 700; overflow: elide; }
+            Text { text: root.label; color: Style.muted; font-size: Style.font-small - 1px; overflow: elide; }
+        }
     }
-    Icon { name: root.icon; width: 26px; height: 26px; color: Style.accent; }
 }
 
 component GaugesSection inherits VerticalLayout {
-    spacing: Style.spacing-md;
+    spacing: Style.spacing-sm;
     Title { icon: "cpu"; text: @tr("System"); }
     HorizontalLayout {
         spacing: Style.spacing-sm;
-        Gauge { icon: "cpu"; value: System.cpu; }
-        Gauge { icon: "thermometer"; value: System.temperature / 100; }
+        Gauge { icon: "cpu"; label: @tr("Processor"); text: Math.round(System.cpu * 100) + "%"; value: System.cpu; }
+        Gauge { icon: "thermometer"; label: @tr("Temperature"); text: Math.round(System.temperature) + "°C"; value: System.temperature / 100; }
     }
     HorizontalLayout {
         spacing: Style.spacing-sm;
-        Gauge { icon: "memory"; value: System.memory; }
-        Gauge { icon: "disk"; value: System.disk; }
+        Gauge { icon: "memory"; label: @tr("Memory"); text: Math.round(System.memory * 100) + "%"; value: System.memory; }
+        Gauge { icon: "disk"; label: @tr("Disk"); text: Math.round(System.disk * 100) + "%"; value: System.disk; }
     }
+}
+
+component UsageSection inherits VerticalLayout {
+    spacing: 9px;
+    for line in [
+        { name: "MEM", value: System.memory-text },
+        { name: "DSK", value: System.disk-text },
+        { name: "GPU", value: System.gpu-available ? Math.round(System.gpu * 100) + "% · " + Math.round(System.gpu-temperature) + "°C" : "" },
+        { name: "NET", value: "↓ " + System.download-text + "  ↑ " + System.upload-text },
+    ]: FetchLine { name: line.name; value: line.value; }
+    // The last minute's downloads, up to their peak.
+    History { height: 48px; values: System.download-history; }
 }
 
 // Who sent notifications and when; what they say is nobody else's business.
 component NotificationsSection inherits VerticalLayout {
     spacing: Style.spacing-sm;
     Title { icon: "bell"; text: @tr("{} notifications", Notifications.count); }
-    if Notifications.count == 0: VerticalLayout {
-        vertical-stretch: 1;
-        alignment: center;
-        spacing: Style.spacing-sm;
-        Icon { x: (parent.width - self.width) / 2; name: "coffee"; width: 36px; height: 36px; color: Style.muted.with-alpha(0.6); }
-        Text { text: @tr("You're all caught up"); color: Style.muted; horizontal-alignment: center; }
+    if Notifications.count == 0: Card {
+        HorizontalLayout {
+            padding: 10px;
+            spacing: 10px;
+            alignment: center;
+            Icon { y: (parent.height - self.height) / 2; name: "coffee"; width: 18px; height: 18px; color: Style.muted; }
+            Text { text: @tr("You're all caught up"); color: Style.muted; vertical-alignment: center; }
+        }
     }
     for n[i] in Notifications.history: VerticalLayout {
         // As many as there is room for.
-        if i < 3: HorizontalLayout {
-            spacing: Style.spacing-sm;
-            IconBlob { icon: "bell"; image: n.icon; size: 32px; }
-            Text { horizontal-stretch: 1; text: n.app-name; color: Style.text; vertical-alignment: center; overflow: elide; }
-            Text { text: n.time; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; }
+        if i < 2: Card {
+            HorizontalLayout {
+                padding: 6px;
+                padding-right: 10px;
+                spacing: Style.spacing-sm;
+                IconBox { icon: "bell"; image: n.icon; size: 28px; }
+                Text { horizontal-stretch: 1; text: n.app-name; color: Style.text; vertical-alignment: center; overflow: elide; }
+                Text { text: n.time; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; }
+            }
         }
     }
-    Rectangle { vertical-stretch: 1; }
 }
 
 // A character of the password, which pops in.
@@ -181,7 +223,7 @@ component Dot inherits Rectangle {
     Rectangle {
         width: 11px * root.size;
         height: self.width;
-        border-radius: self.width / 2;
+        border-radius: Style.radius;
         background: Style.text;
     }
 }
@@ -288,7 +330,9 @@ export component LockScreen inherits LockWindow {
             opacity: root.content;
             alignment: space-between;
             if Weather.available: WeatherSection { }
-            if Weather.available: Line { }
+            // Without the weather there is room for the month.
+            if !Weather.available: MonthView { height: 232px; }
+            Line { }
             FetchSection { }
             Line { }
             MediaSection { }
@@ -304,9 +348,12 @@ export component LockScreen inherits LockWindow {
             padding: Style.spacing-xl;
             spacing: Style.spacing-lg;
             opacity: root.content;
-            GaugesSection { height: root.side-width + 40px; }
+            alignment: space-between;
+            GaugesSection { }
             Line { }
-            NotificationsSection { vertical-stretch: 1; }
+            UsageSection { }
+            Line { }
+            NotificationsSection { }
         }
     }
 
@@ -316,7 +363,7 @@ export component LockScreen inherits LockWindow {
         y: (parent.height - self.height) / 2;
         width: max(0px, self.small + (root.card-width - self.small) * root.unfolded);
         height: max(0px, self.small + (root.card-height - self.small) * root.unfolded);
-        border-radius: min(self.height / 2, 36px * Style.corner-scale);
+        border-radius: min(self.height / 2, Style.panel-radius);
         background: Style.base.with-alpha(0.72);
         opacity: min(1, root.padlock * 2);
 
@@ -348,7 +395,7 @@ export component LockScreen inherits LockWindow {
                     VerticalLayout {
                         alignment: center;
                         spacing: 16px;
-                        for dot in 2: Rectangle { width: 12px; height: 12px; border-radius: 3px; background: Style.accent; }
+                        for dot in 2: Rectangle { width: 12px; height: 12px; background: Style.accent; }
                     }
                     Text { text: Time.two(Clock.minute); color: Style.text; font-size: 84px; font-weight: 800; }
                     if !Prefs.clock-24h: VerticalLayout {
@@ -357,13 +404,14 @@ export component LockScreen inherits LockWindow {
                         Rectangle {
                             width: half.preferred-width + 16px;
                             height: 24px;
-                            border-radius: 12px;
-                            background: Style.tonal;
-                            half := Text { text: Clock.hour < 12 ? "AM" : "PM"; color: Style.on-tonal; font-size: Style.font-small; font-weight: 700; }
+                            border-radius: Style.radius;
+                            border-width: 1px;
+                            border-color: Style.line;
+                            half := Text { text: Clock.hour < 12 ? "AM" : "PM"; color: Style.text; font-size: Style.font-small; font-weight: 700; }
                         }
                     }
                 }
-                Text { text: Time.long-date; color: Style.muted; font-family: Style.font-mono; horizontal-alignment: center; overflow: elide; }
+                Text { text: Time.long-date; color: Style.muted; horizontal-alignment: center; overflow: elide; }
             }
             Line { }
             VerticalLayout {
@@ -373,27 +421,27 @@ export component LockScreen inherits LockWindow {
                     Rectangle {
                         width: 128px;
                         border-radius: self.width / 2;
-                        background: Style.accent;
+                        background: Style.chosen;
                         Rectangle {
-                            width: parent.width - 8px;
+                            width: parent.width - 4px;
                             height: self.width;
                             border-radius: self.width / 2;
-                            background: Style.primary-container;
+                            background: Style.elevated;
                             if Session.avatar-round.width > 0: Image { width: 100%; height: 100%; source: Session.avatar-round; image-fit: cover; }
-                            if Session.avatar-round.width == 0: Icon { name: "user"; width: 46%; height: 46%; color: Style.on-primary-container; }
+                            if Session.avatar-round.width == 0: Icon { name: "user"; width: 46%; height: 46%; color: Style.text; }
                         }
                     }
                 }
-                Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: Style.text; font-size: Style.font-title; font-weight: 700; horizontal-alignment: center; overflow: elide; }
+                Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: Style.text; font-family: Style.font-serif; font-size: Style.font-title + 4px; font-weight: 700; horizontal-alignment: center; overflow: elide; }
             }
             VerticalLayout {
                 spacing: Style.spacing-sm;
                 Rectangle {
                     height: 56px;
-                    border-radius: self.height / 2;
+                    border-radius: Style.radius;
                     background: Style.base.with-alpha(0.5);
-                    border-width: 3px;
-                    border-color: root.message != "" ? Style.danger : password.has-focus ? Style.accent : Style.border;
+                    border-width: 1px;
+                    border-color: root.message != "" ? Style.danger : password.has-focus ? Style.chosen : Style.line;
                     animate border-color { duration: Style.motion-fast; }
                     TouchArea { mouse-cursor: MouseCursor.text; clicked => { password.focus(); } }
                     HorizontalLayout {
@@ -429,7 +477,6 @@ export component LockScreen inherits LockWindow {
                             if password.text == "": Text {
                                 text: root.checking ? @tr("Checking…") : @tr("Password");
                                 color: Style.muted;
-                                font-family: Style.font-mono;
                             }
                             dots := HorizontalLayout {
                                 // Centred until they no longer fit, then the last ones show.
@@ -440,12 +487,13 @@ export component LockScreen inherits LockWindow {
                         }
                         Rectangle {
                             width: self.height;
-                            border-radius: go.pressed ? 10px : self.height / 2;
-                            background: password.text != "" ? Style.accent : Style.elevated;
+                            border-radius: Style.radius;
+                            border-width: password.text != "" ? 0px : 1px;
+                            border-color: Style.line;
+                            background: password.text != "" ? Style.chosen : transparent;
                             animate background { duration: Style.motion-fast; }
-                            animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-                            StateLayer { border-radius: parent.border-radius; hovered: go.has-hover; pressed: go.pressed; ink: Style.accent-ink; }
-                            Icon { name: "arrow-right"; width: 18px; height: 18px; color: password.text != "" ? Style.accent-ink : Style.muted; }
+                            StateLayer { border-radius: parent.border-radius; hovered: go.has-hover; pressed: go.pressed; ink: Style.on-chosen; }
+                            Icon { name: "arrow-right"; width: 18px; height: 18px; color: password.text != "" ? Style.on-chosen : Style.muted; }
                             go := TouchArea {
                                 mouse-cursor: MouseCursor.pointer;
                                 clicked => { root.submit(); }
@@ -456,7 +504,6 @@ export component LockScreen inherits LockWindow {
                 Text {
                     text: root.message != "" ? root.message : Workspaces.keyboard-layout != "" ? @tr("Layout: {}", Workspaces.keyboard-layout) : "";
                     color: root.message != "" ? Style.danger : Style.muted;
-                    font-family: Style.font-mono;
                     font-size: Style.font-small;
                     horizontal-alignment: center;
                     wrap: word-wrap;
