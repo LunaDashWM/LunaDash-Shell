@@ -1,0 +1,41 @@
+// Lines of what is playing along an edge of the desktop, above the wallpaper and its widgets
+// and below the windows. A window of its own, only there while something plays: drawing it
+// leaves the rest of the desktop alone, and the pointer passes through it.
+
+import { PanelWindow, Layer, ExclusiveMode, Media, Shell } from "@slintlu";
+import { Style } from "../style/style.slint";
+import { Prefs } from "../state/prefs.slint";
+import { SpectrumLines } from "../components/spectrum.slint";
+
+export component DesktopSpectrum inherits PanelWindow {
+    namespace: "lunadash-spectrum";
+    layer: Layer.bottom;
+    exclusive-mode: ExclusiveMode.ignore;
+    click-through: true;
+    anchor-top: Prefs.spectrum-edge == "top";
+    anchor-bottom: Prefs.spectrum-edge != "top";
+    anchor-left: true;
+    anchor-right: true;
+    preferred-height: Prefs.spectrum-height * 1px;
+
+    property <bool> playing: Prefs.spectrum && Media.player.playing;
+    // Stays until the lines have fallen.
+    property <bool> falling;
+    changed playing => { root.falling = !self.playing; }
+    Timer {
+        interval: 1500ms;
+        running: root.falling;
+        triggered => { root.falling = false; }
+    }
+    shown: root.playing || (root.falling && Prefs.spectrum);
+
+    SpectrumLines {
+        x: Style.edge-gap;
+        width: parent.width - 2 * Style.edge-gap;
+        height: 100%;
+        owner: "desktop@" + Shell.screen.name;
+        active: root.playing;
+        hanging: Prefs.spectrum-edge == "top";
+        tint: Style.tint(Prefs.spectrum-color);
+    }
+}

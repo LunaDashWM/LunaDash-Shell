@@ -10,7 +10,7 @@ import { Widgets } from "../state/widgets.slint";
 import { Icon } from "../components/icon.slint";
 import { IconButton } from "../components/controls.slint";
 import { Picture } from "../components/picture.slint";
-import { Visualizer } from "../components/visualizer.slint";
+import { SpectrumLines } from "../components/spectrum.slint";
 import { Disc } from "../components/disc.slint";
 
 // The time, large and bold, and when there is room a bar and the month, day and weekday
@@ -422,12 +422,13 @@ component NoteFace inherits Rectangle {
 }
 
 // One widget: its shape's surface with the face of its kind.
-// What is playing as a wave of its frequencies, listening only while something plays.
+// What is playing as lines of its frequencies, listening only while something plays; the hint
+// waits for the lines to have fallen.
 component WaveFace inherits Rectangle {
     in property <color> ink;
     in property <string> owner;
     in property <bool> active;
-    Visualizer {
+    SpectrumLines {
         x: 14px;
         y: 14px;
         width: parent.width - 28px;
@@ -435,9 +436,12 @@ component WaveFace inherits Rectangle {
         owner: root.owner;
         active: root.active && Media.player.playing;
     }
-    if !Media.player.playing: Text {
+    property <float> idle: Media.player.playing ? 0 : 1;
+    animate idle { delay: Media.player.playing ? 0ms : 1200ms; duration: Style.motion-slow; easing: ease-out; }
+    if root.idle > 0: Text {
         text: @tr("Play something to see its wave");
         color: root.ink.with-alpha(0.6);
+        opacity: root.idle;
         font-size: Style.font-small;
         horizontal-alignment: center;
         vertical-alignment: center;

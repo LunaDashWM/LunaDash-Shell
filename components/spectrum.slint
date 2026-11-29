@@ -1,0 +1,78 @@
+// What is playing as a row of thin lines rising from a dotted baseline, one for every few
+// pixels: SlintLu's Audio.spectrum (a Fourier transform of the output), bass in the middle and
+// treble towards both ends. The lines glide between spectra, and fall when the sound stops.
+
+import { Audio } from "@slintlu";
+import { Style } from "../style/style.slint";
+
+// Has SlintLu listen while `active`, renewing its watch every couple of seconds as SlintLu
+// asks, so one that is removed without a word stops too.
+export component SpectrumWatch inherits Rectangle {
+    // Tells the watchers apart: unique per spectrum on screen.
+    in property <string> owner;
+    in property <bool> active;
+    width: 0px;
+    height: 0px;
+    changed active => { Audio.watch-spectrum(root.owner, self.active); }
+    init => {
+        if root.active {
+            Audio.watch-spectrum(root.owner, true);
+        }
+    }
+    Timer {
+        interval: 2s;
+        running: root.active;
+        triggered => { Audio.watch-spectrum(root.owner, true); }
+    }
+}
+
+export component SpectrumLines inherits Rectangle {
+    // Unique per spectrum on screen (see SpectrumWatch).
+    in property <string> owner;
+    in property <bool> active;
+    in property <color> tint: Style.accent;
+    // From one line to the next, and how thick they are.
+    in property <length> pitch: 9px;
+    in property <length> thickness: 3px;
+    // Hangs from the top edge instead of rising from the bottom one.
+    in property <bool> hanging;
+
+    property <length> dots: 7px;
+    property <length> reach: max(0px, self.height - root.dots);
+    property <int> count: max(0, Math.floor(self.width / root.pitch));
+    property <int> last-band: max(0, Audio.spectrum.length - 1);
+    property <length> start: (self.width - (root.count - 1) * root.pitch - root.thickness) / 2;
+
+    SpectrumWatch { owner: root.owner; active: root.active; }
+
+    for i in root.count: Rectangle {
+        // Where this line is between two bands, eased so the row curves rather than bends.
+        property <float> at: root.count < 2 ? 0 : abs(2 * i / (root.count - 1) - 1) * root.last-band;
+        property <int> band: min(Math.floor(self.at), max(0, root.last-band - 1));
+        property <float> between: self.at - self.band;
+        property <float> eased: self.between * self.between * (3 - 2 * self.between);
+        property <float> level: root.last-band == 0 ? 0
+            : Audio.spectrum[self.band] * (1 - self.eased) + Audio.spectrum[self.band + 1] * self.eased;
+        animate level { duration: 70ms; easing: ease-out; }
+        x: root.start + i * root.pitch;
+        y: 0px;
+        width: root.thickness;
+        height: parent.height;
+        Rectangle {
+            y: root.hanging ? root.dots : parent.height - root.dots - self.height;
+            height: root.reach * parent.level;
+            visible: parent.level > 0.004;
+            border-radius: self.width / 2;
+            background: root.tint.with-alpha(0.45 + 0.5 * parent.level);
+        }
+        // The baseline, which fades in with the sound.
+        Rectangle {
+            y: root.hanging ? 2px : parent.height - self.height - 2px;
+            height: root.thickness;
+            border-radius: self.width / 2;
+            background: root.tint.with-alpha(0.5);
+            opacity: root.active ? 1 : 0;
+            animate opacity { duration: Style.motion-slow; easing: ease-out; }
+        }
+    }
+}

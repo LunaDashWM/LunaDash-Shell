@@ -1,12 +1,13 @@
 // A wave of what is playing, drawn from its frequencies (SlintLu's Audio.spectrum-wave: a
 // Fourier transform of the output, bass on the left), with its reflection beneath. It only
-// listens while `active`, renewing its watch every couple of seconds as SlintLu asks.
+// listens while `active`.
 
 import { Audio } from "@slintlu";
 import { Style } from "../style/style.slint";
+import { SpectrumWatch } from "spectrum.slint";
 
 export component Visualizer inherits Rectangle {
-    // Tells the watchers apart: unique per visualiser on screen.
+    // Unique per spectrum on screen (see SpectrumWatch).
     in property <string> owner;
     in property <bool> active;
     in property <color> tint: Style.accent;
@@ -14,17 +15,7 @@ export component Visualizer inherits Rectangle {
     in property <float> wave-share: 0.72;
     clip: true;
 
-    changed active => { Audio.watch-spectrum(root.owner, self.active); }
-    init => {
-        if root.active {
-            Audio.watch-spectrum(root.owner, true);
-        }
-    }
-    Timer {
-        interval: 2s;
-        running: root.active;
-        triggered => { Audio.watch-spectrum(root.owner, true); }
-    }
+    SpectrumWatch { owner: root.owner; active: root.active; }
 
     // Paths keep their viewbox's shape (10:1), so each is drawn at that shape and stretched
     // from the baseline to its height.

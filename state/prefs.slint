@@ -17,6 +17,9 @@ export global Prefs {
     out property <string> wallpaper-transition: Store.get-string("wallpaper-transition", "random", Store.revision);
 
     // Bar
+    // The launcher button's mark: "luna", "system" (the running one's logo) or a system's ID in
+    // OsLogos.
+    out property <string> launcher-mark: Store.get-string("bar-launcher-mark", "luna", Store.revision);
     // "top", "bottom", "left" or "right".
     out property <string> bar-position: Store.get-string("bar-position", "top", Store.revision);
     // Opacity of the bar's islands and the drawers and popouts, 30–100 %.
@@ -38,6 +41,13 @@ export global Prefs {
     out property <int> title-width: Store.get-number("bar-title-width", 360, Store.revision);
     // The window title's colour, from Style.accents (-1: the accent).
     out property <int> title-color: Store.get-number("bar-title-color", -1, Store.revision);
+
+    // Lines of what is playing along an edge of the desktop ("bottom" or "top"), their height in
+    // logical px and colour from Style.accents (-1: the accent).
+    out property <bool> spectrum: Store.get-bool("spectrum", true, Store.revision);
+    out property <string> spectrum-edge: Store.get-string("spectrum-edge", "bottom", Store.revision);
+    out property <int> spectrum-height: Store.get-number("spectrum-height", 140, Store.revision);
+    out property <int> spectrum-color: Store.get-number("spectrum-color", -1, Store.revision);
 
     // Dock
     out property <bool> dock: Store.get-bool("dock", false, Store.revision);
