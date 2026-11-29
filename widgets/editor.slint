@@ -2,7 +2,7 @@
 // to drag, resize and reshape, and sheets to add widgets, choose pictures and write notes.
 // Everything happens on a draft in Shared; Save keeps it, Cancel or Escape drops it.
 
-import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Shell, Files, FileEntry } from "@slintlu";
+import { Shell, Files, FileEntry } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -12,6 +12,7 @@ import { Icon } from "../components/icon.slint";
 import { IconBox, IconButton, TextButton } from "../components/controls.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 import { Picture } from "../components/picture.slint";
+import { Modal } from "../components/modal.slint";
 import { DesktopWidget } from "widgets.slint";
 
 // A widget being arranged: drag it to move it, drag its corner to resize it. The draft changes
@@ -191,17 +192,10 @@ component Sheet inherits Rectangle {
     }
 }
 
-export component WidgetEditor inherits PanelWindow {
+export component WidgetEditor inherits Modal {
     namespace: "lunadash-widget-editor";
-    layer: Layer.overlay;
-    keyboard-mode: KeyboardMode.exclusive;
-    exclusive-mode: ExclusiveMode.ignore;
-    anchor-top: true;
-    anchor-bottom: true;
-    anchor-left: true;
-    anchor-right: true;
-    shown: UI.overlay == "widgets" && UI.on-active-screen;
-    default-font-family: Style.font;
+    insists: true;
+    open: UI.overlay == "widgets" && UI.on-active-screen;
 
     property <string> selected;
     // "add", "picture", "note" or "".
@@ -209,11 +203,11 @@ export component WidgetEditor inherits PanelWindow {
     property <string> folder: Files.user-dir("pictures") != "" ? Files.user-dir("pictures") : Files.home;
     property <[FileEntry]> pictures: Files.list(root.folder, "png,jpg,jpeg,webp,bmp,gif");
     property <string> selected-kind: Widgets.kind(true, root.selected);
-    property <float> entrance: root.shown ? 1 : 0;
+    property <float> entrance: root.open ? 1 : 0;
     animate entrance { duration: Style.motion; easing: cubic-bezier(0.05, 0.7, 0.1, 1.0); }
 
-    changed shown => {
-        if self.shown {
+    changed open => {
+        if self.open {
             root.selected = "";
             root.sheet = "";
             scope.focus();

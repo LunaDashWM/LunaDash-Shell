@@ -2,24 +2,17 @@
 // colour clicked the accent. Arrow keys move by one pixel, Enter picks, Escape leaves. It
 // comes from Settings and goes back there.
 
-import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Capture, Shell, Theme } from "@slintlu";
+import { Capture, Shell, Theme } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Apply } from "../state/apply.slint";
+import { Modal } from "../components/modal.slint";
 
-export component Eyedropper inherits PanelWindow {
+export component Eyedropper inherits Modal {
     namespace: "lunadash-eyedropper";
-    layer: Layer.overlay;
-    keyboard-mode: KeyboardMode.exclusive;
-    exclusive-mode: ExclusiveMode.ignore;
-    anchor-top: true;
-    anchor-bottom: true;
-    anchor-left: true;
-    anchor-right: true;
-    default-font-family: Style.font;
 
     property <bool> wanted: UI.overlay == "eyedropper" && UI.on-active-screen;
-    shown: root.wanted && Capture.screen == Shell.screen.name && Capture.error == "";
+    open: root.wanted && Capture.screen == Shell.screen.name && Capture.error == "";
     // Once what was open before (Settings) has gone from the screen.
     property <bool> asked;
     Timer {

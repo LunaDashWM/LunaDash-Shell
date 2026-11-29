@@ -3,12 +3,13 @@
 // card over a dimmed backdrop that rises into place, or with `drop-in` slides down from above
 // the screen and back up when it closes. A click beside it closes it.
 
-import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Compositor } from "@slintlu";
+import { KeyboardMode, Compositor } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Drawer } from "shape.slint";
+import { Modal } from "modal.slint";
 
-export component Overlay inherits PanelWindow {
+export component Overlay inherits Modal {
     // The UI.overlay value that opens it.
     in property <string> name;
     in property <length> content-width: 900px;
@@ -21,25 +22,19 @@ export component Overlay inherits PanelWindow {
     callback escape();
     // After it opened and took the keyboard: move focus to a field here.
     callback opened();
-    layer: Layer.overlay;
-    // While a drop-in slides away, the keyboard is already back with the windows.
+    // While a drop-in slides away, the keyboard and clicks are already back with the windows.
     keyboard-mode: root.wanted ? KeyboardMode.exclusive : KeyboardMode.none;
-    exclusive-mode: ExclusiveMode.ignore;
+    click-through: !root.wanted;
     // The compositor blurs the screen behind a dimmed overlay (ext-background-effect-v1).
     background-blur: root.dim && root.wanted;
-    anchor-top: true;
-    anchor-bottom: true;
-    anchor-left: true;
-    anchor-right: true;
     property <bool> wanted: UI.overlay == root.name && UI.on-active-screen;
     // A drop-in stays on screen until it has gone back up.
-    shown: (root.wanted || (root.drop-in && root.drop > 0.001)) && !root.stepped-aside;
+    open: (root.wanted || (root.drop-in && root.drop > 0.001)) && !root.stepped-aside;
     // 0 → 1 when the overlay opens; `drop` follows it on the shared spring.
     property <float> entrance: root.wanted && !root.peeking ? 1 : 0;
     animate entrance { duration: Style.motion; easing: cubic-bezier(0.05, 0.7, 0.1, 1.0); }
     property <float> drop: root.wanted && !root.peeking ? 1 : 0;
     animate drop { duration: Style.motion-slow; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    default-font-family: Style.font;
     escape => { UI.close-all(); }
 
     // The desktop area beside the bar.

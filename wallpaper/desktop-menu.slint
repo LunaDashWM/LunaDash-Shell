@@ -2,12 +2,13 @@
 // chosen in Settings → Desktop menu. A click beside it, or Escape, closes it; a right click
 // beside it opens it there instead.
 
-import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Shell, Shared } from "@slintlu";
+import { Shell, Shared } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { DesktopMenu } from "../state/desktop-menu.slint";
 import { Icon } from "../components/icon.slint";
+import { Modal } from "../components/modal.slint";
 
 component MenuEntry inherits Rectangle {
     in property <string> icon;
@@ -42,20 +43,12 @@ component MenuEntry inherits Rectangle {
     touch := TouchArea { clicked => { root.activated(); } }
 }
 
-export component DesktopMenuWindow inherits PanelWindow {
+export component DesktopMenuWindow inherits Modal {
     namespace: "lunadash-desktop-menu";
-    layer: Layer.overlay;
-    keyboard-mode: KeyboardMode.exclusive;
-    exclusive-mode: ExclusiveMode.ignore;
-    anchor-top: true;
-    anchor-bottom: true;
-    anchor-left: true;
-    anchor-right: true;
     // Only on the screen that was right-clicked. Read straight from Shared: a hidden window
     // does not see DesktopMenu.screen change.
     property <string> menu-screen: Shared.get-string("desktop-menu-screen", "", Shared.revision);
-    shown: UI.popup == "desktop-menu" && Shell.screen.name == root.menu-screen;
-    default-font-family: Style.font;
+    open: UI.popup == "desktop-menu" && Shell.screen.name == root.menu-screen;
 
     changed shown => {
         if self.shown { scope.focus(); }

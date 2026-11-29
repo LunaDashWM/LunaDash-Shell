@@ -1,0 +1,59 @@
+// A window over the whole screen that takes the keyboard while it is open. LunaDash puts a
+// window that appears meanwhile above it and gives it the keyboard: the modal then closes, or
+// with `insists` comes back on top with the keyboard, so nothing typed or arranged is lost. It
+// also comes back when the keyboard went elsewhere only because a window closed.
+
+import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Files, Workspaces } from "@slintlu";
+import { Style } from "../style/style.slint";
+import { UI } from "../state/ui.slint";
+
+export component Modal inherits PanelWindow {
+    in property <bool> open;
+    in property <bool> insists;
+    layer: Layer.overlay;
+    keyboard-mode: KeyboardMode.exclusive;
+    exclusive-mode: ExclusiveMode.ignore;
+    anchor-top: true;
+    anchor-bottom: true;
+    anchor-left: true;
+    anchor-right: true;
+    shown: root.open && !root.away;
+    default-font-family: Style.font;
+
+    // Only for another window: a screenshot's area selection takes the keyboard as well, and
+    // gives it back. A file dialog of the shell's belongs to the modal that opened it.
+    property <bool> away;
+    property <bool> lost;
+    property <string> focused: Workspaces.focused-window.id;
+    property <string> focused-before;
+    property <int> windows: Workspaces.windows.length;
+    property <int> windows-before;
+    property <bool> choosing: Files.choosing;
+    property <bool> overtaken: root.shown && root.lost && !root.choosing && root.focused != root.focused-before;
+    keyboard-lost => { root.lost = true; }
+    changed choosing => { root.lost = false; }
+    changed shown => {
+        if self.shown {
+            root.lost = false;
+            root.focused-before = root.focused;
+            root.windows-before = root.windows;
+        }
+    }
+    Timer {
+        interval: 80ms;
+        running: root.overtaken;
+        triggered => {
+            root.lost = false;
+            if root.insists || root.windows < root.windows-before {
+                root.away = true;
+            } else {
+                UI.close-all();
+            }
+        }
+    }
+    Timer {
+        interval: 20ms;
+        running: root.away;
+        triggered => { root.away = false; }
+    }
+}

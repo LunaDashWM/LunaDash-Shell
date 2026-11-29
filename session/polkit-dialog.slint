@@ -1,27 +1,21 @@
 // The polkit authentication dialog ("an application wants administrator rights").
 
-import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Polkit, Icons } from "@slintlu";
+import { Polkit, Icons } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Surface, TextButton } from "../components/controls.slint";
 import { CardHead, Title } from "../components/choices.slint";
+import { Modal } from "../components/modal.slint";
 
-export component PolkitDialog inherits PanelWindow {
+export component PolkitDialog inherits Modal {
     namespace: "lunadash-polkit";
-    layer: Layer.overlay;
-    keyboard-mode: KeyboardMode.exclusive;
-    exclusive-mode: ExclusiveMode.ignore;
+    insists: true;
     background-blur: true;
-    anchor-top: true;
-    anchor-bottom: true;
-    anchor-left: true;
-    anchor-right: true;
-    shown: Polkit.active && UI.on-active-screen;
-    default-font-family: Style.font;
+    open: Polkit.active && UI.on-active-screen;
 
-    changed shown => {
+    changed open => {
         answer.text = "";
-        if self.shown { answer.focus(); }
+        if self.open { answer.focus(); }
     }
     property <string> error: Polkit.error;
     changed error => { answer.text = ""; }
