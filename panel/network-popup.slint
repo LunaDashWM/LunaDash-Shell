@@ -2,15 +2,16 @@
 
 import { Network, Bluetooth, WifiNetwork } from "@slintlu";
 import { UI } from "../state/ui.slint";
-import { Icon } from "../components/icon.slint";
 import { Style } from "../style/style.slint";
 import { PanelPopup } from "popup.slint";
-import { QuickToggle, SectionTitle, ListRow, TextButton, TextField, IconButton } from "../components/controls.slint";
+import { TextButton, TextField, IconButton } from "../components/controls.slint";
+import { ActionCard, CardHead, Heading, Setting, SwitchCard } from "../components/choices.slint";
+import { ScrollArea } from "../components/scroll.slint";
 
 export component NetworkPopup inherits PanelPopup {
     name: "network";
     namespace: "lunadash-network";
-    preferred-width: 360px;
+    preferred-width: 380px;
 
     // The network whose password is asked for, or "".
     property <string> asking;
@@ -40,107 +41,93 @@ export component NetworkPopup inherits PanelPopup {
     }
     Timer { interval: 15s; running: root.showing; triggered => { Network.scan(); } }
 
-    SectionTitle { text: @tr("NETWORK"); }
-    if !Network.available: Text { text: @tr("NetworkManager is not running."); color: Style.muted; wrap: word-wrap; }
-    if Network.available: VerticalLayout {
-        spacing: 8px;
-        ListRow {
-            icon: !Network.connected ? "wifi-off" : Network.kind == "wifi" ? "wifi" : "ethernet";
-            title: Network.connected ? Network.name : @tr("Not connected");
-            subtitle: !Network.connected ? "" : Network.online ? (Network.kind == "wifi" ? @tr("Connected · signal {}%", Math.round(Network.strength * 100)) : @tr("Connected"))
-                : @tr("Connected without internet access");
+    if !Network.available: CardHead { icon: "wifi-off"; title: @tr("Network"); description: @tr("NetworkManager is not running."); }
+    if Network.available: Setting {
+        icon: !Network.connected ? "wifi-off" : Network.kind == "wifi" ? "wifi" : "ethernet";
+        on: Network.connected;
+        title: Network.connected ? Network.name : @tr("Not connected");
+        description: !Network.connected ? "" : Network.online ? (Network.kind == "wifi" ? @tr("Connected · signal {}%", Math.round(Network.strength * 100)) : @tr("Connected"))
+            : @tr("Connected without internet access");
+    }
+    if Network.available: SwitchCard {
+        icon: Network.wifi-enabled ? "wifi" : "wifi-off";
+        title: @tr("Wi-Fi");
+        description: !Network.wifi-enabled ? @tr("Off") : Network.scanning ? @tr("Looking for networks…")
+            : Network.networks.length == 0 ? @tr("No Wi-Fi networks found.") : @tr("On");
+        on: Network.wifi-enabled;
+        toggled => { Network.set-wifi-enabled(!Network.wifi-enabled); }
+    }
+    if Network.available && Network.wifi-enabled && (Network.networks.length > 0 || Network.error != ""): VerticalLayout {
+        spacing: Style.spacing-sm;
+        HorizontalLayout {
+            Heading { horizontal-stretch: 1; icon: "wifi"; title: @tr("Wi-Fi networks"); }
+            IconButton { icon: "reboot"; clicked => { Network.scan(); } }
         }
-        QuickToggle {
-            icon: Network.wifi-enabled ? "wifi" : "wifi-off";
-            label: @tr("Wi-Fi");
-            detail: Network.wifi-enabled ? @tr("On") : @tr("Off");
-            on: Network.wifi-enabled;
-            clicked => { Network.set-wifi-enabled(!Network.wifi-enabled); }
+        if Network.error != "": Text {
+            text: Network.error;
+            color: Style.danger;
+            font-size: Style.font-small;
+            wrap: word-wrap;
         }
-        if Network.wifi-enabled: VerticalLayout {
-            spacing: 2px;
-            HorizontalLayout {
-                spacing: 8px;
-                Text {
-                    text: Network.scanning ? @tr("Looking for networks…") : @tr("Wi-Fi networks");
-                    color: Style.muted;
-                    font-size: Style.font-small;
-                    vertical-alignment: center;
-                    horizontal-stretch: 1;
-                }
-                IconButton { icon: "reboot"; size: 26px; clicked => { Network.scan(); } }
-            }
-            for network in Network.networks: VerticalLayout {
-                ListRow {
-                    icon: "wifi";
-                    title: network.ssid;
-                    subtitle: (Network.connecting == network.ssid ? @tr("Connecting…")
-                        : network.active ? @tr("Connected") : network.known ? @tr("Saved")
-                        : network.secure ? @tr("Secured") : @tr("Open"))
-                        + " · " + Math.round(network.strength * 100) + "%";
-                    selected: network.active;
-                    clicked => { root.choose(network); }
-                    if network.secure: Icon {
-                        name: "lock";
-                        width: 14px;
-                        height: 14px;
-                        y: (parent.height - self.height) / 2;
-                        color: Style.muted;
+        ScrollArea {
+            height: min(networks.preferred-height, 340px);
+            content-height: networks.preferred-height;
+            networks := VerticalLayout {
+                spacing: 6px;
+                for network in Network.networks: VerticalLayout {
+                    spacing: 6px;
+                    ActionCard {
+                        icon: "wifi";
+                        title: network.ssid;
+                        description: (Network.connecting == network.ssid ? @tr("Connecting…")
+                            : network.active ? @tr("Connected") : network.known ? @tr("Saved")
+                            : network.secure ? @tr("Secured") : @tr("Open"))
+                            + " · " + Math.round(network.strength * 100) + "%";
+                        on: network.active;
+                        action: network.active ? "check" : network.secure ? "lock" : "";
+                        clicked => { root.choose(network); }
+                    }
+                    // A secured network without a saved connection asks for its password here.
+                    if root.asking == network.ssid: HorizontalLayout {
+                        spacing: Style.spacing-sm;
+                        password := TextField {
+                            horizontal-stretch: 1;
+                            password: true;
+                            placeholder: @tr("Password");
+                            icon: "lock";
+                            accepted => { root.join(network.ssid, self.text); }
+                        }
+                        TextButton {
+                            horizontal-stretch: 0;
+                            y: (parent.height - self.height) / 2;
+                            text: @tr("Connect");
+                            primary: true;
+                            enabled: password.text != "";
+                            clicked => { root.join(network.ssid, password.text); }
+                        }
                     }
                 }
-                // A secured network without a saved connection asks for its password here.
-                if root.asking == network.ssid: HorizontalLayout {
-                    padding-left: 10px;
-                    padding-bottom: 6px;
-                    spacing: 8px;
-                    password := TextField {
-                        horizontal-stretch: 1;
-                        password: true;
-                        placeholder: @tr("Password");
-                        icon: "lock";
-                        accepted => { root.join(network.ssid, self.text); }
-                    }
-                    TextButton {
-                        text: @tr("Connect");
-                        primary: true;
-                        enabled: password.text != "";
-                        clicked => { root.join(network.ssid, password.text); }
-                    }
-                }
-            }
-            if !Network.scanning && Network.networks.length == 0: Text {
-                text: @tr("No Wi-Fi networks found.");
-                color: Style.muted;
-                font-size: Style.font-small;
-            }
-            if Network.error != "": Text {
-                text: Network.error;
-                color: Style.danger;
-                font-size: Style.font-small;
-                wrap: word-wrap;
             }
         }
     }
-    SectionTitle { text: @tr("BLUETOOTH"); }
-    if !Bluetooth.available: Text { text: @tr("Bluetooth is off or not available."); color: Style.muted; wrap: word-wrap; }
-    if Bluetooth.available: VerticalLayout {
+    if !Bluetooth.available: CardHead { icon: "bluetooth"; title: @tr("Bluetooth"); description: @tr("Bluetooth is off or not available."); }
+    if Bluetooth.available: SwitchCard {
+        icon: "bluetooth";
+        title: @tr("Bluetooth");
+        description: !Bluetooth.powered ? @tr("Off") : Bluetooth.connected-count > 0 ? @tr("{} connected", Bluetooth.connected-count) : @tr("On");
+        on: Bluetooth.powered;
+        toggled => { Bluetooth.set-powered(!Bluetooth.powered); }
+    }
+    if Bluetooth.available && Bluetooth.powered: VerticalLayout {
         spacing: 6px;
-        QuickToggle {
+        for device in Bluetooth.devices: ActionCard {
             icon: "bluetooth";
-            label: @tr("Bluetooth");
-            detail: !Bluetooth.powered ? @tr("Off") : Bluetooth.connected-count > 0 ? @tr("{} connected", Bluetooth.connected-count) : @tr("On");
-            on: Bluetooth.powered;
-            clicked => { Bluetooth.set-powered(!Bluetooth.powered); }
-        }
-        if Bluetooth.powered: VerticalLayout {
-            for device in Bluetooth.devices: ListRow {
-                icon: "bluetooth";
-                title: device.name;
-                subtitle: (device.connected ? @tr("Connected") : @tr("Paired")) + (device.battery >= 0 ? " · " + Math.round(device.battery * 100) + "%" : "");
-                selected: device.connected;
-                clicked => {
-                    if device.connected { Bluetooth.disconnect(device.path); } else { Bluetooth.connect(device.path); }
-                }
+            title: device.name;
+            description: (device.connected ? @tr("Connected") : @tr("Paired")) + (device.battery >= 0 ? " · " + Math.round(device.battery * 100) + "%" : "");
+            on: device.connected;
+            action: device.connected ? "check" : "";
+            clicked => {
+                if device.connected { Bluetooth.disconnect(device.path); } else { Bluetooth.connect(device.path); }
             }
         }
     }

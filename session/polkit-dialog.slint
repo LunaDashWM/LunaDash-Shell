@@ -3,8 +3,8 @@
 import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Polkit, Icons } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
-import { Icon } from "../components/icon.slint";
 import { Surface, TextButton } from "../components/controls.slint";
+import { CardHead } from "../components/choices.slint";
 
 export component PolkitDialog inherits PanelWindow {
     namespace: "lunadash-polkit";
@@ -35,32 +35,17 @@ export component PolkitDialog inherits PanelWindow {
         content := VerticalLayout {
             padding: Style.spacing-xl;
             spacing: Style.spacing-md;
-            HorizontalLayout {
-                spacing: Style.spacing-md;
-                Rectangle {
-                    width: 48px;
-                    height: 48px;
-                    border-radius: 24px;
-                    background: Style.accent-soft;
-                    Image {
-                        width: 28px;
-                        height: 28px;
-                        source: Icons.lookup(Polkit.icon-name, 28);
-                        visible: Polkit.icon-name != "";
-                    }
-                    if Polkit.icon-name == "": Icon { name: "lock"; width: 24px; height: 24px; color: Style.accent; }
-                }
-                VerticalLayout {
-                    alignment: center;
-                    Text { text: @tr("Authentication required"); color: Style.text; font-size: Style.font-title; font-weight: 600; }
-                    Text { text: Polkit.action-id; color: Style.muted; font-size: Style.font-small; overflow: elide; }
-                }
+            CardHead {
+                icon: "lock";
+                image: Polkit.icon-name != "" ? Icons.lookup(Polkit.icon-name, 28) : @image-url("");
+                title: @tr("Authentication required");
+                description: Polkit.action-id;
             }
             Text { text: Polkit.message; color: Style.text; wrap: word-wrap; }
             Text { text: @tr("Authenticating as {}", Polkit.user); color: Style.muted; font-size: Style.font-small; }
             Rectangle {
-                height: 42px;
-                border-radius: Style.radius-small;
+                height: 44px;
+                border-radius: self.height / 2;
                 background: Style.elevated;
                 border-width: 1px;
                 border-color: Polkit.error != "" ? Style.danger : answer.has-focus ? Style.accent : Style.border;

@@ -3,47 +3,80 @@
 import { Audio } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { PanelPopup } from "popup.slint";
-import { Slider, SectionTitle, ListRow } from "../components/controls.slint";
-import { Icon } from "../components/icon.slint";
+import { Card, Slider } from "../components/controls.slint";
+import { ActionCard, CardHead, Heading } from "../components/choices.slint";
+
+// A volume: what it belongs to, how loud it is, and a slider whose icon mutes it.
+component VolumeCard inherits Card {
+    in property <string> icon;
+    in property <string> title;
+    in property <string> device;
+    in property <float> volume;
+    in property <bool> muted;
+    in property <float> maximum: 1;
+    callback set(volume: float);
+    callback toggle-muted();
+    VerticalLayout {
+        padding: Style.spacing-md;
+        spacing: Style.spacing-md;
+        CardHead {
+            icon: root.icon;
+            title: root.title;
+            description: root.device;
+            Text {
+                text: root.muted ? @tr("Muted") : Math.round(root.volume * 100) + "%";
+                color: Style.muted;
+                font-size: Style.font-small;
+                vertical-alignment: center;
+            }
+        }
+        Slider {
+            icon: root.muted ? "volume-mute" : root.icon;
+            value: root.volume;
+            maximum: root.maximum;
+            changed(v) => { root.set(v); }
+            icon-clicked => { root.toggle-muted(); }
+        }
+    }
+}
 
 export component AudioPopup inherits PanelPopup {
     name: "audio";
     namespace: "lunadash-audio";
-    preferred-width: 360px;
+    preferred-width: 380px;
 
-    SectionTitle { text: @tr("OUTPUT"); }
-    if !Audio.available: Text { text: @tr("No sound server (PipeWire or PulseAudio) is running."); color: Style.muted; wrap: word-wrap; }
-    Text { text: Audio.output.description; color: Style.text; overflow: elide; }
-    if Audio.available: Slider {
-        icon: Audio.output.muted ? "volume-mute" : "volume";
-        value: Audio.output.volume;
+    if !Audio.available: CardHead {
+        icon: "volume-mute";
+        title: @tr("Sound");
+        description: @tr("No sound server (PipeWire or PulseAudio) is running.");
+    }
+    if Audio.available: VolumeCard {
+        icon: "volume";
+        title: @tr("Output");
+        device: Audio.output.description;
+        volume: Audio.output.volume;
+        muted: Audio.output.muted;
         maximum: 1.5;
-        changed(v) => { Audio.set-volume(v); }
-        icon-clicked => { Audio.toggle-muted(); }
+        set(v) => { Audio.set-volume(v); }
+        toggle-muted => { Audio.toggle-muted(); }
     }
-    if Audio.available: Text {
-        text: Audio.output.muted ? @tr("Muted") : Math.round(Audio.output.volume * 100) + "%";
-        color: Style.muted;
-        font-size: Style.font-small;
-        horizontal-alignment: right;
-    }
-    if Audio.input.name != "": VerticalLayout {
-        spacing: 6px;
-        SectionTitle { text: @tr("MICROPHONE"); }
-        Slider {
-            icon: Audio.input.muted ? "volume-mute" : "mic";
-            value: Audio.input.volume;
-            changed(v) => { Audio.set-input-volume(v); }
-            icon-clicked => { Audio.toggle-input-muted(); }
-        }
+    if Audio.input.name != "": VolumeCard {
+        icon: "mic";
+        title: @tr("Microphone");
+        device: Audio.input.description;
+        volume: Audio.input.volume;
+        muted: Audio.input.muted;
+        set(v) => { Audio.set-input-volume(v); }
+        toggle-muted => { Audio.toggle-input-muted(); }
     }
     if Audio.outputs.length > 1: VerticalLayout {
-        spacing: 4px;
-        SectionTitle { text: @tr("DEVICES"); }
-        for device in Audio.outputs: ListRow {
+        spacing: Style.spacing-sm;
+        Heading { icon: "list"; title: @tr("Devices"); }
+        for device in Audio.outputs: ActionCard {
             icon: "volume";
             title: device.description;
-            selected: device.name == Audio.output.name;
+            on: device.name == Audio.output.name;
+            action: self.on ? "check" : "";
             clicked => { Audio.set-default-output(device.name); }
         }
     }

@@ -149,9 +149,9 @@ export global PanelLayout {
             : root.is-app(id) ? "apps"
             : "terminal"
     }
-    // A built-in item the user has taken out of the bar.
-    public pure function hidden(id: string) -> bool {
-        root.edited && !Store.list-contains("panel-items", id, Store.revision)
+    // Whether the bar has a built-in item, or a plugin's.
+    public pure function has(id: string) -> bool {
+        root.edited ? Store.list-contains("panel-items", id, Store.revision) : !root.is-plugin(id)
     }
 
     public function activate(id: string) {
@@ -204,10 +204,8 @@ export global PanelLayout {
         root.begin-edit();
         Store.list-insert("panel-items", -1, id);
     }
-    public pure function has(id: string) -> bool {
-        root.edited && Store.list-contains("panel-items", id, Store.revision)
-    }
     public function take-out(id: string) {
+        root.begin-edit();
         Store.list-remove("panel-items", id);
     }
     // A fresh id for one of the user's items.

@@ -423,10 +423,8 @@ component NoteFace inherits Rectangle {
 }
 
 // One widget: its shape's surface with the face of its kind.
-// What is playing as lines of its frequencies, listening only while something plays; the hint
-// waits for the lines to have fallen.
+// What is playing as lines of its frequencies, listening only while something plays.
 component WaveFace inherits Rectangle {
-    in property <color> ink;
     in property <string> owner;
     in property <bool> active;
     SpectrumLines {
@@ -436,16 +434,6 @@ component WaveFace inherits Rectangle {
         height: parent.height - 28px;
         owner: root.owner;
         active: root.active && Media.player.playing;
-    }
-    property <float> idle: Media.player.playing ? 0 : 1;
-    animate idle { delay: Media.player.playing ? 0ms : 1200ms; duration: Style.motion-slow; easing: ease-out; }
-    if root.idle > 0: Text {
-        text: @tr("Play something to see its wave");
-        color: root.ink.with-alpha(0.6);
-        opacity: root.idle;
-        font-size: Style.font-small;
-        horizontal-alignment: center;
-        vertical-alignment: center;
     }
 }
 
@@ -487,7 +475,7 @@ export component DesktopWidget inherits Rectangle {
     if root.kind == "network": NetworkFace { ink: root.ink; }
     if root.kind == "gpu": GpuFace { ink: root.ink; }
     if root.kind == "media": MediaFace { ink: root.ink; }
-    if root.kind == "wave": WaveFace { ink: root.ink; owner: root.owner; active: root.visible; }
+    if root.kind == "wave": WaveFace { owner: root.owner; active: root.visible; }
     if root.kind == "picture": PictureFace {
         path: root.picture;
         ink: root.ink;

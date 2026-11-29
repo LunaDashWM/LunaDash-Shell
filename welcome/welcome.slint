@@ -6,7 +6,8 @@ import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
-import { TextButton, Card, SectionTitle, Keycap } from "../components/controls.slint";
+import { TextButton, Keycap } from "../components/controls.slint";
+import { Group, Setting } from "../components/choices.slint";
 
 // The project's author, shown in the header with a link to their GitHub profile.
 global Author {
@@ -14,63 +15,21 @@ global Author {
     out property <string> github: "github.com/LuYishan-4";
 }
 
-// Used where the compositor does not report its shortcuts (anything but LunaDash).
-component Tip inherits Card {
-    in property <string> icon;
-    in property <string> title;
-    in property <string> text;
-    HorizontalLayout {
-        padding: Style.spacing-md;
-        spacing: Style.spacing-md;
-        Rectangle {
-            width: 40px;
-            height: 40px;
-            border-radius: 20px;
-            background: Style.accent-soft;
-            Icon { name: root.icon; width: 20px; height: 20px; color: Style.accent; }
-        }
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 1;
-            Text { text: root.title; color: Style.text; font-weight: 600; }
-            Text { text: root.text; color: Style.muted; font-size: Style.font-small; wrap: word-wrap; }
-        }
-    }
-}
-
 // A labelled shortcut with the keys LunaDash currently binds to `action`.
-component ShortcutPreview inherits Card {
+component ShortcutPreview inherits Setting {
     in property <string> action;
-    in property <string> label;
-    in property <string> icon;
-    height: 46px;
+    // The first keys bound to the action; reading the bindings follows their changes.
     HorizontalLayout {
-        padding-left: Style.spacing-md;
-        padding-right: Style.spacing-sm;
-        spacing: Style.spacing-sm;
-        Icon { name: root.icon; width: 16px; height: 16px; y: (parent.height - self.height) / 2; color: Style.accent; }
-        Text {
-            text: root.label;
-            color: Style.text;
-            vertical-alignment: center;
-            horizontal-stretch: 1;
-            overflow: elide;
-        }
-        // The first keys bound to the action; reading the bindings follows their changes.
-        HorizontalLayout {
-            alignment: end;
-            spacing: Style.spacing-xs;
-            for key in Compositor.bindings.length >= 0 ? Compositor.keys-for("normal", root.action) : []:
-                Keycap { key: key; y: (parent.height - self.height) / 2; }
-        }
+        spacing: Style.spacing-xs;
+        for key in Compositor.bindings.length >= 0 ? Compositor.keys-for("normal", root.action) : []: Keycap { key: key; }
     }
 }
 
 export component Welcome inherits Overlay {
     name: "welcome";
     namespace: "lunadash-welcome";
-    content-width: 680px;
-    content-height: 500px;
+    content-width: 760px;
+    content-height: 600px;
 
     // Seen: not shown again, and LunaDash's first-run setup is complete, so later
     // sessions start the user's startup applications.
@@ -149,37 +108,28 @@ export component Welcome inherits Overlay {
             }
         }
 
-        if Compositor.bindings.length > 0: VerticalLayout {
-            spacing: Style.spacing-sm;
-            SectionTitle { text: @tr("KEYBOARD SHORTCUTS"); }
-            HorizontalLayout {
-                spacing: Style.spacing-sm;
-                VerticalLayout {
-                    spacing: Style.spacing-sm;
-                    horizontal-stretch: 1;
-                    ShortcutPreview { action: "toggle-launcher"; label: @tr("Launcher"); icon: "apps"; }
-                    ShortcutPreview { action: "toggle-overview"; label: @tr("Overview"); icon: "grid"; }
-                    ShortcutPreview { action: "spawn-default terminal"; label: @tr("Terminal"); icon: "terminal"; }
-                    ShortcutPreview { action: "spawn-default files"; label: @tr("Files"); icon: "folder"; }
-                    ShortcutPreview { action: "close-window"; label: @tr("Close window"); icon: "close"; }
-                }
-                VerticalLayout {
-                    spacing: Style.spacing-sm;
-                    horizontal-stretch: 1;
-                    ShortcutPreview { action: "fullscreen-window"; label: @tr("Fullscreen"); icon: "maximize"; }
-                    ShortcutPreview { action: "screenshot"; label: @tr("Screenshot"); icon: "screenshot"; }
-                    ShortcutPreview { action: "choose-wallpaper"; label: @tr("Wallpapers"); icon: "image"; }
-                    ShortcutPreview { action: "open-control-center"; label: @tr("Control center"); icon: "dashboard"; }
-                    ShortcutPreview { action: "open-clipboard"; label: @tr("Clipboard"); icon: "clipboard"; }
-                }
-            }
+        if Compositor.bindings.length > 0: Group {
+            icon: "keyboard";
+            title: @tr("Keyboard shortcuts");
+            ShortcutPreview { action: "toggle-launcher"; title: @tr("Launcher"); icon: "apps"; }
+            ShortcutPreview { action: "fullscreen-window"; title: @tr("Fullscreen"); icon: "maximize"; }
+            ShortcutPreview { action: "toggle-overview"; title: @tr("Overview"); icon: "grid"; }
+            ShortcutPreview { action: "screenshot"; title: @tr("Screenshot"); icon: "screenshot"; }
+            ShortcutPreview { action: "spawn-default terminal"; title: @tr("Terminal"); icon: "terminal"; }
+            ShortcutPreview { action: "choose-wallpaper"; title: @tr("Wallpapers"); icon: "image"; }
+            ShortcutPreview { action: "spawn-default files"; title: @tr("Files"); icon: "folder"; }
+            ShortcutPreview { action: "open-control-center"; title: @tr("Control center"); icon: "dashboard"; }
+            ShortcutPreview { action: "close-window"; title: @tr("Close window"); icon: "close"; }
+            ShortcutPreview { action: "open-clipboard"; title: @tr("Clipboard"); icon: "clipboard"; }
         }
-        if Compositor.bindings.length == 0: VerticalLayout {
-            spacing: Style.spacing-md;
-            Tip { icon: "apps"; title: @tr("Launcher"); text: @tr("Click the diamond in the panel or the apps button in the dock."); }
-            Tip { icon: "dashboard"; title: @tr("Dashboard"); text: @tr("Click the moon in the panel for quick settings, media, performance and notifications."); }
-            Tip { icon: "dock"; title: @tr("Dock"); text: @tr("Right-click applications in the launcher or dock to pin them."); }
-            Tip { icon: "settings"; title: @tr("Settings"); text: @tr("Change the theme, wallpaper, language and lock behaviour."); }
+        // Where the compositor does not report its shortcuts (anything but LunaDash).
+        if Compositor.bindings.length == 0: Group {
+            icon: "info";
+            title: @tr("Getting around");
+            Setting { wide: true; icon: "apps"; title: @tr("Launcher"); description: @tr("Click the diamond in the panel or the apps button in the dock."); }
+            Setting { wide: true; icon: "dashboard"; title: @tr("Dashboard"); description: @tr("Click the moon in the panel for quick settings, media, performance and notifications."); }
+            Setting { wide: true; icon: "dock"; title: @tr("Dock"); description: @tr("Right-click applications in the launcher or dock to pin them."); }
+            Setting { wide: true; icon: "settings"; title: @tr("Settings"); description: @tr("Change the theme, wallpaper, language and lock behaviour."); }
         }
         Rectangle { vertical-stretch: 1; }
         HorizontalLayout {

@@ -25,7 +25,6 @@ export component IconButton inherits Rectangle {
     out property <bool> hovered: touch.has-hover;
     callback clicked();
     callback right-clicked();
-    callback scrolled(delta: length);
 
     width: root.size;
     height: root.size;
@@ -47,10 +46,6 @@ export component IconButton inherits Rectangle {
             if event.kind == PointerEventKind.down && event.button == PointerEventButton.right {
                 root.right-clicked();
             }
-        }
-        scroll-event(event) => {
-            root.scrolled(event.delta-y);
-            accept
         }
     }
 }
@@ -286,10 +281,26 @@ export component Reveal inherits Rectangle {
     @children
 }
 
-// A rounded card on popups and the dashboard.
+// A rounded card in Settings, popups and the dashboard.
 export component Card inherits Rectangle {
-    border-radius: Style.radius-large * 0.6;
-    background: Style.surface;
+    in property <bool> alert;
+    border-radius: 18px * Style.corner-scale;
+    background: root.alert ? Style.danger-container : Style.surface.with-alpha(0.72);
+}
+
+// What something is about, as an icon on a blob; an application's own icon if it has one.
+export component IconBlob inherits Rectangle {
+    in property <string> icon;
+    in property <image> image;
+    in property <length> size: 38px;
+    in property <bool> on;
+    width: root.size;
+    height: root.size;
+    border-radius: root.size * 0.34 * Style.corner-scale;
+    background: root.on ? Style.accent : Style.tonal;
+    animate background { duration: Style.motion-fast; }
+    if root.image.width == 0: Icon { name: root.icon; width: 50%; height: 50%; color: root.on ? Style.accent-ink : Style.on-tonal; }
+    if root.image.width > 0: Image { width: 66%; height: 66%; source: root.image; image-fit: contain; }
 }
 
 // A free-floating panel (dialogs, settings): glass, fully rounded.
@@ -301,7 +312,7 @@ export component Surface inherits Rectangle {
     drop-shadow-offset-y: 6px;
 }
 
-// A slider with a label and value that applies when released (or on scroll), so dragging does
+// A slider with a label and value that applies when released, so dragging does
 // not send a command per pixel.
 export component RangeSlider inherits Rectangle {
     in property <float> minimum: 0;
@@ -309,7 +320,6 @@ export component RangeSlider inherits Rectangle {
     in property <float> step: 1;
     in property <float> value;
     in property <string> unit;
-    in property <length> track-width: 220px;
     callback committed(value: float);
     property <float> live: root.value;
     property <bool> dragging;
@@ -318,12 +328,13 @@ export component RangeSlider inherits Rectangle {
     function snap(raw: float) -> float {
         return clamp(Math.round(raw / root.step) * root.step, root.minimum, root.maximum);
     }
-    height: 32px;
-    width: root.track-width + 60px;
+    height: 40px;
+    min-width: 200px;
+    preferred-width: 280px;
     HorizontalLayout {
         spacing: 12px;
         track := Rectangle {
-            width: root.track-width;
+            horizontal-stretch: 1;
             property <length> handle-x: (self.width - 4px) * root.ratio;
             Rectangle {
                 x: 0;
@@ -379,7 +390,7 @@ export component RangeSlider inherits Rectangle {
             touch := TouchArea {
                 mouse-cursor: MouseCursor.pointer;
                 pointer-event(event) => {
-                    if event.kind == PointerEventKind.down {
+                    if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
                         root.dragging = true;
                     }
                     if root.dragging && (event.kind == PointerEventKind.down || event.kind == PointerEventKind.move) {
@@ -388,11 +399,9 @@ export component RangeSlider inherits Rectangle {
                     if event.kind == PointerEventKind.up && root.dragging {
                         root.dragging = false;
                         root.committed(root.live);
+                    } else if event.kind == PointerEventKind.cancel {
+                        root.dragging = false;
                     }
-                }
-                scroll-event(event) => {
-                    root.committed(root.snap(root.value + (event.delta-y > 0 ? root.step : -root.step)));
-                    accept
                 }
             }
         }
@@ -405,79 +414,6 @@ export component RangeSlider inherits Rectangle {
             vertical-alignment: center;
         }
     }
-}
-
-// A row of round colour choices; `selected` -1 for none.
-export component Swatches inherits HorizontalLayout {
-    in property <[color]> colors;
-    in property <int> selected: -1;
-    callback chosen(index: int);
-    spacing: 8px;
-    alignment: end;
-    for c[i] in root.colors: Rectangle {
-        width: 26px;
-        height: 26px;
-        y: (parent.height - self.height) / 2;
-        border-radius: 13px;
-        background: c;
-        border-width: i == root.selected ? 3px : touch.has-hover ? 2px : 0;
-        border-color: i == root.selected ? Style.text : Style.border;
-        animate border-width { duration: Style.motion-fast; }
-        if i == root.selected: Icon { name: "check"; width: 14px; height: 14px; color: #1c2028; }
-        touch := TouchArea { clicked => { root.chosen(i); } }
-    }
-}
-
-// A small heading inside popups and pages.
-export component SectionTitle inherits Text {
-    color: Style.accent;
-    font-size: Style.font-small;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-}
-
-// A row with an icon, two lines of text and optional trailing content.
-export component ListRow inherits Rectangle {
-    in property <string> icon;
-    in property <image> image;
-    in property <string> title;
-    in property <string> subtitle;
-    in property <bool> selected;
-    callback clicked();
-
-    height: 52px;
-    border-radius: root.selected ? self.height / 2 : touch.pressed ? Style.radius-small : Style.radius-medium;
-    background: root.selected ? Style.tonal : transparent;
-    animate background { duration: Style.motion-fast; }
-    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.on-tonal : Style.text; }
-    HorizontalLayout {
-        padding-left: 10px;
-        padding-right: 10px;
-        spacing: 12px;
-        if root.icon != "": Icon {
-            name: root.icon;
-            width: 20px;
-            height: 20px;
-            y: (parent.height - self.height) / 2;
-            color: root.selected ? Style.on-tonal : Style.text;
-        }
-        if root.icon == "": Image {
-            source: root.image;
-            width: 28px;
-            height: 28px;
-            y: (parent.height - self.height) / 2;
-            image-fit: contain;
-        }
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 1;
-            Text { text: root.title; color: Style.text; font-size: Style.font-size; overflow: elide; }
-            if root.subtitle != "": Text { text: root.subtitle; color: Style.muted; font-size: Style.font-small; overflow: elide; }
-        }
-        @children
-    }
-    touch := TouchArea { clicked => { root.clicked(); } }
 }
 
 // A single-line text field, with a hint while it is empty; `password` hides what is typed.

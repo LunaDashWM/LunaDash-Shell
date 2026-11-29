@@ -1,0 +1,66 @@
+// A month to browse, with today on a cookie.
+
+import { Clock } from "@slintlu";
+import { Style } from "../style/style.slint";
+import { Prefs } from "../state/prefs.slint";
+import { IconButton } from "controls.slint";
+
+// The scalloped shape that marks today and frames the gauges' icons (M3 Expressive's cookie).
+export component Cookie inherits Path {
+    viewbox-width: 100;
+    viewbox-height: 100;
+    commands: "M 50.0 7.0 A 16.5 16.5 0 0 1 77.6 17.1 A 16.5 16.5 0 0 1 92.3 42.5 A 16.5 16.5 0 0 1 87.2 71.5 A 16.5 16.5 0 0 1 64.7 90.4 A 16.5 16.5 0 0 1 35.3 90.4 A 16.5 16.5 0 0 1 12.8 71.5 A 16.5 16.5 0 0 1 7.7 42.5 A 16.5 16.5 0 0 1 22.4 17.1 A 16.5 16.5 0 0 1 50.0 7.0 Z";
+}
+
+export component MonthView inherits VerticalLayout {
+    // Months away from today (0 = this month); a click on the month's name goes back to it.
+    in-out property <int> offset;
+    property <int> month-index: Clock.year * 12 + Clock.month - 1 + root.offset;
+    property <int> shown-year: Math.floor(root.month-index / 12);
+    property <int> shown-month: Math.mod(root.month-index, 12) + 1;
+    spacing: 2px;
+    HorizontalLayout {
+        IconButton { icon: "chevron-left"; size: 32px; clicked => { root.offset -= 1; } }
+        Text {
+            horizontal-stretch: 1;
+            text: Clock.format-date(root.shown-year, root.shown-month, 1, @tr("%B %Y"));
+            color: Style.text;
+            font-size: Style.font-size + 2px;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            TouchArea { enabled: root.offset != 0; mouse-cursor: MouseCursor.pointer; clicked => { root.offset = 0; } }
+        }
+        IconButton { icon: "chevron-right"; size: 32px; clicked => { root.offset += 1; } }
+    }
+    HorizontalLayout {
+        padding-top: 4px;
+        for day in (Prefs.week-starts-monday ? [@tr("Mon"), @tr("Tue"), @tr("Wed"), @tr("Thu"), @tr("Fri"), @tr("Sat"), @tr("Sun")]
+                : [@tr("Sun"), @tr("Mon"), @tr("Tue"), @tr("Wed"), @tr("Thu"), @tr("Fri"), @tr("Sat")]): Text {
+            text: day;
+            color: Style.text;
+            font-size: Style.font-small;
+            font-weight: 600;
+            horizontal-alignment: center;
+            horizontal-stretch: 1;
+        }
+    }
+    GridLayout {
+        vertical-stretch: 1;
+        for day[i] in Clock.month-grid(root.shown-year, root.shown-month, Prefs.week-starts-monday): Rectangle {
+            row: i / 7;
+            col: Math.mod(i, 7);
+            min-height: 28px;
+            if day.today: Cookie {
+                width: min(parent.width, parent.height) + 6px;
+                height: self.width;
+                fill: Style.accent;
+            }
+            Text {
+                text: day.day;
+                color: day.today ? Style.accent-ink : !day.in-month ? Style.muted.with-alpha(0.4) : day.weekend ? Style.text : Style.muted;
+                font-weight: day.today ? 700 : day.weekend ? 600 : 400;
+            }
+        }
+    }
+}

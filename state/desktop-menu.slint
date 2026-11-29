@@ -84,9 +84,9 @@ export global DesktopMenu {
             : root.is-command(id) ? root.command(id) != ""
             : root.label(id) != "" && (!root.needs-lunadash(id) || Compositor.has-commands)
     }
-    // A built-in entry the user has taken out of the menu.
-    public pure function hidden(id: string) -> bool {
-        root.edited && !Store.list-contains("desktop-menu", id, Store.revision)
+    // Whether the menu has a built-in entry.
+    public pure function has(id: string) -> bool {
+        !root.edited || Store.list-contains("desktop-menu", id, Store.revision)
     }
     // Separators are only drawn between entries, and only one at a time.
     public pure function shows-separator(index: int) -> bool {
@@ -149,6 +149,10 @@ export global DesktopMenu {
     public function add(id: string) {
         root.begin-edit();
         Store.list-insert("desktop-menu", -1, id);
+    }
+    public function take-out(id: string) {
+        root.begin-edit();
+        Store.list-remove("desktop-menu", id);
     }
     public function add-command(label: string, command: string) {
         root.begin-edit();

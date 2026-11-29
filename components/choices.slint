@@ -1,18 +1,18 @@
-// What settings are laid out with, on the Settings pages and in plugins.
+// What settings are laid out with, on the Settings pages and in plugins: headed groups of
+// cards, each with its icon on a blob, its name, what it is about, and its control.
 
 import { Style } from "../style/style.slint";
 import { Icon } from "icon.slint";
-import { Card } from "controls.slint";
+import { Card, IconBlob, RangeSlider, StateLayer, Switch } from "controls.slint";
 
 export component Segmented inherits Rectangle {
     in property <[string]> labels;
     // One before each label; without, the selected one gets a check.
     in property <[string]> icons;
-    // Equally wide buttons that take all the width there is.
-    in property <bool> fill;
     in property <int> selected;
     callback chosen(index: int);
     height: 40px;
+    preferred-width: root.labels.length * 100px;
     // An M3 Expressive connected button group: outer ends round, inner joins nearly square;
     // the selected button turns fully round, filled, with a check, and a press squares it off.
     HorizontalLayout {
@@ -30,8 +30,9 @@ export component Segmented inherits Rectangle {
             animate border-top-left-radius, border-bottom-left-radius, border-top-right-radius, border-bottom-right-radius {
                 duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0);
             }
-            min-width: root.fill ? 0px : self.preferred-width;
-            preferred-width: root.fill ? 0px : row.preferred-width;
+            // All equally wide, whatever they say.
+            min-width: 0px;
+            preferred-width: 0px;
             horizontal-stretch: 1;
             Rectangle {
                 border-top-left-radius: parent.border-top-left-radius;
@@ -41,9 +42,9 @@ export component Segmented inherits Rectangle {
                 background: (parent.on ? Style.accent-ink : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
                 animate background { duration: Style.motion-fast; }
             }
-            row := HorizontalLayout {
-                padding-left: root.icons.length > 0 ? 12px : 16px;
-                padding-right: root.icons.length > 0 ? 14px : 16px;
+            HorizontalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
                 spacing: 6px;
                 alignment: center;
                 if button.on || root.icons.length > 0: Icon {
@@ -53,12 +54,13 @@ export component Segmented inherits Rectangle {
                     height: 16px;
                     color: button.on ? Style.accent-ink : Style.text;
                 }
-                Text {
+                if label != "": Text {
                     text: label;
                     color: button.on ? Style.accent-ink : Style.text;
                     font-size: Style.font-small;
                     font-weight: button.on ? 600 : 500;
                     vertical-alignment: center;
+                    overflow: elide;
                 }
             }
             touch := TouchArea {
@@ -69,34 +71,67 @@ export component Segmented inherits Rectangle {
     }
 }
 
-export component Setting inherits Rectangle {
-    in property <string> title;
-    in property <string> description;
-    min-height: 58px;
-    HorizontalLayout {
-        padding-top: 8px;
-        padding-bottom: 8px;
-        spacing: Style.spacing-md;
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 1;
-            spacing: 2px;
-            Text { text: root.title; color: Style.text; font-size: Style.font-size; }
-            if root.description != "": Text { text: root.description; color: Style.muted; font-size: Style.font-small; wrap: word-wrap; }
-        }
-        HorizontalLayout {
-            alignment: end;
-            VerticalLayout {
-                alignment: center;
-                @children
-            }
-        }
+// A choice on a tile: its name under its icon, or `beside` it.
+export component ChoiceTile inherits Rectangle {
+    in property <string> icon;
+    in property <string> label;
+    // A font, shown in place of the icon.
+    in property <string> sample;
+    in property <bool> selected;
+    in property <bool> beside;
+    callback clicked();
+    min-width: root.beside ? 0px : 72px;
+    min-height: 52px;
+    horizontal-stretch: 1;
+    border-radius: touch.pressed ? 10px : 16px * Style.corner-scale;
+    background: root.selected ? Style.accent : Style.elevated;
+    animate background { duration: Style.motion-fast; }
+    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+    property <color> ink: root.selected ? Style.accent-ink : Style.text;
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
+    Icon {
+        x: root.beside ? 13px : (parent.width - self.width) / 2;
+        y: root.beside ? (parent.height - self.height) / 2 : parent.height / 2 - self.height + 2px;
+        width: root.beside ? 18px : 26px;
+        height: self.width;
+        visible: root.sample == "";
+        name: root.icon;
+        color: root.ink;
+    }
+    if root.sample != "": Text { x: 12px; text: "Aa"; color: root.ink; font-family: root.sample; font-size: Style.font-size + 2px; }
+    Text {
+        x: root.beside ? 40px : 11px;
+        y: root.beside ? (parent.height - self.height) / 2 : parent.height / 2 + 8px;
+        width: parent.width - self.x - 8px;
+        text: root.label;
+        color: root.ink;
+        font-size: Style.font-small;
+        font-weight: root.selected ? 600 : 400;
+        horizontal-alignment: root.beside ? left : center;
+        overflow: elide;
+    }
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.clicked(); }
     }
 }
 
-export component Divider inherits Rectangle {
-    height: 1px;
-    background: Style.hairline;
+// A colour to choose; with an icon, what stands for another way to choose one.
+export component ColourDot inherits Rectangle {
+    in property <color> colour: Style.elevated;
+    in property <string> icon;
+    in property <bool> selected;
+    callback clicked();
+    border-radius: self.width / 2;
+    background: root.colour;
+    border-width: root.selected ? 3px : touch.has-hover ? 2px : 0px;
+    border-color: Style.text;
+    animate border-width { duration: Style.motion-fast; }
+    if root.icon != "": Icon { name: root.icon; width: 50%; height: 50%; color: Style.text; }
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.clicked(); }
+    }
 }
 
 // A section's name after its icon on a blob.
@@ -105,31 +140,215 @@ export component Heading inherits HorizontalLayout {
     in property <string> title;
     spacing: 10px;
     padding-left: 2px;
-    Rectangle {
-        width: 34px;
-        height: 30px;
-        border-radius: 11px * Style.corner-scale;
-        background: Style.tonal;
-        Icon { name: root.icon; width: 17px; height: 17px; color: Style.on-tonal; }
-    }
+    IconBlob { icon: root.icon; size: 32px; }
     Text { text: root.title; color: Style.text; font-size: Style.font-size + 4px; font-weight: 500; vertical-alignment: center; overflow: elide; }
 }
 
-// A headed card of settings.
+// A headed group of cards: two beside each other, or one over the whole width if it is `wide`.
 export component Group inherits VerticalLayout {
     in property <string> icon;
     in property <string> title;
-    spacing: 10px;
-    padding-bottom: Style.spacing-xl;
-    if root.title != "": Heading { icon: root.icon; title: root.title; }
-    Card {
-        background: Style.surface.with-alpha(0.72);
-        VerticalLayout {
-            padding-left: Style.spacing-lg;
-            padding-right: Style.spacing-lg;
-            padding-top: 2px;
-            padding-bottom: 2px;
-            @children
+    spacing: Style.spacing-md;
+    Heading { icon: root.icon; title: root.title; }
+    FlexboxLayout {
+        spacing: Style.spacing-sm + 2px;
+        alignment: stretch;
+        @children
+    }
+}
+
+// A card's place in its group.
+export component Cell inherits Card {
+    in property <bool> wide;
+    min-width: 320px;
+    // More than there is takes a whole line.
+    preferred-width: root.wide ? 4000px : 320px;
+    horizontal-stretch: 1;
+}
+
+// What a card is about, with something after it.
+export component CardHead inherits HorizontalLayout {
+    in property <string> icon;
+    in property <image> image;
+    in property <string> title;
+    in property <string> description;
+    in property <bool> on;
+    spacing: Style.spacing-md;
+    if root.icon != "" || root.image.width > 0: VerticalLayout {
+        alignment: center;
+        IconBlob { icon: root.icon; image: root.image; on: root.on; }
+    }
+    VerticalLayout {
+        alignment: center;
+        horizontal-stretch: 1;
+        spacing: 1px;
+        Text { text: root.title; color: Style.text; font-weight: 600; wrap: word-wrap; }
+        if root.description != "": Text { text: root.description; color: Style.muted; font-size: Style.font-small; wrap: word-wrap; }
+    }
+    @children
+}
+
+// A setting with its control beside it.
+export component Setting inherits Cell {
+    in property <string> icon;
+    in property <image> image;
+    in property <string> title;
+    in property <string> description;
+    in property <bool> on;
+    HorizontalLayout {
+        padding: Style.spacing-md;
+        CardHead {
+            icon: root.icon;
+            image: root.image;
+            title: root.title;
+            description: root.description;
+            on: root.on;
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 0;
+                @children
+            }
+        }
+    }
+}
+
+// Something to turn on and off, anywhere on its card.
+export component SwitchCard inherits Cell {
+    in property <string> icon;
+    in property <string> title;
+    in property <string> description;
+    in property <bool> on;
+    callback toggled();
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; }
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.toggled(); }
+    }
+    HorizontalLayout {
+        padding: Style.spacing-md;
+        CardHead {
+            icon: root.icon;
+            title: root.title;
+            description: root.description;
+            on: root.on;
+            VerticalLayout {
+                alignment: center;
+                Switch { on: root.on; toggled => { root.toggled(); } }
+            }
+        }
+    }
+}
+
+// Something that happens, opens or is chosen with a click on its card.
+export component ActionCard inherits Cell {
+    in property <string> icon;
+    in property <image> image;
+    in property <string> title;
+    in property <string> description;
+    in property <bool> on;
+    // At its end: what the click does, or nothing.
+    in property <string> action: "chevron-right";
+    callback clicked();
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; }
+    HorizontalLayout {
+        padding: Style.spacing-md;
+        padding-right: Style.spacing-lg;
+        CardHead {
+            icon: root.icon;
+            image: root.image;
+            title: root.title;
+            description: root.description;
+            on: root.on;
+            if root.action != "": VerticalLayout {
+                alignment: center;
+                Icon { name: root.action; width: 18px; height: 18px; color: touch.has-hover ? Style.accent : Style.muted; }
+            }
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+// A choice over the whole width of its card, under its name and what is chosen.
+export component ChoiceCard inherits Cell {
+    in property <string> icon;
+    in property <string> title;
+    in property <string> description: root.labels[root.selected];
+    in property <[string]> labels;
+    in property <[string]> icons;
+    in property <int> selected;
+    callback chosen(index: int);
+    VerticalLayout {
+        padding: Style.spacing-md;
+        spacing: Style.spacing-md;
+        CardHead { icon: root.icon; title: root.title; description: root.description; }
+        Segmented {
+            labels: root.labels;
+            icons: root.icons;
+            selected: root.selected;
+            chosen(i) => { root.chosen(i); }
+        }
+    }
+}
+
+// A number, set with a slider over the whole width of its card.
+export component SliderCard inherits Cell {
+    in property <string> icon;
+    in property <string> title;
+    in property <string> description;
+    in property <float> minimum: 0;
+    in property <float> maximum: 100;
+    in property <float> step: 1;
+    in property <float> value;
+    in property <string> unit;
+    callback committed(value: float);
+    VerticalLayout {
+        padding: Style.spacing-md;
+        spacing: Style.spacing-md;
+        CardHead { icon: root.icon; title: root.title; description: root.description; }
+        RangeSlider {
+            minimum: root.minimum;
+            maximum: root.maximum;
+            step: root.step;
+            unit: root.unit;
+            value: root.value;
+            committed(v) => { root.committed(v); }
+        }
+    }
+}
+
+// One of the accent colours, or -1 for the accent itself.
+export component ColourCard inherits Cell {
+    in property <string> icon: "palette";
+    in property <string> title: @tr("Colour");
+    in property <string> description: root.selected < 0 ? @tr("The accent colour.") : @tr("A colour of its own.");
+    in property <int> selected;
+    // A dot for a colour from the screen, and whether it is what is chosen.
+    in property <bool> pipette;
+    in property <bool> picked;
+    callback chosen(index: int);
+    callback pick();
+    VerticalLayout {
+        padding: Style.spacing-md;
+        spacing: Style.spacing-md;
+        CardHead { icon: root.icon; title: root.title; description: root.description; }
+        dots := Rectangle {
+            property <length> size: 30px;
+            property <int> before: root.pipette ? 2 : 1;
+            property <length> step: (self.width - self.size) / (self.before + Style.accents.length - 1);
+            height: 40px;
+            ColourDot { x: 0px; width: dots.size; height: dots.size; icon: "shapes"; selected: root.selected < 0 && !root.picked; clicked => { root.chosen(-1); } }
+            if root.pipette: ColourDot { x: dots.step; width: dots.size; height: dots.size; icon: "pipette"; selected: root.picked; clicked => { root.pick(); } }
+            for colour[i] in Style.accents: ColourDot {
+                x: (dots.before + i) * dots.step;
+                width: dots.size;
+                height: dots.size;
+                colour: colour;
+                selected: !root.picked && i == root.selected;
+                clicked => { root.chosen(i); }
+            }
         }
     }
 }

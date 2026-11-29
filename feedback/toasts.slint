@@ -4,8 +4,7 @@ import { PanelWindow, Layer, ExclusiveMode, Notifications } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
-import { Icon } from "../components/icon.slint";
-import { IconButton, TextButton } from "../components/controls.slint";
+import { Card, IconBlob, IconButton, TextButton } from "../components/controls.slint";
 import { Drawer } from "../components/shape.slint";
 
 export component Toasts inherits PanelWindow {
@@ -42,15 +41,14 @@ export component Toasts inherits PanelWindow {
         height: root.body-height;
         padding: Style.spacing-md;
         spacing: Style.spacing-sm;
-        for n in Notifications.popups: Rectangle {
+        for n in Notifications.popups: Card {
             // A toast joining a visible stack fades in (the first one arrives with the surface).
             property <float> appear: 0;
             opacity: self.appear;
             init => { self.appear = 1; }
             animate appear { duration: Style.motion; easing: ease-out; }
             height: row.preferred-height;
-            border-radius: Style.radius-large * 0.6;
-            background: n.urgency == "critical" ? Style.danger-container : Style.surface;
+            alert: n.urgency == "critical";
             touch := TouchArea {
                 clicked => {
                     Notifications.invoke(n.id, "default");
@@ -60,20 +58,9 @@ export component Toasts inherits PanelWindow {
             row := HorizontalLayout {
                 padding: Style.spacing-md;
                 spacing: Style.spacing-md;
-                Rectangle {
-                    width: 42px;
-                    height: 42px;
-                    // An attached picture keeps (nearly) square corners: `clip` cannot round it.
-                    border-radius: n.image.width > 0 ? 6px : 21px;
-                    background: Style.tonal;
-                    Image {
-                        width: n.image.width > 0 ? parent.width : 26px;
-                        height: n.image.width > 0 ? parent.height : 26px;
-                        source: n.image.width > 0 ? n.image : n.icon;
-                        image-fit: n.image.width > 0 ? cover : contain;
-                    }
-                    if n.image.width == 0 && n.icon.width == 0: Icon { name: "bell"; width: 20px; height: 20px; color: Style.accent; }
-                }
+                if n.image.width == 0: IconBlob { size: 42px; icon: "bell"; image: n.icon; }
+                // An attached picture keeps its corners: `clip` cannot round it.
+                if n.image.width > 0: Image { width: 42px; height: 42px; source: n.image; image-fit: cover; }
                 VerticalLayout {
                     horizontal-stretch: 1;
                     spacing: 2px;

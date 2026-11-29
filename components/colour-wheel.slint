@@ -62,6 +62,9 @@ export component ColourWheel inherits Rectangle {
                 root.hue = Math.mod(360 - atan2(self.dy / 1px, self.dx / 1px) / 1deg, 360);
             }
             pointer-event(event) => {
+                if event.button != PointerEventButton.left {
+                    return;
+                }
                 if event.kind == PointerEventKind.down {
                     self.turn();
                 } else if event.kind == PointerEventKind.up {
@@ -90,6 +93,9 @@ export component ColourWheel inherits Rectangle {
                     root.brightness = 1 - clamp((self.mouse-y / self.height - disc.edge) / disc.span, 0, 1);
                 }
                 pointer-event(event) => {
+                    if event.button != PointerEventButton.left {
+                        return;
+                    }
                     if event.kind == PointerEventKind.down {
                         self.shade();
                     } else if event.kind == PointerEventKind.up {

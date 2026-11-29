@@ -3,6 +3,7 @@
 // Everything happens on a draft in Shared; Save keeps it, Cancel or Escape drops it.
 
 import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Shell, Files, FileEntry } from "@slintlu";
+import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
@@ -76,12 +77,10 @@ component Arranged inherits Rectangle {
             root.dy += self.mouse-y - self.pressed-y;
         }
         pointer-event(event) => {
-            if event.button == PointerEventButton.left {
-                if event.kind == PointerEventKind.down {
-                    root.select();
-                } else if event.kind == PointerEventKind.up {
-                    root.commit();
-                }
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.select();
+            } else if event.kind == PointerEventKind.cancel || (event.kind == PointerEventKind.up && event.button == PointerEventButton.left) {
+                root.commit();
             }
         }
     }
@@ -101,7 +100,7 @@ component Arranged inherits Rectangle {
                 root.dh += self.mouse-y - self.pressed-y;
             }
             pointer-event(event) => {
-                if event.button == PointerEventButton.left && event.kind == PointerEventKind.up {
+                if event.kind == PointerEventKind.cancel || (event.kind == PointerEventKind.up && event.button == PointerEventButton.left) {
                     root.commit();
                 }
             }
@@ -325,7 +324,7 @@ export component WidgetEditor inherits PanelWindow {
             open: root.sheet == "add";
             title: @tr("Add a widget");
             close => { root.sheet = ""; }
-            Flickable {
+            ScrollArea {
                 vertical-stretch: 1;
                 content-height: kinds.preferred-height;
                 kinds := VerticalLayout {
@@ -377,7 +376,7 @@ export component WidgetEditor inherits PanelWindow {
                 IconButton { icon: "arrow-up"; size: 32px; clicked => { root.folder = Files.parent(root.folder) != "" ? Files.parent(root.folder) : root.folder; } }
                 Text { text: root.folder; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
             }
-            Flickable {
+            ScrollArea {
                 vertical-stretch: 1;
                 property <length> cell: self.width / 3;
                 content-height: Math.ceil(root.pictures.length / 3) * self.cell;

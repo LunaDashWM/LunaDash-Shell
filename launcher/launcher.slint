@@ -3,6 +3,7 @@
 // category, Enter to start.
 
 import { Apps, AppInfo, Store, Compositor, Shell, Plugins, PluginItem } from "@slintlu";
+import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -340,7 +341,7 @@ export component Launcher inherits Overlay {
                 background: Style.surface;
                 clip: true;
                 property <bool> scrolls: rows.preferred-height > list.height;
-                list := Flickable {
+                list := ScrollArea {
                     x: Style.spacing-sm;
                     y: Style.spacing-sm;
                     width: parent.width - 2 * Style.spacing-sm - (sheet.scrolls ? 14px : 0px);

@@ -10,7 +10,7 @@ import { Plugins } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Icon } from "../components/icon.slint";
 import { Card, Switch, IconButton, TextButton, TextField, RangeSlider, StateLayer } from "../components/controls.slint";
-import { Segmented, Setting } from "../components/choices.slint";
+import { Segmented, Setting, SwitchCard, ChoiceCard, SliderCard } from "../components/choices.slint";
 import { SpectrumLines } from "../components/spectrum.slint";
 
 export { Style, Icon, Card, Switch, IconButton, TextButton, TextField, RangeSlider, StateLayer, Segmented, Setting, SpectrumLines }
@@ -57,6 +57,7 @@ export component StringSetting inherits Setting {
     in property <string> setting-key;
     in property <string> default-value;
     in property <string> placeholder;
+    wide: true;
     TextField {
         width: 260px;
         placeholder: root.placeholder;
@@ -65,43 +66,32 @@ export component StringSetting inherits Setting {
     }
 }
 
-export component ToggleSetting inherits Setting {
+export component ToggleSetting inherits SwitchCard {
     in property <string> plugin-id;
     in property <string> setting-key;
     in property <bool> default-value;
-    Switch {
-        on: Plugins.get-bool(root.plugin-id, root.setting-key, root.default-value, Plugins.revision);
-        toggled => { Plugins.set-bool(root.plugin-id, root.setting-key, !self.on); }
-    }
+    wide: true;
+    on: Plugins.get-bool(root.plugin-id, root.setting-key, root.default-value, Plugins.revision);
+    toggled => { Plugins.set-bool(root.plugin-id, root.setting-key, !self.on); }
 }
 
 // Keeps the place of the one chosen.
-export component SelectionSetting inherits Setting {
+export component SelectionSetting inherits ChoiceCard {
     in property <string> plugin-id;
     in property <string> setting-key;
     in property <[string]> options;
     in property <int> default-value;
-    Segmented {
-        labels: root.options;
-        selected: Plugins.get-number(root.plugin-id, root.setting-key, root.default-value, Plugins.revision);
-        chosen(i) => { Plugins.set-number(root.plugin-id, root.setting-key, i); }
-    }
+    wide: true;
+    labels: root.options;
+    selected: Plugins.get-number(root.plugin-id, root.setting-key, root.default-value, Plugins.revision);
+    chosen(i) => { Plugins.set-number(root.plugin-id, root.setting-key, i); }
 }
 
-export component SliderSetting inherits Setting {
+export component SliderSetting inherits SliderCard {
     in property <string> plugin-id;
     in property <string> setting-key;
     in property <int> default-value;
-    in property <int> minimum: 0;
-    in property <int> maximum: 100;
-    in property <int> step: 1;
-    in property <string> unit;
-    RangeSlider {
-        minimum: root.minimum;
-        maximum: root.maximum;
-        step: root.step;
-        unit: root.unit;
-        value: Plugins.get-number(root.plugin-id, root.setting-key, root.default-value, Plugins.revision);
-        committed(v) => { Plugins.set-number(root.plugin-id, root.setting-key, v); }
-    }
+    wide: true;
+    value: Plugins.get-number(root.plugin-id, root.setting-key, root.default-value, Plugins.revision);
+    committed(v) => { Plugins.set-number(root.plugin-id, root.setting-key, v); }
 }

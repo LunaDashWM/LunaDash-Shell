@@ -955,12 +955,9 @@ export component BarItem inherits Rectangle {
         hold := TouchArea {
             mouse-cursor: root.in-hand ? MouseCursor.grabbing : MouseCursor.grab;
             pointer-event(event) => {
-                if event.button != PointerEventButton.left {
-                    return;
-                }
-                if event.kind == PointerEventKind.down {
+                if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
                     root.grabbed(root.centre);
-                } else if event.kind == PointerEventKind.up {
+                } else if event.kind == PointerEventKind.cancel || (event.kind == PointerEventKind.up && event.button == PointerEventButton.left) {
                     root.dropped();
                 }
             }

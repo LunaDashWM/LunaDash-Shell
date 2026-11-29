@@ -1,0 +1,6 @@
+// What scrolls, with the wheel, a touchpad or a finger. Not by dragging with the mouse: that
+// would hold back every press for a moment to see whether it becomes a drag, lose clicks
+// whose pointer moves, and take the drags of sliders and the colour wheel.
+export component ScrollArea inherits Flickable {
+    mouse-drag-pan-enabled: false;
+}

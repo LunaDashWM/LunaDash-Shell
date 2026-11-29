@@ -3,6 +3,7 @@
 // categories, a grid of rounded previews and a search field floating at the bottom.
 
 import { Compositor, WallpaperInfo, Shell } from "@slintlu";
+import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
@@ -10,54 +11,9 @@ import { Apply } from "../state/apply.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
 import { TextButton, IconButton } from "../components/controls.slint";
+import { CardHead, Segmented } from "../components/choices.slint";
 import { Picture } from "../components/picture.slint";
 import { Wallpapers } from "wallpaper.slint";
-
-// A pill with an icon and a label; the selected one is filled.
-component Choice inherits Rectangle {
-    in property <string> icon;
-    in property <string> label;
-    in property <bool> selected;
-    callback clicked();
-    height: 34px;
-    width: row.preferred-width;
-    border-radius: self.height / 2;
-    background: root.selected ? Style.accent : touch.has-hover ? Style.hover : transparent;
-    animate background { duration: Style.motion-fast; }
-    row := HorizontalLayout {
-        padding-left: root.label == "" ? 10px : root.icon != "" ? 12px : 14px;
-        padding-right: root.label == "" ? 10px : 14px;
-        spacing: 6px;
-        if root.icon != "": Icon {
-            y: (parent.height - self.height) / 2;
-            name: root.icon;
-            width: 16px;
-            height: 16px;
-            color: root.selected ? Style.accent-ink : Style.text;
-        }
-        if root.label != "": Text {
-            text: root.label;
-            color: root.selected ? Style.accent-ink : Style.text;
-            font-size: Style.font-small;
-            font-weight: root.selected ? 600 : 500;
-            vertical-alignment: center;
-        }
-    }
-    touch := TouchArea { clicked => { root.clicked(); } }
-}
-
-// Choices side by side on one tonal track.
-component ChoiceGroup inherits Rectangle {
-    height: 42px;
-    width: row.preferred-width;
-    border-radius: self.height / 2;
-    background: Style.surface;
-    row := HorizontalLayout {
-        padding: 4px;
-        spacing: 2px;
-        @children
-    }
-}
 
 // A category filter: text only, filled tonally when chosen.
 component Chip inherits Rectangle {
@@ -190,52 +146,22 @@ export component WallpaperLibrary inherits Overlay {
         // Title, collections and actions
         HorizontalLayout {
             spacing: Style.spacing-md;
-            Rectangle {
-                width: 40px;
-                height: 40px;
-                y: (parent.height - self.height) / 2;
-                border-radius: 14px * Style.corner-scale;
-                background: Style.tonal;
-                Icon { name: "image"; width: 20px; height: 20px; color: Style.on-tonal; }
-            }
-            VerticalLayout {
-                alignment: center;
-                Text { text: @tr("Wallpapers"); color: Style.text; font-size: Style.font-title; font-weight: 600; }
-                Text {
-                    text: root.entries.length == 1 ? @tr("1 wallpaper") : @tr("{} wallpapers", root.entries.length);
-                    color: Style.muted;
-                    font-size: Style.font-small;
-                }
+            CardHead {
+                icon: "image";
+                title: @tr("Wallpapers");
+                description: root.entries.length == 1 ? @tr("1 wallpaper") : @tr("{} wallpapers", root.entries.length);
             }
             Rectangle { horizontal-stretch: 1; }
-            ChoiceGroup {
+            Segmented {
+                property <[string]> collections: ["library", "bundled", "favorites"];
+                width: 360px;
                 y: (parent.height - self.height) / 2;
-                Choice {
-                    icon: "folder";
-                    label: @tr("Library");
-                    selected: root.collection == "library";
-                    clicked => {
-                        root.collection = "library";
-                        root.category-index = 0;
-                    }
-                }
-                Choice {
-                    icon: "diamond";
-                    label: @tr("Bundled");
-                    selected: root.collection == "bundled";
-                    clicked => {
-                        root.collection = "bundled";
-                        root.category-index = 0;
-                    }
-                }
-                Choice {
-                    icon: "star";
-                    label: @tr("Favorites");
-                    selected: root.collection == "favorites";
-                    clicked => {
-                        root.collection = "favorites";
-                        root.category-index = 0;
-                    }
+                labels: [@tr("Library"), @tr("Bundled"), @tr("Favorites")];
+                icons: ["folder", "diamond", "star"];
+                selected: root.collection == "bundled" ? 1 : root.collection == "favorites" ? 2 : 0;
+                chosen(i) => {
+                    root.collection = self.collections[i];
+                    root.category-index = 0;
                 }
             }
             Rectangle { horizontal-stretch: 1; }
@@ -274,7 +200,7 @@ export component WallpaperLibrary inherits Overlay {
         // Categories, and what kind of wallpaper and theme
         HorizontalLayout {
             spacing: Style.spacing-md;
-            Flickable {
+            ScrollArea {
                 horizontal-stretch: 1;
                 height: 36px;
                 content-width: chips.preferred-width;
@@ -291,26 +217,27 @@ export component WallpaperLibrary inherits Overlay {
                     }
                 }
             }
-            ChoiceGroup {
+            Segmented {
+                width: 270px;
                 height: 36px;
-                Choice { height: 28px; label: @tr("All"); selected: root.kind == "all"; clicked => { root.kind = "all"; } }
-                Choice { height: 28px; icon: "image"; label: @tr("Static"); selected: root.kind == "image"; clicked => { root.kind = "image"; } }
-                Choice { height: 28px; icon: "video"; label: @tr("Live"); selected: root.kind == "video"; clicked => { root.kind = "video"; } }
+                labels: [@tr("All"), @tr("Static"), @tr("Live")];
+                icons: ["grid", "image", "video"];
+                selected: root.kind == "image" ? 1 : root.kind == "video" ? 2 : 0;
+                chosen(i) => { root.kind = ["all", "image", "video"][i]; }
             }
-            ChoiceGroup {
+            Segmented {
+                width: 140px;
                 height: 36px;
-                for mode in [{ id: "dark", icon: "moon" }, { id: "light", icon: "sun" }, { id: "auto", icon: "monitor" }]: Choice {
-                    height: 28px;
-                    icon: mode.icon;
-                    selected: Prefs.theme-mode == mode.id;
-                    clicked => { Apply.set-theme-mode(mode.id); }
-                }
+                labels: ["", "", ""];
+                icons: ["shapes", "sun", "moon"];
+                selected: Prefs.theme-mode == "light" ? 1 : Prefs.theme-mode == "dark" ? 2 : 0;
+                chosen(i) => { Apply.set-theme-mode(["auto", "light", "dark"][i]); }
             }
         }
         // The grid, with the search field floating over its bottom edge.
         Rectangle {
             vertical-stretch: 1;
-            Flickable {
+            ScrollArea {
                 property <length> gap: 14px;
                 property <length> cell-width: (self.width - (root.columns - 1) * self.gap) / root.columns;
                 property <length> cell-height: self.cell-width * 0.625;

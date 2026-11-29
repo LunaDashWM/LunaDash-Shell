@@ -3,6 +3,7 @@
 // floating card, large pictures with no words, and clicking an entry switches to it.
 
 import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Switcher, SwitcherEntry } from "@slintlu";
+import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { Icon } from "../components/icon.slint";
@@ -150,7 +151,7 @@ export component WindowSwitcher inherits PanelWindow {
         drop-shadow-offset-y: 8px;
         TouchArea { }
         // With room inside for the selected tile's lift and ring.
-        grid := Flickable {
+        grid := ScrollArea {
             x: Style.spacing-xl - root.room;
             y: Style.spacing-xl - root.room;
             width: parent.width - 2 * Style.spacing-xl + 2 * root.room;

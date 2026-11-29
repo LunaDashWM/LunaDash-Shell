@@ -32,7 +32,7 @@ component Grip inherits Rectangle {
         mouse-cursor: root.across ? MouseCursor.ew-resize : MouseCursor.ns-resize;
         moved => { root.moved(root.across ? self.mouse-x - self.pressed-x : self.mouse-y - self.pressed-y); }
         pointer-event(event) => {
-            if event.kind == PointerEventKind.up {
+            if event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel {
                 root.released();
             }
         }
@@ -296,7 +296,7 @@ export component BarEditor inherits PanelWindow {
                     alignment: start;
                     for id in ["spacer", "separator"]: TextButton { horizontal-stretch: 0; icon: PanelLayout.icon(id); text: PanelLayout.label(id); clicked => { PanelLayout.add(id); } }
                     for id in PanelLayout.builtins: TextButton {
-                        visible: PanelLayout.hidden(id);
+                        visible: !PanelLayout.has(id);
                         width: self.visible ? self.preferred-width : 0px;
                         horizontal-stretch: 0;
                         icon: PanelLayout.icon(id);

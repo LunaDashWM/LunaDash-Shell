@@ -3,6 +3,7 @@
 // beside it opens it there instead.
 
 import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Shell, Shared } from "@slintlu";
+import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
 import { DesktopMenu } from "../state/desktop-menu.slint";
@@ -112,7 +113,7 @@ export component DesktopMenuWindow inherits PanelWindow {
             clip: true;
             // Clicks on the card's padding do not close it.
             TouchArea { }
-            Flickable {
+            ScrollArea {
                 content-height: list.preferred-height;
                 interactive: list.preferred-height > root.card-height;
                 list := VerticalLayout {

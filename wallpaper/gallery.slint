@@ -2,12 +2,14 @@
 // the current folder in a grid. Folders open on click; the file chooser picks anything else.
 
 import { Files, FileEntry, Store, Shell } from "@slintlu";
+import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
-import { TextButton, IconButton, ListRow, SectionTitle } from "../components/controls.slint";
+import { TextButton, IconButton } from "../components/controls.slint";
+import { ChoiceTile, Heading } from "../components/choices.slint";
 import { Picture } from "../components/picture.slint";
 import { Wallpapers } from "wallpaper.slint";
 
@@ -128,25 +130,20 @@ export component Gallery inherits Overlay {
                 padding: Style.spacing-lg;
                 spacing: 2px;
                 alignment: start;
-                HorizontalLayout {
-                    padding-bottom: Style.spacing-lg;
-                    spacing: 10px;
-                    Icon { name: "image"; width: 22px; height: 22px; color: Style.accent; }
-                    Text { text: @tr("Wallpaper"); color: Style.text; font-size: Style.font-title; font-weight: 600; vertical-alignment: center; }
-                }
-                SectionTitle { text: @tr("PLACES"); }
-                Rectangle { height: Style.spacing-xs; }
-                for place in root.places: ListRow {
-                    visible: place.path != "";
-                    height: place.path != "" ? 42px : 0px;
-                    icon: place.icon;
-                    title: place.label;
-                    selected: root.dir == place.path;
-                    clicked => { root.go(place.path); }
+                Heading { padding-bottom: Style.spacing-md; icon: "image"; title: @tr("Wallpaper"); }
+                for place in root.places: VerticalLayout {
+                    padding-bottom: place.path != "" ? 6px : 0px;
+                    if place.path != "": ChoiceTile {
+                        beside: true;
+                        icon: place.icon;
+                        label: place.label;
+                        selected: root.dir == place.path;
+                        clicked => { root.go(place.path); }
+                    }
                 }
                 Rectangle { height: Style.spacing-md; }
                 TextButton { icon: "folder"; text: @tr("Other folder…"); clicked => { Wallpapers.pick-folder(); } }
-                Rectangle { height: Style.spacing-xs; }
+                Rectangle { height: Style.spacing-sm; }
                 TextButton { icon: "file"; text: @tr("Choose file…"); clicked => { Wallpapers.pick-file(); } }
             }
         }
@@ -186,7 +183,7 @@ export component Gallery inherits Overlay {
                 }
                 IconButton { icon: "close"; size: 36px; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
             }
-            Flickable {
+            ScrollArea {
                 vertical-stretch: 1;
                 property <int> columns: 4;
                 property <length> tile-width: self.width / self.columns;
