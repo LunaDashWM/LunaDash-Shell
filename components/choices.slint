@@ -2,6 +2,7 @@
 // cards, each with its icon on a blob, its name, what it is about, and its control.
 
 import { Style } from "../style/style.slint";
+import { Look } from "../style/look.slint";
 import { Icon } from "icon.slint";
 import { Card, IconBlob, RangeSlider, StateLayer, Switch } from "controls.slint";
 
@@ -19,13 +20,15 @@ export component Segmented inherits Rectangle {
         spacing: 2px;
         for label[i] in root.labels: button := Rectangle {
             property <bool> on: i == root.selected;
-            property <length> round: touch.pressed ? 10px : self.height / 2;
-            property <length> join: touch.pressed ? 4px : 8px;
+            property <length> round: Look.corner(touch.pressed ? 10px : self.height / 2);
+            property <length> join: Look.printed ? 2px : touch.pressed ? 4px : 8px;
             border-top-left-radius: i == 0 || self.on ? self.round : self.join;
             border-bottom-left-radius: i == 0 || self.on ? self.round : self.join;
             border-top-right-radius: i == root.labels.length - 1 || self.on ? self.round : self.join;
             border-bottom-right-radius: i == root.labels.length - 1 || self.on ? self.round : self.join;
-            background: self.on ? Style.accent : Style.elevated;
+            background: self.on ? Look.chosen : Look.choice;
+            border-width: self.on ? 0px : Look.outline;
+            border-color: Look.line;
             animate background { duration: Style.motion-fast; }
             animate border-top-left-radius, border-bottom-left-radius, border-top-right-radius, border-bottom-right-radius {
                 duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0);
@@ -39,7 +42,7 @@ export component Segmented inherits Rectangle {
                 border-bottom-left-radius: parent.border-bottom-left-radius;
                 border-top-right-radius: parent.border-top-right-radius;
                 border-bottom-right-radius: parent.border-bottom-right-radius;
-                background: (parent.on ? Style.accent-ink : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
+                background: (parent.on ? Look.on-chosen : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
                 animate background { duration: Style.motion-fast; }
             }
             HorizontalLayout {
@@ -52,11 +55,11 @@ export component Segmented inherits Rectangle {
                     name: root.icons.length > 0 ? root.icons[i] : "check";
                     width: 16px;
                     height: 16px;
-                    color: button.on ? Style.accent-ink : Style.text;
+                    color: button.on ? Look.on-chosen : Style.text;
                 }
                 if label != "": Text {
                     text: label;
-                    color: button.on ? Style.accent-ink : Style.text;
+                    color: button.on ? Look.on-chosen : Style.text;
                     font-size: Style.font-small;
                     font-weight: button.on ? 600 : 500;
                     vertical-alignment: center;
@@ -83,11 +86,13 @@ export component ChoiceTile inherits Rectangle {
     min-width: root.beside ? 0px : 72px;
     min-height: 52px;
     horizontal-stretch: 1;
-    border-radius: touch.pressed ? 10px : 16px * Style.corner-scale;
-    background: root.selected ? Style.accent : Style.elevated;
+    border-radius: Look.corner(touch.pressed ? 10px : 16px * Style.corner-scale);
+    background: root.selected ? Look.chosen : Look.choice;
+    border-width: root.selected ? 0px : Look.outline;
+    border-color: Look.line;
     animate background { duration: Style.motion-fast; }
     animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    property <color> ink: root.selected ? Style.accent-ink : Style.text;
+    property <color> ink: root.selected ? Look.on-chosen : Style.text;
     StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
     Icon {
         x: root.beside ? 13px : (parent.width - self.width) / 2;
@@ -118,11 +123,11 @@ export component ChoiceTile inherits Rectangle {
 
 // A colour to choose; with an icon, what stands for another way to choose one.
 export component ColourDot inherits Rectangle {
-    in property <color> colour: Style.elevated;
+    in property <color> colour: Look.printed ? Style.surface : Style.elevated;
     in property <string> icon;
     in property <bool> selected;
     callback clicked();
-    border-radius: self.width / 2;
+    border-radius: Look.corner(self.width / 2);
     background: root.colour;
     border-width: root.selected ? 3px : touch.has-hover ? 2px : 0px;
     border-color: Style.text;
@@ -139,17 +144,30 @@ export component Heading inherits HorizontalLayout {
     in property <string> icon;
     in property <string> title;
     spacing: 10px;
-    padding-left: 2px;
-    IconBlob { icon: root.icon; size: 32px; }
-    Text { text: root.title; color: Style.text; font-size: Style.font-size + 4px; font-weight: 500; vertical-alignment: center; overflow: elide; }
+    padding-left: Look.printed ? 0px : 2px;
+    if !Look.printed: IconBlob { icon: root.icon; size: 32px; }
+    if Look.printed: Text { text: "//"; color: Style.accent; font-weight: 700; vertical-alignment: center; }
+    Text {
+        text: root.title;
+        color: Style.text;
+        font-size: Look.printed ? Style.font-size : Style.font-size + 4px;
+        font-weight: Look.printed ? 700 : 500;
+        letter-spacing: Look.printed ? 1.5px : 0px;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    if Look.printed: Rectangle {
+        horizontal-stretch: 1;
+        Rectangle { height: 1px; background: Look.line; }
+    }
 }
 
-// A headed group of cards: two beside each other, or one over the whole width if it is `wide`.
+// A group of cards under a heading, if it has a title: two beside each other, or one over the whole width if it is `wide`.
 export component Group inherits VerticalLayout {
     in property <string> icon;
     in property <string> title;
     spacing: Style.spacing-md;
-    Heading { icon: root.icon; title: root.title; }
+    if root.title != "": Heading { icon: root.icon; title: root.title; }
     FlexboxLayout {
         spacing: Style.spacing-sm + 2px;
         alignment: stretch;
@@ -261,7 +279,7 @@ export component ActionCard inherits Cell {
             on: root.on;
             if root.action != "": VerticalLayout {
                 alignment: center;
-                Icon { name: root.action; width: 18px; height: 18px; color: touch.has-hover ? Style.accent : Style.muted; }
+                Icon { name: root.action; width: 18px; height: 18px; color: touch.has-hover ? Look.chosen : Style.muted; }
             }
         }
     }

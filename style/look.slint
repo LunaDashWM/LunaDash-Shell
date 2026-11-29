@@ -1,0 +1,25 @@
+// How the shared controls and cards look in this window (a global exists once per window).
+
+import { Style } from "style.slint";
+
+export global Look {
+    // Settings: thin outlines, nearly square corners and monospace, like a printed form, with
+    // what is chosen in paper white. Elsewhere, Material's filled and round shapes.
+    in-out property <bool> printed;
+
+    // What is chosen or on, and text on it.
+    out property <color> chosen: root.printed ? Style.text.mix(Style.accent, 0.82) : Style.accent;
+    out property <color> on-chosen: root.printed ? Style.base : Style.accent-ink;
+    // What could be chosen, and a quieter container with text on it.
+    out property <color> choice: root.printed ? transparent : Style.elevated;
+    out property <color> tonal: root.printed ? transparent : Style.tonal;
+    out property <color> on-tonal: root.printed ? Style.text : Style.on-tonal;
+    out property <color> card: root.printed ? Style.surface.with-alpha(0.28) : Style.surface.with-alpha(0.72);
+    // Around cards and what could be chosen.
+    out property <length> outline: root.printed ? 1px : 0px;
+    out property <color> line: Style.text.with-alpha(0.16);
+    // A corner that would be as round as `radius`.
+    public pure function corner(radius: length) -> length {
+        root.printed ? min(radius, 4px) : radius
+    }
+}

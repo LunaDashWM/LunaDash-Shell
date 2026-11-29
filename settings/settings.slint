@@ -1,10 +1,11 @@
 // Settings: appearance, wallpaper, panel and its items, dock, desktop menu, windows, display,
 // notifications, power, language and about. Pages group their settings in cards.
 
-import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo, Plugins, PluginInfo } from "@slintlu";
+import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo, Plugins, PluginInfo, Weather } from "@slintlu";
 import { PluginSettingsPage } from "@plugins";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
+import { Look } from "../style/look.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
 import { Brand } from "../state/brand.slint";
@@ -29,6 +30,20 @@ component Page inherits VerticalLayout {
     @children
 }
 
+// A hand-drawn rule.
+component Wave inherits Rectangle {
+    width: 160px;
+    height: 10px;
+    Path {
+        width: 100%;
+        height: 100%;
+        fit: preserve;
+        stroke: Style.text;
+        stroke-width: 1.5px;
+        commands: "M 0 5 Q 5 0 10 5 T 20 5 T 30 5 T 40 5 T 50 5 T 60 5 T 70 5 T 80 5 T 90 5 T 100 5 T 110 5 T 120 5 T 130 5 T 140 5 T 150 5 T 160 5";
+    }
+}
+
 // The account picture as a circle, or a person without one.
 component Avatar inherits Rectangle {
     in property <length> size: 88px;
@@ -50,47 +65,87 @@ component Avatar inherits Rectangle {
     }
 }
 
+// A figure and what it is of.
+component Figure inherits VerticalLayout {
+    in property <string> name;
+    in property <string> value;
+    in property <string> detail;
+    horizontal-stretch: 1;
+    preferred-width: 0px;
+    spacing: 2px;
+    Text { text: root.name; color: Style.muted; font-size: Style.font-small; letter-spacing: 2px; overflow: elide; }
+    Text { text: root.value; color: Style.text; font-size: 26px; font-weight: 500; overflow: elide; }
+    Text { text: root.detail; color: Style.muted; font-size: Style.font-small; overflow: elide; }
+}
+
+// A fact on a line of its own.
+component Fact inherits HorizontalLayout {
+    in property <string> name;
+    in property <string> value;
+    Text { width: 150px; text: root.name; color: Style.muted; font-size: Style.font-small; letter-spacing: 2px; vertical-alignment: center; }
+    Text { horizontal-stretch: 1; text: root.value; color: Style.text; overflow: elide; }
+}
+
 component AccountPage inherits Page {
-    Group {
-        icon: "user";
-        title: @tr("Account");
-        Cell {
-            wide: true;
-            HorizontalLayout {
-                padding: Style.spacing-lg;
-                spacing: Style.spacing-lg;
-                Avatar { }
-                VerticalLayout {
-                    alignment: center;
-                    horizontal-stretch: 1;
-                    spacing: 4px;
-                    Text {
-                        text: Session.real-name != "" ? Session.real-name : Session.user;
-                        color: Style.text;
-                        font-size: Style.font-title;
-                        font-weight: 600;
-                        overflow: elide;
-                    }
-                    Text { text: Session.user + "@" + System.hostname; color: Style.muted; overflow: elide; }
-                    if Session.avatar-error != "": Text {
-                        text: Session.avatar-error;
-                        color: Style.danger;
-                        font-size: Style.font-small;
-                        wrap: word-wrap;
-                    }
-                }
+    HorizontalLayout {
+        spacing: Style.spacing-xl;
+        Avatar { size: 120px; }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 6px;
+            Text { text: "@" + Session.user + " · " + System.hostname; color: Style.text; font-size: Style.font-size + 2px; overflow: elide; }
+            Text { text: @tr("A quiet desktop, drawn in Slint."); color: Style.muted; font-family: Style.font-serif; font-italic: true; font-size: Style.font-title; overflow: elide; }
+            if Session.avatar-error != "": Text {
+                text: Session.avatar-error;
+                color: Style.danger;
+                font-size: Style.font-small;
+                wrap: word-wrap;
             }
         }
-        ActionCard {
-            wide: true;
+        TextButton {
+            horizontal-stretch: 0;
+            y: (parent.height - self.height) / 2;
             icon: "image";
-            title: @tr("Change picture");
-            description: @tr("Shown on the lock screen and the login screen.");
+            text: @tr("Change picture");
             clicked => {
                 // The wallpaper window applies the choice (it outlives this page).
                 Shared.set-string("file-pick", "avatar");
                 Files.choose(@tr("Choose a picture"), "png,jpg,jpeg,webp,bmp", false, Files.user-dir("pictures"));
             }
+        }
+    }
+    HorizontalLayout {
+        spacing: Style.spacing-lg;
+        Figure { name: @tr("PROCESSOR"); value: Math.round(System.cpu * 100) + "%"; detail: Math.round(System.temperature) + "°C"; }
+        if System.gpu-available: Figure { name: @tr("GRAPHICS"); value: Math.round(System.gpu * 100) + "%"; detail: Math.round(System.gpu-temperature) + "°C"; }
+        Figure { name: @tr("MEMORY"); value: Math.round(System.memory * 100) + "%"; detail: System.memory-text; }
+        Figure { name: @tr("NETWORK") + " ↓"; value: System.download-text; detail: "↑ " + System.upload-text; }
+    }
+    Wave { }
+    VerticalLayout {
+        spacing: Style.spacing-sm;
+        Fact { name: @tr("SYSTEM"); value: System.os + " · " + System.kernel; }
+        Fact { name: @tr("DESKTOP"); value: Compositor.name; }
+        for screen in Shell.screens: Fact { name: @tr("SCREEN"); value: screen.width + " × " + screen.height + " · " + screen.name; }
+        Fact { name: @tr("UPTIME"); value: System.uptime; }
+    }
+    // The palette, and a barcode of nothing in particular.
+    HorizontalLayout {
+        spacing: Style.spacing-xl;
+        alignment: start;
+        HorizontalLayout {
+            for colour in [Style.accent, Style.primary-container, Style.tonal, Style.elevated, Style.surface, Style.text]: Rectangle {
+                width: 34px;
+                height: 34px;
+                background: colour;
+                border-width: 1px;
+                border-color: Look.line;
+            }
+        }
+        HorizontalLayout {
+            spacing: 2px;
+            for bar in 34: Rectangle { width: 1px + Math.mod(bar * bar * 5 + bar, 4) * 1px; height: 34px; background: Style.text; }
         }
     }
 }
@@ -155,7 +210,7 @@ component QuickPage inherits Page {
         spacing: Style.spacing-md;
         Rectangle {
             horizontal-stretch: 1;
-            border-radius: 22px * Style.corner-scale;
+            border-radius: Look.corner(22px * Style.corner-scale);
             background: Style.elevated;
             preview := Picture {
                 path: Wallpapers.still;
@@ -177,7 +232,7 @@ component QuickPage inherits Page {
                 y: parent.height - self.height - 12px;
                 width: 56px;
                 height: 56px;
-                border-radius: pick.pressed ? 12px : 19px * Style.corner-scale;
+                border-radius: Look.corner(pick.pressed ? 12px : 19px * Style.corner-scale);
                 background: Style.tonal;
                 animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
                 StateLayer { border-radius: parent.border-radius; hovered: pick.has-hover; pressed: pick.pressed; ink: Style.on-tonal; }
@@ -210,7 +265,7 @@ component QuickPage inherits Page {
                     // Where the wheel is, also while it is dragged.
                     Rectangle {
                         height: 52px;
-                        border-radius: 16px * Style.corner-scale;
+                        border-radius: Look.corner(16px * Style.corner-scale);
                         background: wheel.current;
                         Text {
                             text: Theme.hex(wheel.current);
@@ -296,17 +351,7 @@ component AppearancePage inherits Page {
             selected: Prefs.theme-mode == "light" ? 1 : Prefs.theme-mode == "dark" ? 2 : 0;
             chosen(i) => { Apply.set-theme-mode(["auto", "light", "dark"][i]); }
         }
-        ColourCard {
-            title: @tr("Accent colour");
-            description: self.picked || self.selected >= 0 ? @tr("Used by the shell and, on LunaDash, the whole desktop.") : @tr("The palette's own accent.");
-            selected: Prefs.accent;
-            pipette: true;
-            picked: Prefs.accent-picked != "";
-            chosen(i) => { Apply.set-accent(i); }
-            pick => { UI.open-overlay("eyedropper"); }
-        }
         if Compositor.has-commands: SwitchCard {
-            wide: true;
             icon: "image";
             title: @tr("Colours from the wallpaper");
             description: @tr("LunaDash derives its palette from the current wallpaper.");
@@ -418,12 +463,10 @@ component AppearancePage inherits Page {
 
 component WallpaperPage inherits Page {
     Group {
-        icon: "image";
-        title: @tr("Wallpaper");
         Rectangle {
             preferred-width: 4000px;
             height: 280px;
-            border-radius: 22px * Style.corner-scale;
+            border-radius: Look.corner(22px * Style.corner-scale);
             clip: true;
             background: Style.elevated;
             Image { x: 0px; width: parent.width; height: parent.height; source: Wallpapers.current(); image-fit: cover; }
@@ -506,8 +549,6 @@ component WallpaperPage inherits Page {
 component WidgetsPage inherits Page {
     property <int> placed: Widgets.ids(false).length;
     Group {
-        icon: "widgets";
-        title: @tr("Desktop widgets");
         ActionCard {
             wide: true;
             icon: "widgets";
@@ -559,8 +600,6 @@ component ProfilesPage inherits Page {
         }
     }
     Group {
-        icon: "layers";
-        title: @tr("Style profiles");
         Cell {
             wide: true;
             VerticalLayout {
@@ -682,17 +721,19 @@ component MarkTile inherits Rectangle {
     in property <image> mark;
     in property <bool> selected;
     callback clicked();
-    border-radius: touch.pressed ? 10px : root.selected ? self.height / 2 : 15px * Style.corner-scale;
-    background: root.selected ? Style.accent : Style.elevated;
+    border-radius: Look.corner(touch.pressed ? 10px : root.selected ? self.height / 2 : 15px * Style.corner-scale);
+    background: root.selected ? Look.chosen : Look.choice;
+    border-width: root.selected ? 0px : Look.outline;
+    border-color: Look.line;
     animate background { duration: Style.motion-fast; }
     animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.accent-ink : Style.text; }
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Look.on-chosen : Style.text; }
     Image {
         width: 26px;
         height: 26px;
         source: root.mark;
         image-fit: contain;
-        colorize: root.selected ? Style.accent-ink : Style.accent;
+        colorize: root.selected ? Look.on-chosen : Style.text;
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -702,8 +743,6 @@ component MarkTile inherits Rectangle {
 
 component PanelPage inherits Page {
     Group {
-        icon: "panel";
-        title: @tr("Panel");
         ActionCard {
             icon: "panel";
             title: @tr("Arrange the bar");
@@ -804,8 +843,6 @@ component PanelItemsPage inherits Page {
     }
 
     Group {
-        icon: "grid";
-        title: @tr("Panel items");
         ActionCard {
             wide: true;
             icon: "panel";
@@ -901,8 +938,6 @@ component PanelItemsPage inherits Page {
 
 component DockPage inherits Page {
     Group {
-        icon: "dock";
-        title: @tr("Dock");
         SwitchCard { icon: "dock"; title: @tr("Show the dock"); on: Prefs.dock; toggled => { Store.set-bool("dock", !Prefs.dock); } }
         if Prefs.dock: SwitchCard { icon: "apps"; title: @tr("Launcher button"); on: Prefs.dock-launcher; toggled => { Store.set-bool("dock-launcher", !Prefs.dock-launcher); } }
         if Prefs.dock: SwitchCard {
@@ -954,8 +989,6 @@ component DesktopMenuPage inherits Page {
     }
 
     Group {
-        icon: "list";
-        title: @tr("Desktop menu");
         for id[i] in DesktopMenu.entries: EntryRow {
             icon: DesktopMenu.icon(id);
             title: DesktopMenu.label(id);
@@ -1112,8 +1145,8 @@ component BindingRow inherits Card {
     callback remove();
     // Keys pressed while recording; the row takes them, so the page stays where it is.
     callback key(event: KeyEvent) -> EventResult;
-    border-width: root.recording ? 2px : 0px;
-    border-color: Style.accent;
+    border-width: root.recording ? 2px : Look.outline;
+    border-color: root.recording ? Style.accent : Look.line;
     keys := FocusScope {
         width: 0px;
         height: 0px;
@@ -1323,8 +1356,6 @@ component ShortcutsPage inherits Page {
     }
 
     Group {
-        icon: "keyboard";
-        title: @tr("Keyboard shortcuts");
         Setting {
             wide: true;
             icon: "keyboard";
@@ -1420,8 +1451,6 @@ component ShortcutsPage inherits Page {
 component DisplayPage inherits Page {
     property <int> revision: Compositor.preferences-revision;
     Group {
-        icon: "monitor";
-        title: @tr("Display");
         if Brightness.available: SliderCard {
             wide: true;
             icon: "brightness";
@@ -1463,8 +1492,6 @@ component DisplayPage inherits Page {
 
 component NotificationsPage inherits Page {
     Group {
-        icon: "bell";
-        title: @tr("Notifications");
         if !Notifications.available: Setting {
             wide: true;
             icon: "warning";
@@ -1512,8 +1539,6 @@ component NotificationsPage inherits Page {
 
 component PowerPage inherits Page {
     Group {
-        icon: "power";
-        title: @tr("Power & lock");
         ChoiceCard {
             wide: true;
             icon: "clock";
@@ -1535,14 +1560,26 @@ component PowerPage inherits Page {
             }
         }
         SwitchCard { icon: "coffee"; title: @tr("Keep the screen awake"); description: @tr("Until LunaDash restarts."); on: Idle.inhibited; toggled => { Idle.set-inhibited(!Idle.inhibited); } }
+        Setting {
+            wide: true;
+            icon: "cloud-sun";
+            title: @tr("Weather on the lock screen");
+            description: Weather.error != "" ? Weather.error : Weather.available ? Weather.place + " · " + Math.round(Weather.temperature) + "°C"
+                : @tr("A town, looked up at open-meteo.com every half hour; empty for none. Press Enter to keep it.");
+            TextField {
+                width: 260px;
+                icon: "search";
+                placeholder: @tr("Town");
+                text: Prefs.weather-place;
+                accepted => { Store.set-string("weather-place", self.text); }
+            }
+        }
         ActionCard { wide: true; icon: "lock"; title: @tr("Lock now"); clicked => { UI.close-all(); Session.lock(); } }
     }
 }
 
 component LanguagePage inherits Page {
     Group {
-        icon: "language";
-        title: @tr("Language");
         ChoiceTile {
             min-width: 240px;
             beside: true;
@@ -1604,7 +1641,7 @@ component Tag inherits Rectangle {
     in property <bool> warns;
     width: label.preferred-width + 20px;
     height: 24px;
-    border-radius: 12px;
+    border-radius: Look.corner(12px);
     background: root.warns ? Style.danger-container : Style.elevated;
     label := Text { text: root.text; color: root.warns ? Style.danger : Style.muted; font-size: Style.font-small; }
 }
@@ -1678,8 +1715,6 @@ component PluginCard inherits Cell {
 
 component PluginsPage inherits Page {
     Group {
-        icon: "puzzle";
-        title: @tr("Plugins");
         Setting {
             wide: true;
             icon: "warning";
@@ -1741,7 +1776,7 @@ component AboutPage inherits Page {
                     ]: Rectangle {
                         height: 26px;
                         width: chip-row.preferred-width;
-                        border-radius: 13px;
+                        border-radius: Look.corner(13px);
                         background: Style.surface.with-alpha(0.7);
                         chip-row := HorizontalLayout {
                             padding-left: 9px;
@@ -1831,43 +1866,48 @@ component AboutPage inherits Page {
     }
 }
 
-// A section in the sidebar; the selection highlight behind it, as wide as the section's name,
+// A section in the sidebar, under its name in kanji too; the selection highlight behind it
 // belongs to the sidebar, which slides it from section to section.
 component NavItem inherits Rectangle {
-    in property <string> icon;
     in property <string> label;
+    in property <string> kanji;
     in property <bool> selected;
-    out property <length> extent: min(self.width, line.preferred-width);
     callback clicked();
-    Rectangle {
-        x: 0px;
-        width: root.extent;
-        border-radius: touch.pressed ? 12px : 16px * Style.corner-scale;
-        animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-        StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.on-tonal : Style.text; }
-    }
-    line := HorizontalLayout {
-        padding-left: 14px;
-        padding-right: 20px;
-        spacing: 16px;
-        Icon {
-            name: root.icon;
-            width: 20px;
-            height: 20px;
-            y: (parent.height - self.height) / 2;
-            color: root.selected ? Style.on-tonal : Style.text;
-        }
+    property <color> ink: root.selected ? Look.on-chosen : Style.text;
+    StateLayer { border-radius: Look.corner(8px); hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+        if root.selected: Text { text: "//"; color: root.ink.with-alpha(0.6); vertical-alignment: center; }
         Text {
+            horizontal-stretch: 1;
             text: root.label;
-            color: root.selected ? Style.on-tonal : Style.text;
-            font-weight: root.selected ? 600 : 400;
+            color: root.ink;
+            font-weight: root.selected ? 700 : 400;
             vertical-alignment: center;
             overflow: elide;
         }
+        Text { text: root.kanji; color: root.ink.with-alpha(0.55); font-size: Style.font-small; vertical-alignment: center; }
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
         clicked => { root.clicked(); }
+    }
+}
+
+// The name of a group of sections, numbered.
+component NavGroup inherits HorizontalLayout {
+    in property <string> number;
+    in property <string> label;
+    padding-top: 14px;
+    padding-left: 2px;
+    spacing: 8px;
+    Text { text: root.number + " " + root.label; color: Style.muted; font-size: Style.font-small - 1px; font-weight: 700; letter-spacing: 2px; vertical-alignment: center; overflow: elide; }
+    Rectangle {
+        horizontal-stretch: 1;
+        Rectangle { height: 1px; background: Look.line; }
+        Rectangle { x: parent.width - 3px; width: 1px; height: 7px; background: Style.muted; }
     }
 }
 
@@ -1890,129 +1930,165 @@ component Section inherits Rectangle {
     }
 }
 
+struct NavEntry {
+    // A section, or "" for the group the next ones are in.
+    id: string,
+    label: string,
+    kanji: string,
+    // What to find it by, besides its name.
+    terms: string,
+    lunadash: bool,
+    advanced: bool,
+}
+
 export component Settings inherits Overlay {
     name: "settings";
     namespace: "lunadash-settings";
-    content-width: 1120px;
+    content-width: 1160px;
     content-height: 840px;
     drop-in: true;
+    default-font-family: Style.font-mono;
+    init => { Look.printed = true; }
 
-    property <[{id: string, icon: string, label: string, lunadash: bool}]> pages: [
-        { id: "quick", icon: "star", label: @tr("Quick"), lunadash: false },
-        { id: "account", icon: "user", label: @tr("Account"), lunadash: false },
-        { id: "appearance", icon: "palette", label: @tr("Appearance"), lunadash: false },
-        { id: "wallpaper", icon: "image", label: @tr("Wallpaper"), lunadash: false },
-        { id: "widgets", icon: "widgets", label: @tr("Desktop widgets"), lunadash: false },
-        { id: "panel", icon: "panel", label: @tr("Panel"), lunadash: false },
-        { id: "panel-items", icon: "grid", label: @tr("Panel items"), lunadash: false },
-        { id: "dock", icon: "dock", label: @tr("Dock"), lunadash: false },
-        { id: "menu", icon: "list", label: @tr("Desktop menu"), lunadash: false },
-        { id: "windows", icon: "window", label: @tr("Windows"), lunadash: true },
-        { id: "shortcuts", icon: "keyboard", label: @tr("Keyboard shortcuts"), lunadash: true },
-        { id: "display", icon: "monitor", label: @tr("Display"), lunadash: true },
-        { id: "notifications", icon: "bell", label: @tr("Notifications"), lunadash: false },
-        { id: "power", icon: "power", label: @tr("Power & lock"), lunadash: false },
-        { id: "language", icon: "language", label: @tr("Language"), lunadash: false },
-        { id: "plugins", icon: "puzzle", label: @tr("Plugins"), lunadash: false },
-        { id: "about", icon: "info", label: @tr("About"), lunadash: false },
+    property <[NavEntry]> entries: [
+        { id: "", label: @tr("OVERVIEW"), kanji: "01" },
+        { id: "quick", label: @tr("Quick"), kanji: "速習", terms: @tr("Wallpaper and colours") + " " + @tr("Transparency") + " " + @tr("Bar and screen") + " " + @tr("Bar position") },
+        { id: "account", label: @tr("Account"), kanji: "横顔", terms: @tr("Change picture") },
+        { id: "profiles", label: @tr("Style profiles"), kanji: "様式", terms: @tr("Save the current look") },
+        { id: "", label: @tr("LOOK"), kanji: "02" },
+        { id: "appearance", label: @tr("Appearance"), kanji: "外見", terms: @tr("Theme") + " " + @tr("Glass and shape") + " " + @tr("Corners") + " " + @tr("Text size") + " " + @tr("Animations") + " " + @tr("Animation speed") + " " + @tr("Font · {}", "") + " " + @tr("Palette · {}", "") + " " + @tr("Colours from the wallpaper") },
+        { id: "wallpaper", label: @tr("Wallpaper"), kanji: "壁紙", terms: @tr("Wallpaper library") + " " + @tr("Fit") + " " + @tr("Dim") + " " + @tr("Transition") + " " + @tr("Random wallpaper") },
+        { id: "widgets", label: @tr("Desktop widgets"), kanji: "部品", terms: @tr("Audio lines") + " " + @tr("Arrange widgets") + " " + @tr("Add a widget") },
+        { id: "", label: @tr("BAR"), kanji: "03" },
+        { id: "panel", label: @tr("Panel"), kanji: "帯", terms: @tr("Arrange the bar") + " " + @tr("Bar opacity") + " " + @tr("Window title") + " " + @tr("Processor and memory") + " " + @tr("Clock") + " " + @tr("Launcher button") + " " + @tr("Workspace indicator") + " " + @tr("24-hour clock") },
+        { id: "panel-items", label: @tr("Panel items"), kanji: "項目", terms: @tr("Application launcher") + " " + @tr("Your own command"), advanced: true },
+        { id: "dock", label: @tr("Dock"), kanji: "船渠", terms: @tr("Icon size") + " " + @tr("Hide automatically") + " " + @tr("Pinned applications") },
+        { id: "", label: @tr("DESKTOP"), kanji: "04" },
+        { id: "windows", label: @tr("Windows"), kanji: "窓", terms: @tr("Tiling") + " " + @tr("Stacking") + " " + @tr("Gaps") + " " + @tr("Window opacity") + " " + @tr("Blur"), lunadash: true },
+        { id: "display", label: @tr("Display"), kanji: "画面", terms: @tr("Screen brightness") + " " + @tr("Night light") + " " + @tr("Colour temperature") + " " + @tr("Cursor size"), lunadash: true },
+        { id: "shortcuts", label: @tr("Keyboard shortcuts"), kanji: "鍵盤", terms: @tr("Add a shortcut"), lunadash: true, advanced: true },
+        { id: "menu", label: @tr("Desktop menu"), kanji: "献立", terms: @tr("Your own command"), advanced: true },
+        { id: "", label: @tr("SYSTEM"), kanji: "05" },
+        { id: "notifications", label: @tr("Notifications"), kanji: "知らせ", terms: @tr("Pop-ups") + " " + @tr("Do not disturb") + " " + @tr("Position") + " " + @tr("Launcher layout") },
+        { id: "power", label: @tr("Power & lock"), kanji: "施錠", terms: @tr("Lock after inactivity") + " " + @tr("Lock before sleep") + " " + @tr("Keep the screen awake") + " " + @tr("Weather on the lock screen") },
+        { id: "language", label: @tr("Language"), kanji: "言語" },
+        { id: "plugins", label: @tr("Plugins"), kanji: "補", terms: "DankMaterialShell", advanced: true },
+        { id: "about", label: @tr("About"), kanji: "概要", terms: @tr("Hardware") + " " + @tr("Software") + " " + @tr("Reload shell") },
     ];
+    property <string> query: search.text;
     // The selected section's place in the sidebar, where the highlight slides to.
     property <length> highlight-y;
-    property <length> highlight-height;
-    property <length> highlight-width;
+    property <bool> highlighted;
     // The sidebar position of the section shown, and which way the next one comes in.
     property <int> current: -1;
     property <float> direction: 1;
+    opened => { search.text = ""; }
 
     HorizontalLayout {
         VerticalLayout {
-            width: 248px;
+            width: 268px;
             padding: Style.spacing-xl;
-            padding-right: Style.spacing-sm;
-            spacing: Style.spacing-lg;
-            HorizontalLayout {
-                spacing: 14px;
-                Avatar { size: 48px; }
-                VerticalLayout {
-                    alignment: center;
-                    Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: Style.text; font-size: Style.font-size + 2px; font-weight: 500; overflow: elide; }
-                    Text { text: @tr("Up {}", System.uptime); color: Style.muted; font-size: Style.font-small; overflow: elide; }
-                }
-            }
-            Rectangle { height: 1px; background: Style.hairline; }
-            HorizontalLayout {
-                alignment: start;
-                Rectangle {
-                    width: profiles-row.preferred-width;
-                    height: 56px;
-                    border-radius: profiles-touch.pressed ? 12px : 18px * Style.corner-scale;
-                    property <bool> selected: UI.settings-page == "profiles";
-                    property <color> ink: self.selected ? Style.accent-ink : Style.on-tonal;
-                    background: self.selected ? Style.accent : Style.tonal;
-                    animate background { duration: Style.motion-fast; }
-                    animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-                    StateLayer { border-radius: parent.border-radius; hovered: profiles-touch.has-hover; pressed: profiles-touch.pressed; ink: parent.ink; }
-                    profiles-row := HorizontalLayout {
-                        property <color> ink: parent.ink;
-                        padding-left: 18px;
-                        padding-right: 22px;
-                        spacing: 14px;
-                        Icon { y: (parent.height - self.height) / 2; name: "layers"; width: 22px; height: 22px; color: profiles-row.ink; }
-                        Text { text: @tr("Style profiles"); color: profiles-row.ink; font-size: Style.font-size + 1px; font-weight: 500; vertical-alignment: center; }
-                    }
-                    profiles-touch := TouchArea {
-                        mouse-cursor: MouseCursor.pointer;
-                        clicked => { UI.open-settings("profiles"); }
-                    }
-                }
-            }
-            nav := ScrollArea {
-                content-height: list.height;
-                list := Rectangle {
-                    height: items.preferred-height;
-                    Rectangle {
-                        x: 0px;
-                        y: root.highlight-y;
-                        width: root.highlight-width;
-                        height: root.highlight-height;
-                        border-radius: 16px * Style.corner-scale;
-                        background: Style.tonal;
-                        // The profiles have a button of their own.
-                        opacity: UI.settings-page == "profiles" ? 0 : 1;
-                        animate opacity { duration: Style.motion-fast; }
-                        animate y, width, height { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-                    }
-                    items := VerticalLayout {
+            padding-right: Style.spacing-lg;
+            spacing: Style.spacing-md;
+            Rectangle {
+                height: 64px;
+                border-radius: Look.corner(8px);
+                border-width: 1px;
+                border-color: Look.line;
+                HorizontalLayout {
+                    padding: 14px;
+                    spacing: 14px;
+                    Image { y: (parent.height - self.height) / 2; width: 28px; height: 28px; source: Brand.system.logo; image-fit: contain; colorize: Style.text; }
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
                         spacing: 2px;
-                        for page[i] in root.pages: NavItem {
-                            visible: !page.lunadash || Compositor.has-commands;
-                            height: self.visible ? 44px : 0px;
-                            icon: page.icon;
-                            label: page.label;
-                            selected: UI.settings-page == page.id;
-                            init => { self.place(); }
-                            changed selected => { self.place(); }
-                            changed y => { self.place(); }
-                            changed extent => { self.place(); }
-                            property <length> view: nav.height;
-                            changed view => { self.place(); }
+                        Text { text: "LUNADASH " + System.os.to-uppercase(); color: Style.text; letter-spacing: 2px; overflow: elide; }
+                        Text { text: @tr("SETTINGS"); color: Style.muted; font-size: Style.font-small - 1px; letter-spacing: 2px; }
+                    }
+                }
+            }
+            search := TextField { placeholder: @tr("Search settings…"); }
+            nav := ScrollArea {
+                content-height: items.preferred-height;
+                content-width: self.width;
+                Rectangle {
+                    x: 0px;
+                    y: root.highlight-y;
+                    width: parent.width - 12px;
+                    height: 34px;
+                    border-radius: Look.corner(8px);
+                    background: Look.chosen;
+                    opacity: root.highlighted ? 1 : 0;
+                    animate opacity { duration: Style.motion-fast; }
+                    animate y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
+                }
+                items := VerticalLayout {
+                    width: parent.width - 12px;
+                    for entry[i] in root.entries: row := VerticalLayout {
+                        // All those found, or those of every group unless advanced and hidden.
+                        property <bool> listed: (!entry.lunadash || Compositor.has-commands)
+                            && (root.query != "" ? entry.id != "" && Shell.matches(entry.label + " " + entry.terms, root.query)
+                                : !entry.advanced || Prefs.settings-advanced);
+                        property <bool> selected: self.listed && entry.id != "" && UI.settings-page == entry.id;
+                        init => { self.place(); }
+                        changed selected => { self.place(); }
+                        changed y => { self.place(); }
+                        property <length> view: nav.height;
+                        changed view => { self.place(); }
+                        function place() {
+                            if self.selected {
+                                root.highlighted = true;
+                                root.highlight-y = self.y;
+                                root.current = i;
+                                // Keeps it in view.
+                                nav.content-y = clamp(nav.content-y, min(0px, nav.height - self.y - self.height), -self.y);
+                            } else if i == root.current {
+                                root.highlighted = false;
+                            }
+                        }
+                        if row.listed && entry.id == "": NavGroup { height: 40px; number: entry.kanji; label: entry.label; }
+                        if row.listed && entry.id != "": NavItem {
+                            height: 34px;
+                            label: entry.label;
+                            kanji: entry.kanji;
+                            selected: row.selected;
                             clicked => {
                                 root.direction = root.current >= 0 && i < root.current ? -1 : 1;
-                                UI.open-settings(page.id);
-                            }
-                            function place() {
-                                if self.selected {
-                                    root.highlight-y = self.y;
-                                    root.highlight-height = self.height;
-                                    root.highlight-width = self.extent;
-                                    root.current = i;
-                                    // Keeps it in view.
-                                    nav.content-y = clamp(nav.content-y, min(0px, nav.height - self.y - self.height), -self.y);
-                                }
+                                UI.open-settings(entry.id);
                             }
                         }
                     }
                 }
+                // How far down the list is.
+                Rectangle {
+                    visible: nav.content-height > nav.height;
+                    x: parent.width - 3px;
+                    y: -nav.content-y + (nav.height - self.height) * (-nav.content-y / max(1px, nav.content-height - nav.height));
+                    width: 3px;
+                    height: nav.height * min(1, nav.height / max(1px, nav.content-height));
+                    border-radius: 1px;
+                    background: Style.text.with-alpha(0.3);
+                }
+            }
+            Rectangle { height: 1px; background: Look.line; }
+            HorizontalLayout {
+                Text { horizontal-stretch: 1; text: @tr("Advanced"); color: Style.text; font-weight: 700; vertical-alignment: center; }
+                Switch { on: Prefs.settings-advanced; toggled => { Store.set-bool("settings-advanced", !Prefs.settings-advanced); } }
+            }
+        }
+        // The spine.
+        Rectangle {
+            width: 28px;
+            Rectangle { x: 0px; y: Style.spacing-xl; width: 1px; height: parent.height - 2 * Style.spacing-xl; background: Look.line; }
+            Text {
+                x: (parent.width - self.width) / 2 + 2px;
+                y: (parent.height - self.height) / 2;
+                text: "LUNADASH · SLINTLU " + Shell.version + " · " + @tr("KERNEL") + " " + System.kernel;
+                color: Style.muted.with-alpha(0.7);
+                font-size: Style.font-small - 2px;
+                letter-spacing: 3px;
+                transform-rotation: -90deg;
             }
         }
         ScrollArea {
@@ -2023,6 +2099,27 @@ export component Settings inherits Overlay {
             content-height: content.preferred-height;
             content := VerticalLayout {
                 padding: Style.spacing-xl;
+                padding-top: Style.spacing-lg;
+                VerticalLayout {
+                    padding-bottom: Style.spacing-lg;
+                    spacing: 2px;
+                    Text {
+                        text: root.entries[max(0, root.current)].kanji + " · " + UI.settings-page.to-uppercase();
+                        color: Style.muted;
+                        font-size: Style.font-small;
+                        letter-spacing: 3px;
+                    }
+                    Text {
+                        text: UI.settings-page != "account" ? root.entries[max(0, root.current)].label
+                            : Session.real-name != "" ? Session.real-name : Session.user;
+                        color: Style.text;
+                        font-family: Style.font-serif;
+                        font-size: 52px;
+                        font-weight: 700;
+                        overflow: elide;
+                    }
+                    HorizontalLayout { padding-top: 6px; alignment: start; Wave { } }
+                }
                 if UI.settings-page == "quick": Section { direction: root.direction; QuickPage { } }
                 if UI.settings-page == "account": Section { direction: root.direction; AccountPage { } }
                 if UI.settings-page == "appearance": Section { direction: root.direction; AppearancePage { } }

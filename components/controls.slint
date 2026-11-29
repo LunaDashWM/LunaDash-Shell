@@ -2,6 +2,7 @@
 
 import { Shell } from "@slintlu";
 import { Style } from "../style/style.slint";
+import { Look } from "../style/look.slint";
 import { Icon } from "icon.slint";
 
 // The M3 state layer over a control: its content colour at 8 % on hover, 12 % while pressed.
@@ -19,7 +20,7 @@ export component IconButton inherits Rectangle {
     in property <string> icon;
     in property <bool> active;
     in property <bool> tonal;
-    in property <color> tint: root.active ? Style.accent-ink : root.tonal ? Style.on-tonal : Style.text;
+    in property <color> tint: root.active ? Look.on-chosen : root.tonal ? Look.on-tonal : Style.text;
     in property <length> size: 28px;
     in property <length> icon-size: 17px;
     out property <bool> hovered: touch.has-hover;
@@ -28,8 +29,10 @@ export component IconButton inherits Rectangle {
 
     width: root.size;
     height: root.size;
-    border-radius: root.active || touch.pressed ? root.size * 0.32 : root.size / 2;
-    background: root.active ? Style.accent : root.tonal ? Style.tonal : transparent;
+    border-radius: Look.corner(root.active || touch.pressed ? root.size * 0.32 : root.size / 2);
+    background: root.active ? Look.chosen : root.tonal ? Look.tonal : transparent;
+    border-width: root.tonal && !root.active ? Look.outline : 0px;
+    border-color: Look.line;
     animate background { duration: Style.motion-fast; }
     animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
     StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.tint; }
@@ -63,13 +66,13 @@ export component TextButton inherits Rectangle {
 
     height: 40px;
     preferred-width: content.preferred-width;
-    property <color> ink: !root.enabled ? Style.text.with-alpha(0.38) : root.primary ? Style.accent-ink
-        : root.danger ? Style.danger : root.outlined ? Style.accent : Style.on-tonal;
-    border-radius: touch.pressed ? 12px : self.height / 2;
-    background: !root.enabled ? Style.text.with-alpha(0.08) : root.primary ? Style.accent
-        : root.danger ? Style.danger-container : root.outlined ? transparent : Style.tonal;
-    border-width: root.outlined ? 1px : 0px;
-    border-color: Style.border;
+    property <color> ink: !root.enabled ? Style.text.with-alpha(0.38) : root.primary ? Look.on-chosen
+        : root.danger ? Style.danger : root.outlined ? Style.accent : Look.on-tonal;
+    border-radius: Look.corner(touch.pressed ? 12px : self.height / 2);
+    background: !root.enabled ? Style.text.with-alpha(0.08) : root.primary ? Look.chosen
+        : root.danger ? Style.danger-container : root.outlined ? transparent : Look.tonal;
+    border-width: root.outlined ? 1px : root.primary || root.danger || !root.enabled ? 0px : Look.outline;
+    border-color: root.outlined ? Style.border : Look.line;
     animate background { duration: Style.motion-fast; }
     animate border-radius { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
     StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
@@ -109,10 +112,10 @@ export component Switch inherits Rectangle {
 
     width: 52px;
     height: 32px;
-    border-radius: self.height / 2;
-    background: root.on ? Style.accent : Style.elevated;
-    border-width: root.on ? 0 : 2px;
-    border-color: Style.muted.with-alpha(0.7);
+    border-radius: Look.corner(self.height / 2);
+    background: Look.printed ? transparent : root.on ? Style.accent : Style.elevated;
+    border-width: Look.printed ? 1px : root.on ? 0px : 2px;
+    border-color: Look.printed ? (root.on ? Look.chosen : Style.muted) : Style.muted.with-alpha(0.7);
     animate background { duration: Style.motion-fast; }
     property <length> handle: touch.pressed ? 28px : root.on ? 24px : 16px;
     property <length> centre: root.on ? root.width - root.height / 2 : root.height / 2;
@@ -121,18 +124,18 @@ export component Switch inherits Rectangle {
         x: root.centre - self.width / 2;
         width: 40px;
         height: 40px;
-        border-radius: 20px;
-        background: (root.on ? Style.accent : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
+        border-radius: Look.corner(20px);
+        background: (root.on ? Look.chosen : Style.text).with-alpha(touch.pressed ? 0.12 : touch.has-hover ? 0.08 : 0);
         animate background { duration: Style.motion-fast; }
     }
     Rectangle {
         x: root.centre - self.width / 2;
         width: root.handle;
         height: self.width;
-        border-radius: self.width / 2;
-        background: root.on ? Style.accent-ink : touch.has-hover ? Style.text.mix(Style.muted, 0.5) : Style.muted;
+        border-radius: Look.corner(self.width / 2);
+        background: root.on ? (Look.printed ? Look.chosen : Style.accent-ink) : touch.has-hover ? Style.text.mix(Style.muted, 0.5) : Style.muted;
         animate width { duration: Style.motion-fast; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-        if root.on: Icon { name: "check"; width: 15px; height: 15px; color: Style.accent; }
+        if root.on: Icon { name: "check"; width: 15px; height: 15px; color: Look.printed ? Look.on-chosen : Style.accent; }
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -284,8 +287,10 @@ export component Reveal inherits Rectangle {
 // A rounded card in Settings, popups and the dashboard.
 export component Card inherits Rectangle {
     in property <bool> alert;
-    border-radius: 18px * Style.corner-scale;
-    background: root.alert ? Style.danger-container : Style.surface.with-alpha(0.72);
+    border-radius: Look.corner(18px * Style.corner-scale);
+    background: root.alert ? Style.danger-container : Look.card;
+    border-width: Look.outline;
+    border-color: Look.line;
 }
 
 // What something is about, as an icon on a blob; an application's own icon if it has one.
@@ -296,10 +301,12 @@ export component IconBlob inherits Rectangle {
     in property <bool> on;
     width: root.size;
     height: root.size;
-    border-radius: root.size * 0.34 * Style.corner-scale;
-    background: root.on ? Style.accent : Style.tonal;
+    border-radius: Look.corner(root.size * 0.34 * Style.corner-scale);
+    background: root.on ? Look.chosen : Look.tonal;
+    border-width: root.on ? 0px : Look.outline;
+    border-color: Look.line;
     animate background { duration: Style.motion-fast; }
-    if root.image.width == 0: Icon { name: root.icon; width: 50%; height: 50%; color: root.on ? Style.accent-ink : Style.on-tonal; }
+    if root.image.width == 0: Icon { name: root.icon; width: 50%; height: 50%; color: root.on ? Look.on-chosen : Look.on-tonal; }
     if root.image.width > 0: Image { width: 66%; height: 66%; source: root.image; image-fit: contain; }
 }
 
@@ -339,35 +346,35 @@ export component RangeSlider inherits Rectangle {
             Rectangle {
                 x: 0;
                 width: max(0px, track.handle-x - 4px);
-                height: 12px;
-                border-radius: 6px;
+                height: Look.printed ? 4px : 12px;
+                border-radius: self.height / 2;
                 border-top-right-radius: 2px;
                 border-bottom-right-radius: 2px;
-                background: Style.accent;
+                background: Look.chosen;
             }
             Rectangle {
                 x: track.handle-x + 8px;
                 width: max(0px, parent.width - self.x);
-                height: 12px;
-                border-radius: 6px;
+                height: Look.printed ? 4px : 12px;
+                border-radius: self.height / 2;
                 border-top-left-radius: 2px;
                 border-bottom-left-radius: 2px;
-                background: Style.elevated;
+                background: Look.printed ? Look.line : Style.elevated;
             }
             Rectangle {
                 x: parent.width - 8px;
                 width: 4px;
                 height: 4px;
                 border-radius: 2px;
-                background: Style.accent;
+                background: Look.chosen;
                 visible: root.ratio < 0.97;
             }
             Rectangle {
                 x: track.handle-x + 2px - self.width / 2;
-                width: root.dragging ? 2px : 4px;
-                height: touch.has-hover || root.dragging ? 32px : 28px;
+                width: Look.printed ? 10px : root.dragging ? 2px : 4px;
+                height: Look.printed ? 20px : touch.has-hover || root.dragging ? 32px : 28px;
                 border-radius: 2px;
-                background: Style.accent;
+                background: Look.chosen;
                 animate width, height { duration: Style.motion-fast; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
             }
             // The value rides above the handle while it is dragged.
@@ -376,7 +383,7 @@ export component RangeSlider inherits Rectangle {
                 y: -self.height - 6px;
                 width: max(40px, bubble.preferred-width + 16px);
                 height: 28px;
-                border-radius: 14px;
+                border-radius: Look.corner(14px);
                 background: Style.text;
                 opacity: root.dragging ? 1 : 0;
                 animate opacity { duration: Style.motion-fast; }
@@ -425,10 +432,10 @@ export component TextField inherits Rectangle {
     callback accepted();
 
     height: 44px;
-    border-radius: self.height / 2;
-    background: Style.elevated;
-    border-width: input.has-focus ? 2px : 1px;
-    border-color: input.has-focus ? Style.accent : field.has-hover ? Style.muted : Style.border;
+    border-radius: Look.corner(self.height / 2);
+    background: Look.choice;
+    border-width: input.has-focus && !Look.printed ? 2px : 1px;
+    border-color: input.has-focus ? Look.chosen : field.has-hover ? Style.muted : Look.printed ? Look.line : Style.border;
     animate border-color { duration: Style.motion-fast; }
     field := TouchArea { mouse-cursor: MouseCursor.text; clicked => { input.focus(); } }
     HorizontalLayout {
@@ -437,7 +444,7 @@ export component TextField inherits Rectangle {
         spacing: 10px;
         if root.icon != "": VerticalLayout {
             alignment: center;
-            Icon { name: root.icon; width: 18px; height: 18px; color: input.has-focus ? Style.accent : Style.muted; }
+            Icon { name: root.icon; width: 18px; height: 18px; color: input.has-focus ? Look.chosen : Style.muted; }
         }
         Rectangle {
             horizontal-stretch: 1;
