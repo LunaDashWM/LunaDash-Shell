@@ -21,8 +21,8 @@ Sway, where it keeps its own settings.
   `theme.json`'s `font-family`); the system's fallback fonts supply glyphs it lacks.
 - **Bar** — on any screen edge, as islands: neighbouring items share one, separators split
   them, and the window title, media, CPU / memory and the clock float on their own. Items:
-  the LunaDash logo (launcher), numbered
-  workspaces and a taskbar with every window's icon (click to switch, middle-click to close),
+  the launcher (with the LunaDash logo or that of any of 54 operating systems, in the bar's
+  colour), numbered workspaces and a taskbar with every window's icon (click to switch, middle-click to close),
   like waybar's, focused window, media, CPU / memory, tray, clock with
   calendar, clipboard history, network, Bluetooth, volume, battery, notifications, settings
   and power.
@@ -48,15 +48,26 @@ Sway, where it keeps its own settings.
   network traffic, graphics card meters, now playing, a picture frame and a note on the
   wallpaper. The widgets button on the bar (or the desktop menu) opens an editor to move,
   resize, reshape, add and remove them; nothing changes until you save.
+- **Audio lines** — what is playing, as thin lines of its frequencies along the bottom or top
+  of the desktop (Settings → Desktop widgets), also as a widget. They only listen while
+  something plays.
+- **Plugins** — in the format of [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell)'s,
+  for the bar, the desktop, the dashboard and the launcher, or in the background. Their parts
+  are written in Slint or are programs; DMS's own, in QML, cannot run here. They are off until
+  enabled in Settings → Plugins, since a plugin can do all you can. SlintLu's
+  [docs/PLUGINS.md](https://github.com/LunaDashWM/SlintLu/blob/main/docs/PLUGINS.md) describes
+  them, [examples/plugins/HelloPlugin](examples/plugins/HelloPlugin) has one of each part, and
+  [plugins/api.slint](plugins/api.slint) is what they can build with.
 - **Style profiles** — save the look of the desktop (appearance, bar, dock, desktop menu,
   wallpaper and widgets) under a name and switch between looks (Settings → Style profiles).
 - **Notifications** — pop-ups with actions and images, history, do not disturb.
 - **Lock screen** — PAM authentication, automatic locking after inactivity and before sleep.
 - **Polkit dialog**, **power menu**, **volume / brightness OSD**, **welcome card**.
-- **Settings** — appearance (mode, palettes, transparency, animations), style profiles,
+- **Settings** — a quick page (wallpaper, light and dark, a colour wheel and an eyedropper for
+  the accent, the bar and the screen), then appearance (mode, palettes, transparency, animations), style profiles,
   wallpaper, desktop widgets, bar (position, items), dock, desktop menu, notifications,
   power and lock, language and about (the machine's processor, graphics, memory, storage,
-  displays and software).
+  displays and system). The eyedropper needs `grim`.
 - **Translations** — English and Traditional Chinese (`i18n/zh_TW.po`).
 
 Settings are stored by SlintLu in `$XDG_STATE_HOME/slintlu`. The colours come from
