@@ -185,7 +185,7 @@ export component Welcome inherits Overlay {
         HorizontalLayout {
             alignment: end;
             spacing: Style.spacing-sm;
-            TextButton { text: @tr("Open settings"); clicked => { root.finish(); UI.open-settings("appearance"); } }
+            TextButton { text: @tr("Open settings"); clicked => { root.finish(); UI.open-settings("quick"); } }
             TextButton { text: @tr("Get started"); primary: true; clicked => { root.done(); } }
         }
     }
