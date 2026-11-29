@@ -4,16 +4,11 @@
 import { Store, Compositor, Shell } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
+import { Author } from "../state/author.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
 import { TextButton, Keycap } from "../components/controls.slint";
 import { Group, Setting } from "../components/choices.slint";
-
-// The project's author, shown in the header with a link to their GitHub profile.
-global Author {
-    out property <string> name: "LuYishan";
-    out property <string> github: "github.com/LuYishan-4";
-}
 
 // A labelled shortcut with the keys LunaDash currently binds to `action`.
 component ShortcutPreview inherits Setting {

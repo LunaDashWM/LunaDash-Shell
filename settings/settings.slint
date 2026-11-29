@@ -9,6 +9,7 @@ import { Look } from "../style/look.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
 import { Brand } from "../state/brand.slint";
+import { Author } from "../state/author.slint";
 import { OsLogos } from "../state/os-logos.slint";
 import { SystemBadge } from "../components/system-badge.slint";
 import { Overlay } from "../components/overlay.slint";
@@ -95,7 +96,7 @@ component AccountPage inherits Page {
             horizontal-stretch: 1;
             spacing: 6px;
             Text { text: "@" + Session.user + " · " + System.hostname; color: Style.text; font-size: Style.font-size + 2px; overflow: elide; }
-            Text { text: @tr("A quiet desktop, drawn in Slint."); color: Style.muted; font-family: Style.font-serif; font-italic: true; font-size: Style.font-title; overflow: elide; }
+            Text { text: "by-" + Author.name; color: Style.muted; font-family: Style.font-serif; font-italic: true; font-size: Style.font-title; overflow: elide; }
             if Session.avatar-error != "": Text {
                 text: Session.avatar-error;
                 color: Style.danger;
