@@ -52,7 +52,7 @@ export component ColourWheel inherits Rectangle {
         width: root.size;
         height: root.size;
 
-        // The hues: red on the right, then counterclockwise (scripts/gen-hue-ring.py).
+        // The hues: red on the right, then counterclockwise (scripts/gen-colour-wheel.py).
         Image { width: 100%; height: 100%; source: @image-url("../assets/hue-ring.png"); image-fit: fill; }
         ring-touch := TouchArea {
             property <length> dx: self.mouse-x - self.width / 2;
@@ -82,14 +82,7 @@ export component ColourWheel inherits Rectangle {
             height: self.width;
             border-radius: self.width / 2;
             background: hsv(root.hue, 1, 1);
-            Rectangle {
-                border-radius: self.width / 2;
-                background: @linear-gradient(90deg, #ffffff 14.64%, #ffffff00 85.36%);
-            }
-            Rectangle {
-                border-radius: self.width / 2;
-                background: @linear-gradient(180deg, #00000000 14.64%, #000000 85.36%);
-            }
+            Image { width: 100%; height: 100%; source: @image-url("../assets/hue-shades.png"); image-fit: fill; }
             disc-touch := TouchArea {
                 mouse-cursor: MouseCursor.pointer;
                 function shade() {
