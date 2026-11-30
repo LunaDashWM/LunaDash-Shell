@@ -214,19 +214,17 @@ export component Setting inherits Cell {
     in property <string> title;
     in property <string> description;
     in property <bool> on;
-    HorizontalLayout {
+    CardHead {
         padding: Style.spacing-md;
-        CardHead {
-            icon: root.icon;
-            image: root.image;
-            title: root.title;
-            description: root.description;
-            on: root.on;
-            VerticalLayout {
-                alignment: center;
-                horizontal-stretch: 0;
-                @children
-            }
+        icon: root.icon;
+        image: root.image;
+        title: root.title;
+        description: root.description;
+        on: root.on;
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            @children
         }
     }
 }
@@ -243,17 +241,15 @@ export component SwitchCard inherits Cell {
         mouse-cursor: MouseCursor.pointer;
         clicked => { root.toggled(); }
     }
-    HorizontalLayout {
+    CardHead {
         padding: Style.spacing-md;
-        CardHead {
-            icon: root.icon;
-            title: root.title;
-            description: root.description;
-            on: root.on;
-            VerticalLayout {
-                alignment: center;
-                Switch { on: root.on; toggled => { root.toggled(); } }
-            }
+        icon: root.icon;
+        title: root.title;
+        description: root.description;
+        on: root.on;
+        VerticalLayout {
+            alignment: center;
+            Switch { on: root.on; toggled => { root.toggled(); } }
         }
     }
 }
@@ -269,19 +265,17 @@ export component ActionCard inherits Cell {
     in property <string> action: "chevron-right";
     callback clicked();
     StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; }
-    HorizontalLayout {
+    CardHead {
         padding: Style.spacing-md;
         padding-right: Style.spacing-lg;
-        CardHead {
-            icon: root.icon;
-            image: root.image;
-            title: root.title;
-            description: root.description;
-            on: root.on;
-            if root.action != "": VerticalLayout {
-                alignment: center;
-                Icon { name: root.action; width: 18px; height: 18px; color: touch.has-hover ? Style.chosen : Style.muted; }
-            }
+        icon: root.icon;
+        image: root.image;
+        title: root.title;
+        description: root.description;
+        on: root.on;
+        if root.action != "": VerticalLayout {
+            alignment: center;
+            Icon { name: root.action; width: 18px; height: 18px; color: touch.has-hover ? Style.chosen : Style.muted; }
         }
     }
     touch := TouchArea {
