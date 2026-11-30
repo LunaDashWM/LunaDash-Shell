@@ -4,7 +4,7 @@
 // system status, settings and power. Its popouts slide out of it beside the item that opened
 // them.
 
-import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, System, Shared } from "@slintlu";
+import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, Session, System, Shared } from "@slintlu";
 import { PluginBarItem } from "@plugins";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -1055,6 +1055,9 @@ component BarWindow inherits PanelWindow {
             UI.toggle-popup-at("clipboard", root.status-anchor);
         } else if Compositor.request == "power-menu" {
             UI.toggle-overlay("power");
+        } else if Compositor.request == "lock" {
+            UI.close-all();
+            Session.lock();
         } else if Compositor.request == "screencast" {
             // The argument is where lunadash-screencast-chooser waits for the answer.
             Shared.set-string("screencast-reply", Compositor.request-argument);
