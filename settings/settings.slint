@@ -1190,15 +1190,11 @@ component ShortcutsPage inherits Page {
             : name == "focus-window-down" ? @tr("Focus the window below")
             : name == "move-column-left" ? @tr("Move the column left")
             : name == "move-column-right" ? @tr("Move the column right")
-            : name == "consume-or-expel-window-left" ? @tr("Move the window into the column on the left")
-            : name == "consume-or-expel-window-right" ? @tr("Move the window into the column on the right")
+            : name == "consume-or-expel-window-left" ? @tr("Move the window left, into or out of a column")
+            : name == "consume-or-expel-window-right" ? @tr("Move the window right, into or out of a column")
             : name == "expel-window-from-column" ? @tr("Take the window out of its column")
             : name == "center-column" ? @tr("Center the column")
             : name == "set-column-width" ? @tr("Column width {}", argument)
-            : name == "tile-window" && argument == "left" ? @tr("Tile the window to the left")
-            : name == "tile-window" && argument == "right" ? @tr("Tile the window to the right")
-            : name == "tile-window" && argument == "up" ? @tr("Tile the window to the top")
-            : name == "tile-window" && argument == "down" ? @tr("Tile the window to the bottom")
             : name == "toggle-window-style" ? @tr("Switch between tiling and stacking")
             : name == "maximize-column" ? @tr("Maximize")
             : name == "fullscreen-window" ? @tr("Fullscreen")
@@ -1239,7 +1235,7 @@ component ShortcutsPage inherits Page {
             || name == "focus-window-down" || name == "move-column-left" || name == "move-column-right"
             || name == "consume-or-expel-window-left" || name == "consume-or-expel-window-right"
             || name == "expel-window-from-column" || name == "center-column" || name == "set-column-width"
-            || name == "tile-window" || name == "toggle-window-style"
+            || name == "toggle-window-style"
             || name == "maximize-column" || name == "fullscreen-window" || name == "close-window"
             || name == "minimize-window" || name == "toggle-scratchpad" ? "windows"
             : "apps"
