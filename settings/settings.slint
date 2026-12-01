@@ -1445,6 +1445,74 @@ component DisplayPage inherits Page {
     }
 }
 
+// What a touchpad and a mouse share; the names of a device's preferences start with `device`.
+component PointerGroup inherits Group {
+    in property <string> device;
+    in property <int> revision;
+    SliderCard {
+        wide: true;
+        icon: "next";
+        title: @tr("Pointer speed");
+        minimum: -100;
+        step: 5;
+        value: Compositor.preference-number(root.device + "Speed", 0, root.revision);
+        committed(v) => { Compositor.set-preference-number(root.device + "Speed", v); }
+    }
+    SliderCard {
+        wide: true;
+        icon: "arrow-down";
+        title: @tr("Scroll speed");
+        minimum: 20;
+        maximum: 300;
+        step: 10;
+        unit: "%";
+        value: Compositor.preference-number(root.device + "ScrollSpeed", 100, root.revision);
+        committed(v) => { Compositor.set-preference-number(root.device + "ScrollSpeed", v); }
+    }
+    SwitchCard {
+        icon: "storm";
+        title: @tr("Pointer acceleration");
+        description: @tr("The faster you move, the further the pointer goes.");
+        on: Compositor.preference-bool(root.device + "Acceleration", true, root.revision);
+        toggled => { Compositor.set-preference-bool(root.device + "Acceleration", !self.on); }
+    }
+    SwitchCard {
+        icon: "arrow-up";
+        title: @tr("Natural scrolling");
+        description: @tr("The page moves the way you scroll, as on a phone.");
+        on: Compositor.preference-bool(root.device + "NaturalScroll", false, root.revision);
+        toggled => { Compositor.set-preference-bool(root.device + "NaturalScroll", !self.on); }
+    }
+    @children
+}
+
+component PointerPage inherits Page {
+    property <int> revision: Compositor.preferences-revision;
+    PointerGroup {
+        title: @tr("Touchpad");
+        device: "touchpad";
+        revision: root.revision;
+        SwitchCard {
+            icon: "check";
+            title: @tr("Tap to click");
+            on: Compositor.preference-bool("touchpadTap", false, root.revision);
+            toggled => { Compositor.set-preference-bool("touchpadTap", !self.on); }
+        }
+        SwitchCard {
+            icon: "keyboard";
+            title: @tr("Ignore while typing");
+            description: @tr("Palms on the touchpad do not move the pointer.");
+            on: Compositor.preference-bool("touchpadDisableWhileTyping", true, root.revision);
+            toggled => { Compositor.set-preference-bool("touchpadDisableWhileTyping", !self.on); }
+        }
+    }
+    PointerGroup {
+        title: @tr("Mouse");
+        device: "mouse";
+        revision: root.revision;
+    }
+}
+
 component NotificationsPage inherits Page {
     Group {
         if !Notifications.available: Setting {
@@ -1865,6 +1933,7 @@ export component Settings inherits Overlay {
         { id: "", label: @tr("DESKTOP"), kanji: "04" },
         { id: "windows", label: @tr("Windows"), kanji: "窓", terms: @tr("Tiling") + " " + @tr("Stacking") + " " + @tr("Gaps") + " " + @tr("Window opacity") + " " + @tr("Blur"), lunadash: true },
         { id: "display", label: @tr("Display"), kanji: "画面", terms: @tr("Screen brightness") + " " + @tr("Night light") + " " + @tr("Colour temperature") + " " + @tr("Cursor size"), lunadash: true },
+        { id: "pointer", label: @tr("Mouse & touchpad"), kanji: "操作", terms: @tr("Pointer speed") + " " + @tr("Scroll speed") + " " + @tr("Pointer acceleration") + " " + @tr("Natural scrolling") + " " + @tr("Tap to click") + " " + @tr("Ignore while typing"), lunadash: true },
         { id: "shortcuts", label: @tr("Keyboard shortcuts"), kanji: "鍵盤", terms: @tr("Add a shortcut"), lunadash: true, advanced: true },
         { id: "menu", label: @tr("Desktop menu"), kanji: "献立", terms: @tr("Your own command"), advanced: true },
         { id: "", label: @tr("SYSTEM"), kanji: "05" },
@@ -1992,6 +2061,7 @@ export component Settings inherits Overlay {
                 if UI.settings-page == "windows": Section { direction: root.direction; WindowsPage { } }
                 if UI.settings-page == "shortcuts": Section { direction: root.direction; ShortcutsPage { } }
                 if UI.settings-page == "display": Section { direction: root.direction; DisplayPage { } }
+                if UI.settings-page == "pointer": Section { direction: root.direction; PointerPage { } }
                 if UI.settings-page == "notifications": Section { direction: root.direction; NotificationsPage { } }
                 if UI.settings-page == "power": Section { direction: root.direction; PowerPage { } }
                 if UI.settings-page == "language": Section { direction: root.direction; LanguagePage { } }
