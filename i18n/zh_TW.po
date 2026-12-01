@@ -93,19 +93,19 @@ msgstr "還沒有設定檔"
 msgid "Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr "在「設定 → 風格設定檔」儲存桌面樣貌後，就能在這裡切換。"
 
-#: dashboard/dashboard.slint:276 panel/network-popup.slint:55
+#: dashboard/dashboard.slint:276 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:57
+#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:74
 msgid "On"
 msgstr "開啟"
 
-#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:56
+#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:73
 msgid "Off"
 msgstr "關閉"
 
-#: dashboard/dashboard.slint:279 panel/network-popup.slint:114 panel/network-popup.slint:117
+#: dashboard/dashboard.slint:279 panel/network-popup.slint:136 panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr "藍牙"
 
@@ -162,7 +162,7 @@ msgstr "運作時間"
 msgid "Heat"
 msgstr "溫度"
 
-#: dashboard/dashboard.slint:598 panel/network-popup.slint:44 panel/network-popup.slint:45
+#: dashboard/dashboard.slint:598 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr "網路"
 
@@ -374,73 +374,77 @@ msgstr "點一下加到最後，再拖曳到想要的位置。"
 msgid "Applications and commands…"
 msgstr "應用程式與指令…"
 
-#: panel/network-popup.slint:45
+#: panel/network-popup.slint:62
 msgid "NetworkManager is not running."
 msgstr "NetworkManager 未執行。"
 
-#: panel/network-popup.slint:49
+#: panel/network-popup.slint:66
 msgid "Not connected"
 msgstr "未連線"
 
-#: panel/network-popup.slint:50
+#: panel/network-popup.slint:67
 #, c-format
 msgid "Connected · signal {}%"
 msgstr "已連線 · 訊號 {}%"
 
-#: panel/network-popup.slint:50 panel/network-popup.slint:84 panel/network-popup.slint:127
+#: panel/network-popup.slint:67 panel/network-popup.slint:101 panel/network-popup.slint:149
 msgid "Connected"
 msgstr "已連線"
 
-#: panel/network-popup.slint:51
+#: panel/network-popup.slint:68
 msgid "Connected without internet access"
 msgstr "已連線，但無法存取網際網路"
 
-#: panel/network-popup.slint:56
+#: panel/network-popup.slint:73
 msgid "Looking for networks…"
 msgstr "正在搜尋網路…"
 
-#: panel/network-popup.slint:57
+#: panel/network-popup.slint:74
 msgid "No Wi-Fi networks found."
 msgstr "沒有找到 Wi-Fi 網路。"
 
-#: panel/network-popup.slint:64
+#: panel/network-popup.slint:81
 msgid "Wi-Fi networks"
 msgstr "Wi-Fi 網路"
 
-#: panel/network-popup.slint:83
+#: panel/network-popup.slint:100
 msgid "Connecting…"
 msgstr "連線中…"
 
-#: panel/network-popup.slint:84
+#: panel/network-popup.slint:101
 msgid "Saved"
 msgstr "已儲存"
 
-#: panel/network-popup.slint:85
+#: panel/network-popup.slint:102
 msgid "Secured"
 msgstr "已加密"
 
-#: panel/network-popup.slint:85
+#: panel/network-popup.slint:102
 msgid "Open"
 msgstr "開放"
 
-#: panel/network-popup.slint:97 session/lock-screen.slint:478 session/polkit-dialog.slint:67
+#: panel/network-popup.slint:113
+msgid "New password"
+msgstr "新密碼"
+
+#: panel/network-popup.slint:113 session/lock-screen.slint:478 session/polkit-dialog.slint:67
 msgid "Password"
 msgstr "密碼"
 
-#: panel/network-popup.slint:104
+#: panel/network-popup.slint:126
 msgid "Connect"
 msgstr "連線"
 
-#: panel/network-popup.slint:114
+#: panel/network-popup.slint:136
 msgid "Bluetooth is off or not available."
 msgstr "藍牙已關閉或無法使用。"
 
-#: panel/network-popup.slint:118
+#: panel/network-popup.slint:140
 #, c-format
 msgid "{} connected"
 msgstr "已連線 {} 個"
 
-#: panel/network-popup.slint:127
+#: panel/network-popup.slint:149
 msgid "Paired"
 msgstr "已配對"
 

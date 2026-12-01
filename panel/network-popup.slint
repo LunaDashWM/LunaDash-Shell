@@ -18,14 +18,26 @@ export component NetworkPopup inherits PanelPopup {
     // The list holds still meanwhile: a new one would replace the field being typed in.
     property <[WifiNetwork]> held;
     property <[WifiNetwork]> listed: root.asking == "" ? Network.networks : root.held;
-    // Clicking a network: the connected one disconnects, a secured new one asks for its
-    // password, the rest connect.
+    function ask(ssid: string) {
+        root.held = root.listed;
+        root.asking = ssid;
+    }
+    // A saved network that did not connect may need another password; one being typed goes first.
+    property <string> refused: Network.refused;
+    changed refused => {
+        if self.refused != "" && root.showing && root.asking == "" {
+            root.ask(self.refused);
+        }
+    }
+    // Clicking a network: the one whose password is asked for stops asking, the connected one
+    // disconnects, a secured new one asks for its password, the rest connect.
     function choose(network: WifiNetwork) {
-        if network.active {
+        if root.asking == network.ssid {
+            root.asking = "";
+        } else if network.active {
             Network.disconnect-wifi();
         } else if network.secure && !network.known {
-            root.held = root.listed;
-            root.asking = root.asking == network.ssid ? "" : network.ssid;
+            root.ask(network.ssid);
         } else {
             root.join(network.ssid, "");
         }
@@ -93,18 +105,20 @@ export component NetworkPopup inherits PanelPopup {
                         action: network.active ? "check" : network.secure ? "lock" : "";
                         clicked => { root.choose(network); }
                     }
-                    // A secured network without a saved connection asks for its password here.
                     if root.asking == network.ssid: HorizontalLayout {
                         spacing: Style.spacing-sm;
                         password := TextField {
                             horizontal-stretch: 1;
                             password: true;
-                            placeholder: @tr("Password");
+                            placeholder: network.known ? @tr("New password") : @tr("Password");
                             icon: "lock";
                             accepted => {
                                 if self.text != "" { root.join(network.ssid, self.text); }
                             }
-                            init => { self.focus(); }
+                            // Once the rows are in place: the focused field is scrolled to.
+                            property <bool> placed;
+                            init => { self.placed = true; }
+                            changed placed => { self.focus(); }
                         }
                         TextButton {
                             horizontal-stretch: 0;

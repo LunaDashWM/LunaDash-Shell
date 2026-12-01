@@ -93,19 +93,19 @@ msgstr ""
 msgid "Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr ""
 
-#: dashboard/dashboard.slint:276 panel/network-popup.slint:55
+#: dashboard/dashboard.slint:276 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr ""
 
-#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:57
+#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:74
 msgid "On"
 msgstr ""
 
-#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:56
+#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:73
 msgid "Off"
 msgstr ""
 
-#: dashboard/dashboard.slint:279 panel/network-popup.slint:114 panel/network-popup.slint:117
+#: dashboard/dashboard.slint:279 panel/network-popup.slint:136 panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr ""
 
@@ -162,7 +162,7 @@ msgstr ""
 msgid "Heat"
 msgstr ""
 
-#: dashboard/dashboard.slint:598 panel/network-popup.slint:44 panel/network-popup.slint:45
+#: dashboard/dashboard.slint:598 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr ""
 
@@ -374,73 +374,77 @@ msgstr ""
 msgid "Applications and commands…"
 msgstr ""
 
-#: panel/network-popup.slint:45
+#: panel/network-popup.slint:62
 msgid "NetworkManager is not running."
 msgstr ""
 
-#: panel/network-popup.slint:49
+#: panel/network-popup.slint:66
 msgid "Not connected"
 msgstr ""
 
-#: panel/network-popup.slint:50
+#: panel/network-popup.slint:67
 #, c-format
 msgid "Connected · signal {}%"
 msgstr ""
 
-#: panel/network-popup.slint:50 panel/network-popup.slint:84 panel/network-popup.slint:127
+#: panel/network-popup.slint:67 panel/network-popup.slint:101 panel/network-popup.slint:149
 msgid "Connected"
 msgstr ""
 
-#: panel/network-popup.slint:51
+#: panel/network-popup.slint:68
 msgid "Connected without internet access"
 msgstr ""
 
-#: panel/network-popup.slint:56
+#: panel/network-popup.slint:73
 msgid "Looking for networks…"
 msgstr ""
 
-#: panel/network-popup.slint:57
+#: panel/network-popup.slint:74
 msgid "No Wi-Fi networks found."
 msgstr ""
 
-#: panel/network-popup.slint:64
+#: panel/network-popup.slint:81
 msgid "Wi-Fi networks"
 msgstr ""
 
-#: panel/network-popup.slint:83
+#: panel/network-popup.slint:100
 msgid "Connecting…"
 msgstr ""
 
-#: panel/network-popup.slint:84
+#: panel/network-popup.slint:101
 msgid "Saved"
 msgstr ""
 
-#: panel/network-popup.slint:85
+#: panel/network-popup.slint:102
 msgid "Secured"
 msgstr ""
 
-#: panel/network-popup.slint:85
+#: panel/network-popup.slint:102
 msgid "Open"
 msgstr ""
 
-#: panel/network-popup.slint:97 session/lock-screen.slint:478 session/polkit-dialog.slint:67
+#: panel/network-popup.slint:113
+msgid "New password"
+msgstr ""
+
+#: panel/network-popup.slint:113 session/lock-screen.slint:478 session/polkit-dialog.slint:67
 msgid "Password"
 msgstr ""
 
-#: panel/network-popup.slint:104
+#: panel/network-popup.slint:126
 msgid "Connect"
 msgstr ""
 
-#: panel/network-popup.slint:114
+#: panel/network-popup.slint:136
 msgid "Bluetooth is off or not available."
 msgstr ""
 
-#: panel/network-popup.slint:118
+#: panel/network-popup.slint:140
 #, c-format
 msgid "{} connected"
 msgstr ""
 
-#: panel/network-popup.slint:127
+#: panel/network-popup.slint:149
 msgid "Paired"
 msgstr ""
 
