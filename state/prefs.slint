@@ -94,6 +94,7 @@ export global Prefs {
     out property <string> launcher-density: Store.get-string("launcher-density", "comfortable", Store.revision);
 
     // Session
+    // A language with a translation, "C" for English, or "" for the system's.
     out property <string> language: Store.get-string("language", "", Store.revision);
     out property <int> lock-after-minutes: Store.get-number("lock-after-minutes", 10, Store.revision);
     // Where the weather on the lock screen is for; "" for none, and then nothing is asked.

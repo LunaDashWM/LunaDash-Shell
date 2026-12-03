@@ -79,19 +79,16 @@ export global Apply {
         }
     }
 
-    // The shell's language, as chosen in Settings ("" for the untranslated English texts).
+    // The shell's language, as chosen in Settings; the system's until one is.
     public function language() {
         if Prefs.language != "" {
-            I18n.set-language(Prefs.language);
+            I18n.set-language(Prefs.language == "C" ? "" : Prefs.language);
         }
     }
-    // Chooses the shell's language ("" for English); it applies at once.
+    // Chooses the shell's language ("" for English); it applies at once. English is kept as
+    // "C", the untranslated texts: nothing kept means the system's language.
     public function choose-language(language: string) {
-        if language == "" {
-            Store.remove("language");
-        } else {
-            Store.set-string("language", language);
-        }
+        Store.set-string("language", language == "" ? "C" : language);
         I18n.set-language(language);
     }
 }
