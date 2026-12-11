@@ -2,7 +2,7 @@
 // and what each is) on the right. Type to search, Up / Down to move, Tab to change
 // category, Enter to start.
 
-import { Apps, AppInfo, Store, Compositor, Shell, Plugins, PluginItem } from "@slintlu";
+import { Apps, AppInfo, Store, Compositor, Shell } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
@@ -21,8 +21,6 @@ struct Category {
 // One application: its icon, its name and what it is (generic name, else comment).
 component AppRow inherits Rectangle {
     in property <image> icon;
-    // Shown without an icon.
-    in property <string> glyph;
     in property <length> icon-size: 36px;
     in property <string> name;
     in property <string> detail;
@@ -51,12 +49,7 @@ component AppRow inherits Rectangle {
                     height: root.icon-size;
                     image-fit: contain;
                 }
-                if root.icon.width == 0 && root.glyph != "": Text {
-                    text: root.glyph;
-                    color: root.selected ? Style.on-chosen : Style.text;
-                    font-size: root.icon-size * 0.72;
-                }
-                if root.icon.width == 0 && root.glyph == "": Icon {
+                if root.icon.width == 0: Icon {
                     name: "puzzle";
                     width: root.icon-size * 0.6;
                     height: self.width;
@@ -137,16 +130,10 @@ export component Launcher inherits Overlay {
             root.query == "" ? 400 : 64)
         : [];
 
-    // What plugins found for the query comes first.
-    property <[PluginItem]> found: root.query == "" ? [] : Plugins.items;
-    property <int> total: root.found.length + root.results.length;
-    changed query => { Plugins.search(root.query); }
+    property <int> total: root.results.length;
     function choose(index: int) {
-        if index < root.found.length {
-            Plugins.execute(root.found[index].plugin, root.found[index].action);
-            UI.close-all();
-        } else if index < root.total {
-            root.launch(root.results[index - root.found.length].id);
+        if index < root.total {
+            root.launch(root.results[index].id);
         }
     }
 
@@ -324,23 +311,13 @@ export component Launcher inherits Overlay {
                     rows := VerticalLayout {
                         spacing: root.row-gap;
                         alignment: start;
-                        for item[i] in root.found: AppRow {
-                            height: root.row-height;
-                            icon: item.icon;
-                            glyph: item.glyph;
-                            icon-size: root.compact ? 24px : 32px;
-                            name: item.name;
-                            detail: item.comment;
-                            selected: i == root.selected;
-                            clicked => { root.choose(i); }
-                        }
                         for app[i] in root.results: AppRow {
                             height: root.row-height;
                             icon: app.icon;
                             icon-size: root.compact ? 24px : 32px;
                             name: app.name;
                             detail: app.generic-name != "" ? app.generic-name : app.comment;
-                            selected: i + root.found.length == root.selected;
+                            selected: i == root.selected;
                             pinned: root.is-pinned(app.id);
                             clicked => { root.launch(app.id); }
                             pin => {

@@ -51,13 +51,6 @@ Sway, where it keeps its own settings.
 - **Audio lines** — what is playing, as thin lines of its frequencies along the bottom or top
   of the desktop (Settings → Desktop widgets), also as a widget. They only listen while
   something plays.
-- **Plugins** — in the format of [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell)'s,
-  for the bar, the desktop, the dashboard and the launcher, or in the background. Their parts
-  are written in Slint or are programs; DMS's own, in QML, cannot run here. They are off until
-  enabled in Settings → Plugins, since a plugin can do all you can. SlintLu's
-  [docs/PLUGINS.md](https://github.com/LunaDashWM/SlintLu/blob/main/docs/PLUGINS.md) describes
-  them, [examples/plugins/HelloPlugin](examples/plugins/HelloPlugin) has one of each part, and
-  [plugins/api.slint](plugins/api.slint) is what they can build with.
 - **Style profiles** — save the look of the desktop (appearance, bar, dock, desktop menu,
   wallpaper and widgets) under a name and switch between looks (Settings → Style profiles).
 - **Notifications** — pop-ups with actions and images, history, do not disturb.

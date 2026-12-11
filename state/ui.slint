@@ -9,9 +9,6 @@ export global UI {
     // "launcher", "dashboard", "settings", "wallpapers", "gallery", "power" or "".
     out property <string> overlay: Shared.get-string("overlay", "", Shared.revision);
     out property <int> dashboard-tab: Shared.get-number("dashboard-tab", 0, Shared.revision);
-    // The plugin whose tab the dashboard shows as `plugin-tab`.
-    out property <int> plugin-tab: 100;
-    out property <string> dashboard-plugin: Shared.get-string("dashboard-plugin", "", Shared.revision);
     out property <string> settings-page: Shared.get-string("settings-page", "quick", Shared.revision);
     // Where along the bar (logical px from the screen's left or top edge) the item that opened
     // the popup is, so the popout slides out beside it.
@@ -53,15 +50,11 @@ export global UI {
         Shared.set-number("dashboard-tab", tab);
         root.open-overlay("dashboard");
     }
-    public function open-dashboard-plugin(id: string) {
-        Shared.set-string("dashboard-plugin", id);
-        root.open-dashboard(root.plugin-tab);
-    }
     public function open-settings(page: string) {
         Shared.set-string("settings-page",
             page == "account" || page == "appearance" || page == "profiles" || page == "wallpaper" || page == "widgets" || page == "panel" || page == "panel-items" || page == "dock" || page == "menu" || page == "windows"
                 || page == "shortcuts" || page == "display" || page == "pointer" || page == "notifications" || page == "power"
-                || page == "language" || page == "plugins" || page == "about" ? page : "quick");
+                || page == "language" || page == "about" ? page : "quick");
         root.open-overlay("settings");
     }
     // Clicking anything else on the bar closes its popout.

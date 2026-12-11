@@ -3,7 +3,6 @@
 // which change every two seconds and every minute at most.
 
 import { Clock, System, Session, Media, Battery } from "@slintlu";
-import { PluginDesktopWidget } from "@plugins";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { Time } from "../state/time.slint";
@@ -487,12 +486,6 @@ export component DesktopWidget inherits Rectangle {
         settled-width: root.settled-width;
         settled-height: root.settled-height;
         radii: [root.top-left, root.top-right, root.bottom-right, root.bottom-left];
-    }
-    if root.kind.starts-with("plugin-") && Widgets.known(root.kind): PluginDesktopWidget {
-        width: 100%;
-        height: 100%;
-        plugin: Widgets.plugin-id(root.kind);
-        edit-mode: root.editing;
     }
     if root.kind == "note": NoteFace { note: root.note; ink: root.ink; }
     // One an earlier shell had (the desktop leaves it out; the editor offers to remove it).

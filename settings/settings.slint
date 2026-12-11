@@ -1,8 +1,7 @@
 // Settings: appearance, wallpaper, panel and its items, dock, desktop menu, windows, display,
 // notifications, power, language and about. Pages group their settings in cards.
 
-import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo, Plugins, PluginInfo, Weather } from "@slintlu";
-import { PluginSettingsPage } from "@plugins";
+import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo, Weather } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -1657,103 +1656,6 @@ component InfoTile inherits Cell {
     }
 }
 
-// A word about a plugin.
-component Tag inherits Rectangle {
-    in property <string> text;
-    in property <bool> warns;
-    width: label.preferred-width + 20px;
-    height: 24px;
-    border-radius: Style.radius;
-    background: root.warns ? Style.danger-container : Style.elevated;
-    label := Text { text: root.text; color: root.warns ? Style.danger : Style.muted; font-size: Style.font-small; }
-}
-
-// A plugin: what it is and may do, its switch, and once enabled where to put it.
-component PluginCard inherits Cell {
-    in property <PluginInfo> plugin;
-    property <bool> runs: root.plugin.has-widget || root.plugin.has-desktop || root.plugin.has-dash || root.plugin.has-launcher || root.plugin.has-daemon;
-    property <string> item: "plugin-" + root.plugin.id;
-    wide: true;
-    VerticalLayout {
-        padding: Style.spacing-md;
-        spacing: Style.spacing-md;
-        CardHead {
-            icon: "puzzle";
-            on: root.plugin.enabled;
-            title: root.plugin.name;
-            description: root.plugin.version + (root.plugin.version != "" && root.plugin.author != "" ? " · " : "") + root.plugin.author;
-            if root.runs: VerticalLayout {
-                alignment: center;
-                Switch { on: root.plugin.enabled; toggled => { Plugins.set-enabled(root.plugin.id, !root.plugin.enabled); } }
-            }
-        }
-        if root.plugin.description != "": Text { text: root.plugin.description; color: Style.text; wrap: word-wrap; }
-        HorizontalLayout {
-            spacing: 6px;
-            alignment: start;
-            if root.plugin.has-widget: Tag { text: @tr("Bar"); }
-            if root.plugin.has-desktop: Tag { text: @tr("Desktop"); }
-            if root.plugin.has-dash: Tag { text: @tr("Dashboard"); }
-            if root.plugin.has-launcher: Tag { text: root.plugin.trigger == "" ? @tr("Search") : @tr("Search · {}", root.plugin.trigger); }
-            if root.plugin.has-daemon: Tag { text: @tr("In the background"); }
-            for permission in root.plugin.permissions: Tag { text: permission; warns: permission == "process" || permission == "network"; }
-        }
-        if root.plugin.problem != "": Text {
-            text: !root.runs ? @tr("Cannot run: {}", root.plugin.problem) : @tr("Some of it cannot run: {}", root.plugin.problem);
-            color: Style.danger;
-            font-size: Style.font-small;
-            wrap: word-wrap;
-        }
-        Text { text: root.plugin.path; color: Style.muted; font-size: Style.font-small; overflow: elide; }
-        if root.plugin.enabled && (root.plugin.has-widget || root.plugin.has-desktop || root.plugin.has-dash): HorizontalLayout {
-            spacing: Style.spacing-sm;
-            alignment: start;
-            if root.plugin.has-widget: TextButton {
-                property <bool> there: PanelLayout.has(root.item);
-                icon: self.there ? "check" : "plus";
-                text: self.there ? @tr("On the bar") : @tr("Add to the bar");
-                primary: !self.there;
-                clicked => {
-                    if self.there {
-                        PanelLayout.take-out(root.item);
-                    } else {
-                        PanelLayout.add(root.item);
-                    }
-                }
-            }
-            if root.plugin.has-desktop: TextButton {
-                icon: "plus";
-                text: @tr("Add to the desktop");
-                clicked => {
-                    Widgets.edit();
-                    Widgets.add(root.item, Shell.screen.name,
-                        (Shell.screen.width * 1px - Widgets.default-width(root.item)) / 2, (Shell.screen.height * 1px - Widgets.default-height(root.item)) / 2);
-                }
-            }
-            if root.plugin.has-dash: TextButton { icon: "dashboard"; text: @tr("Open its tab"); clicked => { UI.open-dashboard-plugin(root.plugin.id); } }
-        }
-    }
-}
-
-component PluginsPage inherits Page {
-    Group {
-        Setting {
-            wide: true;
-            icon: "warning";
-            title: Plugins.all.length == 0 ? @tr("No plugins found") : @tr("Plugins found: {}", Plugins.all.length);
-            description: @tr("A plugin can do everything you can: enable only those you trust.") + " "
-                + @tr("They are in DankMaterialShell's format, with parts written in Slint or as programs; parts in QML need Quickshell and cannot run here.");
-        }
-        ActionCard { icon: "folder"; title: @tr("Open folder"); description: Plugins.directory; clicked => { Plugins.open-directory(); } }
-        ActionCard { icon: "reboot"; title: @tr("Look again"); description: @tr("After adding or changing one."); action: "reboot"; clicked => { Plugins.rescan(); } }
-    }
-    for plugin in Plugins.all: VerticalLayout {
-        spacing: Style.spacing-sm + 2px;
-        PluginCard { plugin: plugin; }
-        if plugin.enabled && plugin.has-settings: PluginSettingsPage { plugin: plugin.id; }
-    }
-}
-
 component AboutPage inherits Page {
     Card {
         HorizontalLayout {
@@ -1940,7 +1842,6 @@ export component Settings inherits Overlay {
         { id: "notifications", label: @tr("Notifications"), kanji: "知らせ", terms: @tr("Pop-ups") + " " + @tr("Do not disturb") + " " + @tr("Position") + " " + @tr("Launcher layout") },
         { id: "power", label: @tr("Power & lock"), kanji: "施錠", terms: @tr("Lock after inactivity") + " " + @tr("Lock before sleep") + " " + @tr("Keep the screen awake") + " " + @tr("Weather on the lock screen") },
         { id: "language", label: @tr("Language"), kanji: "言語" },
-        { id: "plugins", label: @tr("Plugins"), kanji: "補", terms: "DankMaterialShell", advanced: true },
         { id: "about", label: @tr("About"), kanji: "概要", terms: @tr("Hardware") + " " + @tr("Software") + " " + @tr("Reload shell") },
     ];
     property <string> query: search.text;
@@ -2065,7 +1966,6 @@ export component Settings inherits Overlay {
                 if UI.settings-page == "notifications": Section { direction: root.direction; NotificationsPage { } }
                 if UI.settings-page == "power": Section { direction: root.direction; PowerPage { } }
                 if UI.settings-page == "language": Section { direction: root.direction; LanguagePage { } }
-                if UI.settings-page == "plugins": Section { direction: root.direction; PluginsPage { } }
                 if UI.settings-page == "about": Section { direction: root.direction; AboutPage { } }
             }
         }
