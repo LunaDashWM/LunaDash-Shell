@@ -91,9 +91,6 @@ export component Overlay inherits Modal {
     property <bool> stepped-aside;
     property <int> peek-request: UI.peek-serial;
     changed peek-request => { root.peek(); }
-    // Switched from the keyboard (or elsewhere) while open: step aside as well.
-    property <string> window-style: Compositor.preference-string("windowStyle", "tiling", Compositor.preferences-revision);
-    changed window-style => { root.peek(); }
     function peek() {
         if root.shown && !root.peeking {
             root.peeking = true;
