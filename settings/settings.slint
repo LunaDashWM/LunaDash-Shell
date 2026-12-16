@@ -1040,7 +1040,7 @@ component WindowsPage inherits Page {
             icon: "grid";
             title: @tr("Window style");
             description: self.selected == 1 ? @tr("Windows overlap and keep the size and place you give them.")
-                : @tr("Windows open side by side in columns that scroll.");
+                : @tr("Windows split the screen between them; each new one splits the focused window.");
             labels: [@tr("Tiling"), @tr("Stacking")];
             icons: ["grid", "layers"];
             selected: Compositor.preference-string("windowStyle", "tiling", root.revision) == "stacking" ? 1 : 0;
@@ -1183,19 +1183,18 @@ component ShortcutsPage inherits Page {
     }
     // What an action does, in words; the action itself when it has none here.
     pure function label(name: string, argument: string) -> string {
-        name == "focus-column-left" ? @tr("Focus the column on the left")
-            : name == "focus-column-right" ? @tr("Focus the column on the right")
+        name == "focus-window-left" ? @tr("Focus the window on the left")
+            : name == "focus-window-right" ? @tr("Focus the window on the right")
             : name == "focus-window-up" ? @tr("Focus the window above")
             : name == "focus-window-down" ? @tr("Focus the window below")
-            : name == "move-column-left" ? @tr("Move the column left")
-            : name == "move-column-right" ? @tr("Move the column right")
-            : name == "consume-or-expel-window-left" ? @tr("Move the window left, into or out of a column")
-            : name == "consume-or-expel-window-right" ? @tr("Move the window right, into or out of a column")
-            : name == "expel-window-from-column" ? @tr("Take the window out of its column")
-            : name == "center-column" ? @tr("Center the column")
-            : name == "set-column-width" ? @tr("Column width {}", argument)
+            : name == "move-window-left" ? @tr("Move the window left")
+            : name == "move-window-right" ? @tr("Move the window right")
+            : name == "move-window-up" ? @tr("Move the window up")
+            : name == "move-window-down" ? @tr("Move the window down")
+            : name == "toggle-split" ? @tr("Split the other way")
+            : name == "resize-split" ? @tr("Resize in its split {}", argument)
             : name == "toggle-window-style" ? @tr("Switch between tiling and stacking")
-            : name == "maximize-column" ? @tr("Maximize")
+            : name == "maximize-window" ? @tr("Maximize")
             : name == "fullscreen-window" ? @tr("Fullscreen")
             : name == "close-window" ? @tr("Close window")
             : name == "minimize-window" ? @tr("Minimize window")
@@ -1230,12 +1229,11 @@ component ShortcutsPage inherits Page {
             : name == "focus-workspace" || name == "focus-workspace-up" || name == "focus-workspace-down"
             || name == "move-window-to-workspace" || name == "move-window-to-workspace-up"
             || name == "move-window-to-workspace-down" || name == "toggle-overview" ? "workspaces"
-            : name == "focus-column-left" || name == "focus-column-right" || name == "focus-window-up"
-            || name == "focus-window-down" || name == "move-column-left" || name == "move-column-right"
-            || name == "consume-or-expel-window-left" || name == "consume-or-expel-window-right"
-            || name == "expel-window-from-column" || name == "center-column" || name == "set-column-width"
-            || name == "toggle-window-style"
-            || name == "maximize-column" || name == "fullscreen-window" || name == "close-window"
+            : name == "focus-window-left" || name == "focus-window-right" || name == "focus-window-up"
+            || name == "focus-window-down" || name == "move-window-left" || name == "move-window-right"
+            || name == "move-window-up" || name == "move-window-down" || name == "toggle-split"
+            || name == "resize-split" || name == "toggle-window-style"
+            || name == "maximize-window" || name == "fullscreen-window" || name == "close-window"
             || name == "minimize-window" || name == "toggle-scratchpad" ? "windows"
             : "apps"
     }
@@ -1336,7 +1334,7 @@ component ShortcutsPage inherits Page {
             wide: true;
             icon: "terminal";
             title: @tr("Action");
-            description: @tr("With its arguments: spawn kitty, focus-workspace 3, set-column-width 50%.");
+            description: @tr("With its arguments: spawn kitty, focus-workspace 3, resize-split +10%.");
             TextField { width: 280px; placeholder: "spawn kitty"; text <=> root.new-action; }
         }
         ChoiceCard {
