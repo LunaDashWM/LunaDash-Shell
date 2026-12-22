@@ -1,0 +1,51 @@
+// The cover art cut round inside a ring of dots, turning slowly while `spinning`. The dots
+// are placed by angle, so the ring turns with any renderer; the cover turns only where the
+// renderer can rotate (not the software one).
+
+import { Style } from "../style/style.slint";
+import { Icon } from "icon.slint";
+import { Picture } from "picture.slint";
+
+export component CoverRing inherits Rectangle {
+    in property <string> art;
+    in property <bool> spinning;
+    // Degrees a second.
+    in property <float> speed: 18;
+    in property <int> dots: 44;
+    property <float> angle;
+    property <float> pace: root.spinning ? 1 : 0;
+    animate pace { duration: root.spinning ? 900ms : 2200ms; easing: ease-out; }
+    property <duration> turned-at;
+    property <length> size: min(self.width, self.height);
+    property <length> dot: max(3px, round(root.size / 48px) * 1px);
+
+    Timer {
+        interval: 33ms;
+        running: root.spinning || root.pace > 0;
+        triggered => {
+            root.angle = Math.mod(root.angle + root.speed * root.pace * min(100ms, animation-tick() - root.turned-at) / 1s, 360);
+            root.turned-at = animation-tick();
+        }
+    }
+    for i in root.dots: Rectangle {
+        property <angle> at: (i * 360 / root.dots + root.angle) * 1deg;
+        property <length> reach: (root.size - root.dot) / 2;
+        x: round((root.width / 2 + self.reach * Math.cos(self.at) - root.dot / 2) / 1px) * 1px;
+        y: round((root.height / 2 + self.reach * Math.sin(self.at) - root.dot / 2) / 1px) * 1px;
+        width: root.dot;
+        height: root.dot;
+        border-radius: root.dot / 2;
+        background: Style.accent.with-alpha(0.85);
+    }
+    cover := Rectangle {
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        width: round((root.size - root.dot * 4) / 1px) * 1px;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Style.elevated;
+        transform-rotation: root.angle * 1deg;
+        picture := Picture { path: root.art; radii: [cover.width / 2, cover.width / 2, cover.width / 2, cover.width / 2]; }
+        if !picture.loaded: Icon { name: "music"; width: 34%; height: 34%; color: Style.muted; }
+    }
+}

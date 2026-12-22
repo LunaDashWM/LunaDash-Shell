@@ -1,0 +1,30 @@
+// Cirno turning on the spot, from the fan animation 【琪露诺旋转⑨分钟】 (Bilibili BV1ed4y1x7Sx):
+// one turn as 36 frames, six to a row, stepped through at the speed she turns in the video.
+
+export component Spinner inherits Rectangle {
+    in property <bool> running;
+    property <image> sheet: @image-url("../assets/cirno-spin.png");
+    property <int> frames: 36;
+    property <int> columns: 6;
+    property <duration> turn: 7470ms;
+    property <int> frame;
+    property <int> frame-width: self.sheet.width / root.columns;
+    property <int> frame-height: self.sheet.height / Math.ceil(root.frames / root.columns);
+    preferred-width: self.height * root.frame-width / max(1, root.frame-height);
+
+    Timer {
+        interval: root.turn / root.frames;
+        running: root.running;
+        triggered => { root.frame = Math.mod(root.frame + 1, root.frames); }
+    }
+    Image {
+        width: 100%;
+        height: 100%;
+        source: root.sheet;
+        source-clip-x: Math.mod(root.frame, root.columns) * root.frame-width;
+        source-clip-y: Math.floor(root.frame / root.columns) * root.frame-height;
+        source-clip-width: root.frame-width;
+        source-clip-height: root.frame-height;
+        image-fit: contain;
+    }
+}

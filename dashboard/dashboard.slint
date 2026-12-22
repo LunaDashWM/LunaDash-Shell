@@ -2,7 +2,7 @@
 // settings, the power mode and style profiles); media, performance and notifications with the quick settings
 // beside them.
 
-import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell, PowerProfiles } from "@slintlu";
+import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, MediaPlayerInfo, Idle, Theme, Session, Store, Compositor, Shell, PowerProfiles } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -19,7 +19,8 @@ import { Ring } from "../components/ring.slint";
 import { Arc } from "../components/arc.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
-import { Disc } from "../components/disc.slint";
+import { CoverRing } from "../components/cover-ring.slint";
+import { Spinner } from "../components/spinner.slint";
 import { SystemBadge } from "../components/system-badge.slint";
 import { Profiles } from "../state/profiles.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
@@ -315,6 +316,36 @@ component QuickToggles inherits Rectangle {
     }
 }
 
+// What runs here: as many lines as fit beneath the quick settings, none if not even one does.
+component InfoCard inherits Card {
+    property <[{ icon: string, label: string, value: string }]> lines: [
+        { icon: "monitor", label: @tr("System"), value: System.os },
+        { icon: "terminal", label: @tr("Kernel"), value: System.kernel },
+        { icon: "window", label: @tr("Desktop"), value: Compositor.name },
+        { icon: "layers", label: @tr("Shell"), value: "SlintLu " + Shell.version },
+        { icon: "palette", label: @tr("Renderer"), value: Shell.renderer },
+        { icon: "apps", label: @tr("Packages"), value: System.packages },
+        { icon: "clock", label: @tr("Uptime"), value: System.uptime },
+        { icon: "home", label: @tr("Host"), value: System.hostname },
+    ];
+    property <length> line-height: 24px;
+    property <length> gap: 4px;
+    property <int> fits: Math.floor((self.height - 2 * Style.spacing-md + root.gap) / (root.line-height + root.gap));
+    min-height: 0px;
+    visible: root.fits > 0;
+    for line[i] in root.lines: HorizontalLayout {
+        x: Style.spacing-md;
+        y: Style.spacing-md + i * (root.line-height + root.gap);
+        width: parent.width - 2 * Style.spacing-md;
+        height: root.line-height;
+        visible: i < root.fits;
+        spacing: 8px;
+        Icon { name: line.icon; width: 14px; height: 14px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: Style.accent; }
+        Text { width: 76px; text: line.label; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; overflow: elide; }
+        Text { horizontal-stretch: 1; text: line.value != "" ? line.value : "—"; color: Style.text; font-size: Style.font-small; font-weight: 600; vertical-alignment: center; overflow: elide; }
+    }
+}
+
 component ControlsColumn inherits VerticalLayout {
     spacing: Style.spacing-sm;
     QuickToggles { columns: 2; }
@@ -331,9 +362,9 @@ component ControlsColumn inherits VerticalLayout {
         value: Brightness.level;
         changed(v) => { Brightness.set(max(0.02, v)); }
     }
-    // The tiles have fixed heights; without a stretchable filler this column would cap the
-    // height of the whole row and leave the tab content short.
-    Rectangle { vertical-stretch: 1; }
+    // The tiles have fixed heights; without something stretchable beneath them this column
+    // would cap the height of the whole row and leave the tab content short.
+    InfoCard { vertical-stretch: 1; }
 }
 
 component OverviewTab inherits VerticalLayout {
@@ -364,64 +395,153 @@ component OverviewTab inherits VerticalLayout {
     if PowerProfiles.available: PowerModeSwitch { }
 }
 
-// The player beside its cover, over a wave of what is playing (it listens only while shown and
-// something plays).
-component MediaTab inherits VerticalLayout {
-    in property <bool> shown;
-    spacing: Style.spacing-md;
+// A row of the player chooser.
+component ChooserRow inherits Rectangle {
+    in property <string> text;
+    in property <bool> playing;
+    in property <bool> selected;
+    callback clicked();
+    height: 30px;
+    border-radius: Style.radius;
+    background: root.selected ? Style.selected : transparent;
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: Style.text; }
     HorizontalLayout {
-        vertical-stretch: 1;
-        spacing: Style.spacing-lg;
-        if Media.player.bus-name == "": VerticalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        spacing: 8px;
+        Icon { name: root.playing ? "play" : "music"; width: 14px; height: 14px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: root.selected ? Style.on-selected : Style.muted; }
+        Text { horizontal-stretch: 1; text: root.text; color: root.selected ? Style.on-selected : Style.text; font-size: Style.font-small; vertical-alignment: center; overflow: elide; }
+    }
+    touch := TouchArea { clicked => { root.clicked(); } }
+}
+
+// The player: the cover in a turning ring beside what plays, a wave of it (it listens only
+// while shown and something plays), the controls and progress beneath; a chooser for which
+// player at the top right, and Cirno turning at the edge below it while music plays.
+component MediaTab inherits Rectangle {
+    in property <bool> shown;
+    // A player picked in the chooser while it is still there; else the one Media shows.
+    property <int> picked: -1;
+    property <string> picked-bus;
+    property <bool> has-pick: root.picked >= 0 && root.picked < Media.players.length && Media.players[root.picked].bus-name == root.picked-bus;
+    property <MediaPlayerInfo> player: root.has-pick ? Media.players[root.picked] : Media.player;
+    property <bool> choosing;
+    // Cirno and the chooser keep to this much of the right.
+    property <length> side: 190px;
+    property <length> chooser-height: 32px;
+    clip: true;
+
+    pure function clock(seconds: float) -> string {
+        Math.floor(seconds / 60) + ":" + (Math.mod(Math.floor(seconds), 60) < 10 ? "0" : "") + Math.mod(Math.floor(seconds), 60)
+    }
+
+    // Standing on the bottom edge, a quarter of her past the right one.
+    Spinner {
+        height: min(280px, root.height - root.chooser-height - Style.spacing-md);
+        width: self.preferred-width;
+        x: round((root.width - self.width * 0.75) / 1px) * 1px;
+        y: round((root.height - self.height) / 1px) * 1px;
+        running: root.shown && root.player.playing;
+    }
+    if root.player.bus-name == "": VerticalLayout {
+        x: 0;
+        width: root.width - root.side;
+        height: root.height;
+        alignment: center;
+        spacing: Style.spacing-sm;
+        HorizontalLayout { alignment: center; Icon { name: "music"; width: 48px; height: 48px; color: Style.muted; } }
+        Text { text: @tr("Nothing is playing"); color: Style.muted; horizontal-alignment: center; }
+    }
+    if root.player.bus-name != "": HorizontalLayout {
+        x: 0;
+        width: root.width - root.side;
+        height: root.height;
+        spacing: Style.spacing-xxl;
+        VerticalLayout {
             alignment: center;
-            spacing: Style.spacing-sm;
-            HorizontalLayout { alignment: center; Icon { name: "music"; width: 48px; height: 48px; color: Style.muted; } }
-            Text { text: @tr("Nothing is playing"); color: Style.muted; horizontal-alignment: center; }
+            CoverRing {
+                width: 220px;
+                height: 220px;
+                art: root.player.art-path;
+                spinning: root.shown && root.player.playing;
+            }
         }
-        // The cover as a record, turning while it plays.
-        if Media.player.bus-name != "": Disc {
-            width: 300px;
-            art: Media.player.art-path;
-            spinning: root.shown && Media.player.playing;
-        }
-        if Media.player.bus-name != "": VerticalLayout {
+        VerticalLayout {
+            horizontal-stretch: 1;
             alignment: center;
-            spacing: Style.spacing-sm;
-            Text { text: Media.player.identity; color: Style.accent; font-size: Style.font-small; }
-            Text { text: Media.player.title; color: Style.text; font-size: 30px; font-weight: 700; wrap: word-wrap; }
-            Text { text: Media.player.artist + (Media.player.album != "" ? " — " + Media.player.album : ""); color: Style.muted; wrap: word-wrap; }
-            if Media.player.length > 0: VerticalLayout {
+            spacing: Style.spacing-md;
+            VerticalLayout {
                 spacing: 4px;
-                Bar { ratio: Media.player.position / Media.player.length; }
-                HorizontalLayout {
-                    Text { text: Math.floor(Media.player.position / 60) + ":" + (Math.mod(Math.floor(Media.player.position), 60) < 10 ? "0" : "") + Math.mod(Math.floor(Media.player.position), 60); color: Style.muted; font-size: Style.font-small; }
-                    Rectangle { horizontal-stretch: 1; }
-                    Text { text: Math.floor(Media.player.length / 60) + ":" + (Math.mod(Math.floor(Media.player.length), 60) < 10 ? "0" : "") + Math.mod(Math.floor(Media.player.length), 60); color: Style.muted; font-size: Style.font-small; }
-                }
+                Text { text: root.player.title; color: Style.text; font-size: Style.font-title; font-weight: 700; horizontal-alignment: center; overflow: elide; }
+                if root.player.artist != "": Text { text: root.player.artist; color: Style.muted; horizontal-alignment: center; overflow: elide; }
+                if root.player.album != "": Text { text: root.player.album; color: Style.accent; font-size: Style.font-small; horizontal-alignment: center; overflow: elide; }
+            }
+            Visualizer {
+                height: 72px;
+                owner: "dashboard@" + Shell.screen.name;
+                active: root.shown && root.player.playing;
             }
             HorizontalLayout {
-                spacing: Style.spacing-md;
-                alignment: start;
-                IconButton { icon: "previous"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.previous(); } }
-                IconButton { icon: Media.player.playing ? "pause" : "play"; size: 52px; icon-size: 22px; active: true; clicked => { Media.play-pause(); } }
-                IconButton { icon: "next"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.next(); } }
+                alignment: center;
+                spacing: Style.spacing-lg;
+                IconButton { icon: "previous"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.command(root.player.bus-name, "previous"); } }
+                IconButton { icon: root.player.playing ? "pause" : "play"; size: 52px; width: 76px; icon-size: 24px; active: true; clicked => { Media.command(root.player.bus-name, "play-pause"); } }
+                IconButton { icon: "next"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.command(root.player.bus-name, "next"); } }
             }
-            if Media.players.length > 1: VerticalLayout {
-                spacing: 4px;
-                Heading { title: @tr("Players"); }
-                for player in Media.players: Text {
-                    text: (player.playing ? "▶ " : "") + player.identity + (player.title != "" ? " — " + player.title : "");
-                    color: player.bus-name == Media.player.bus-name ? Style.text : Style.muted;
-                    overflow: elide;
+            if root.player.length > 0: VerticalLayout {
+                spacing: 6px;
+                Bar { ratio: root.player.position / root.player.length; }
+                HorizontalLayout {
+                    alignment: space-between;
+                    Text { text: root.clock(root.player.position); color: Style.muted; font-size: Style.font-small; }
+                    Text { text: root.clock(root.player.length); color: Style.muted; font-size: Style.font-small; }
                 }
             }
         }
     }
-    Visualizer {
-        height: 150px;
+    // The chooser: the player shown, and the others to pick from.
+    if root.player.bus-name != "": Rectangle {
+        x: round((root.width - self.width) / 1px) * 1px;
+        y: 0;
+        width: root.side - Style.spacing-sm;
+        height: root.chooser-height;
         border-radius: Style.radius;
-        owner: "dashboard@" + Shell.screen.name;
-        active: root.shown && Media.player.playing;
+        background: Style.chosen;
+        StateLayer { border-radius: parent.border-radius; hovered: chooser.has-hover; pressed: chooser.pressed; ink: Style.on-chosen; }
+        HorizontalLayout {
+            padding-left: 10px;
+            padding-right: 8px;
+            spacing: 6px;
+            Icon { name: "music"; width: 16px; height: 16px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: Style.on-chosen; }
+            Text { horizontal-stretch: 1; text: root.player.identity; color: Style.on-chosen; font-size: Style.font-small; font-weight: 600; vertical-alignment: center; overflow: elide; }
+            if Media.players.length > 1: Icon { name: "chevron-down"; width: 16px; height: 16px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: Style.on-chosen; }
+        }
+        chooser := TouchArea { enabled: Media.players.length > 1 || root.has-pick; clicked => { root.choosing = !root.choosing; } }
+    }
+    if root.choosing: Rectangle {
+        x: round((root.width - self.width) / 1px) * 1px;
+        y: root.chooser-height + Style.spacing-sm;
+        width: 260px;
+        height: list.preferred-height;
+        border-radius: Style.radius;
+        background: Style.sheet;
+        border-width: 1px;
+        border-color: Style.edge;
+        list := VerticalLayout {
+            padding: 4px;
+            spacing: 2px;
+            ChooserRow {
+                text: @tr("Follow what plays");
+                selected: !root.has-pick;
+                clicked => { root.picked = -1; root.choosing = false; }
+            }
+            for option[i] in Media.players: ChooserRow {
+                text: option.identity + (option.title != "" ? " · " + option.title : "");
+                playing: option.playing;
+                selected: root.has-pick && root.picked == i;
+                clicked => { root.picked = i; root.picked-bus = option.bus-name; root.choosing = false; }
+            }
+        }
     }
 }
 
@@ -753,7 +873,9 @@ export component Dashboard inherits Overlay {
     // Slides in from the top of the desktop.
     edge: "top";
     content-width: 1080px;
-    content-height: 620px;
+    // The player needs less room than the other tabs.
+    content-height: UI.dashboard-tab == 1 ? 440px : 620px;
+    animate content-height { duration: Style.motion; easing: cubic-bezier(0.05, 0.7, 0.1, 1.0); }
 
     // Processes are read only while the performance tab is on screen.
     property <string> process-order: "cpu";
