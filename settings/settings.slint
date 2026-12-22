@@ -202,7 +202,7 @@ component QuickPage inherits Page {
             StateLayer { border-radius: parent.border-radius; hovered: open.has-hover; pressed: open.pressed; }
             open := TouchArea {
                 mouse-cursor: MouseCursor.pointer;
-                clicked => { UI.open-overlay(Wallpapers.managed ? "wallpapers" : "gallery"); }
+                clicked => { UI.open-overlay("gallery"); }
             }
             // Picks an accent from it, or from anything else on the screen.
             Rectangle {
@@ -476,7 +476,7 @@ component WallpaperPage inherits Page {
         ActionCard {
             icon: "image";
             title: @tr("Wallpaper library");
-            description: Wallpapers.managed ? @tr("Your library and LunaDash's own wallpapers (Super+W).") : @tr("Browse your folders, or pick an image or video file.");
+            description: Wallpapers.managed ? @tr("Your library and LunaDash's own wallpapers.") : @tr("Browse your folders, or pick an image or video file.");
             clicked => { UI.open-overlay(Wallpapers.managed ? "wallpapers" : "gallery"); }
         }
         ActionCard { icon: "file"; title: @tr("Choose file…"); description: @tr("An image or a video."); clicked => { Wallpapers.pick-file(); } }

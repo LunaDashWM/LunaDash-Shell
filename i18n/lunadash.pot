@@ -782,7 +782,7 @@ msgid "Wallpaper library"
 msgstr ""
 
 #: settings/settings.slint:479
-msgid "Your library and LunaDash's own wallpapers (Super+W)."
+msgid "Your library and LunaDash's own wallpapers."
 msgstr ""
 
 #: settings/settings.slint:479
@@ -1968,7 +1968,7 @@ msgid "No matching wallpapers"
 msgstr ""
 
 #: wallpaper/library.slint:264
-msgid "Drop images or videos into your library folder, then press Super+W."
+msgid "Drop images or videos into your library folder, then open it again."
 msgstr ""
 
 #: wallpaper/library.slint:317

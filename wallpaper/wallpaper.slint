@@ -57,7 +57,7 @@ export global Wallpapers {
         Shared.set-string("file-pick", "wallpaper-folder");
         Files.choose(@tr("Choose a wallpaper folder"), "", true, Prefs.wallpaper-dir);
     }
-    // LunaDash's wallpaper library folder (Super+W), rescanned right away.
+    // LunaDash's wallpaper library folder, rescanned right away.
     public function set-library(path: string) {
         if root.managed && path != "" {
             Compositor.set-preference-string("wallpaperDirectory", path);

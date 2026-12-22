@@ -782,8 +782,8 @@ msgid "Wallpaper library"
 msgstr "桌布庫"
 
 #: settings/settings.slint:479
-msgid "Your library and LunaDash's own wallpapers (Super+W)."
-msgstr "你的桌布庫與 LunaDash 內建桌布（Super+W）。"
+msgid "Your library and LunaDash's own wallpapers."
+msgstr "你的桌布庫與 LunaDash 內建桌布。"
 
 #: settings/settings.slint:479
 msgid "Browse your folders, or pick an image or video file."
@@ -1968,8 +1968,8 @@ msgid "No matching wallpapers"
 msgstr "沒有符合的桌布"
 
 #: wallpaper/library.slint:264
-msgid "Drop images or videos into your library folder, then press Super+W."
-msgstr "把圖片或影片放進桌布庫資料夾，再按 Super+W。"
+msgid "Drop images or videos into your library folder, then open it again."
+msgstr "把圖片或影片放進桌布庫資料夾，再重新打開它。"
 
 #: wallpaper/library.slint:317
 msgid "Search wallpapers…"
