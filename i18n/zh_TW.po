@@ -287,6 +287,7 @@ msgid "APPLICATIONS"
 msgstr "應用程式"
 
 #: launcher/launcher.slint:278 settings/settings.slint:925
+#: widgets/editor.slint:429
 msgid "Search applications"
 msgstr "搜尋應用程式"
 
@@ -510,7 +511,7 @@ msgstr "視窗"
 msgid "{}% humidity"
 msgstr "濕度 {}%"
 
-#: session/lock-screen.slint:94 state/widgets.slint:30
+#: session/lock-screen.slint:94 state/widgets.slint:31
 msgid "Now playing"
 msgstr "正在播放"
 
@@ -581,7 +582,7 @@ msgstr "關機"
 msgid "Change picture"
 msgstr "更換頭像"
 
-#: settings/settings.slint:100 widgets/editor.slint:365
+#: settings/settings.slint:100 widgets/editor.slint:371
 msgid "Choose a picture"
 msgstr "選擇圖片"
 
@@ -933,7 +934,7 @@ msgid "Zoom"
 msgstr "縮放"
 
 #: settings/settings.slint:569 settings/settings.slint:1810
-#: widgets/editor.slint:298
+#: widgets/editor.slint:302
 msgid "Arrange widgets"
 msgstr "排列小工具"
 
@@ -965,7 +966,7 @@ msgid "Height"
 msgstr "高度"
 
 #: settings/settings.slint:591 settings/settings.slint:1810
-#: widgets/editor.slint:323
+#: widgets/editor.slint:327
 msgid "Add a widget"
 msgstr "新增小工具"
 
@@ -985,7 +986,7 @@ msgid "Name for the current look"
 msgstr "為目前的樣貌命名"
 
 #: settings/settings.slint:632 settings/settings.slint:722
-#: widgets/editor.slint:303
+#: widgets/editor.slint:307
 msgid "Save"
 msgstr "儲存"
 
@@ -1896,77 +1897,85 @@ msgstr "%-m月%-d日 %A"
 msgid "%A, %B %-d, %Y"
 msgstr "%Y年%-m月%-d日 %A"
 
-#: state/widgets.slint:24
+#: state/widgets.slint:25
 msgid "The time, large, with the date beside it."
 msgstr "大字顯示時間，旁邊附上日期。"
 
-#: state/widgets.slint:25
+#: state/widgets.slint:26
 msgid "Calendar"
 msgstr "日曆"
 
-#: state/widgets.slint:25
+#: state/widgets.slint:26
 msgid "This week, or the whole month when tall."
 msgstr "顯示本週，拉高時顯示整個月。"
 
-#: state/widgets.slint:26
+#: state/widgets.slint:27
 msgid "Greeting"
 msgstr "問候"
 
-#: state/widgets.slint:26
+#: state/widgets.slint:27
 msgid "Your picture, a greeting and today's date."
 msgstr "你的頭像、問候語與今天的日期。"
 
-#: state/widgets.slint:27
+#: state/widgets.slint:28
 msgid "Resources"
 msgstr "系統資源"
 
-#: state/widgets.slint:27
+#: state/widgets.slint:28
 msgid "Processor, memory, disk and temperature."
 msgstr "處理器、記憶體、磁碟與溫度。"
 
-#: state/widgets.slint:28
+#: state/widgets.slint:29
 msgid "Network traffic"
 msgstr "網路流量"
 
-#: state/widgets.slint:28
+#: state/widgets.slint:29
 msgid "Download and upload speed over the last minute."
 msgstr "最近一分鐘的下載與上傳速度。"
 
-#: state/widgets.slint:29 widgets/widgets.slint:301
+#: state/widgets.slint:30 widgets/widgets.slint:301
 msgid "Graphics card"
 msgstr "顯示卡"
 
-#: state/widgets.slint:29
+#: state/widgets.slint:30
 msgid "Load, video memory, temperature and power."
 msgstr "負載、顯示記憶體、溫度與功耗。"
 
-#: state/widgets.slint:30
+#: state/widgets.slint:31
 msgid "Cover, title and playback buttons."
 msgstr "封面、標題與播放按鈕。"
 
-#: state/widgets.slint:31
+#: state/widgets.slint:32
 msgid "Audio wave"
 msgstr "音訊波浪"
 
-#: state/widgets.slint:31
+#: state/widgets.slint:32
 msgid "What is playing, as lines of its frequencies."
 msgstr "正在播放的聲音，化為頻率的線條。"
 
-#: state/widgets.slint:32
+#: state/widgets.slint:33
 msgid "Picture frame"
 msgstr "相框"
 
-#: state/widgets.slint:32
+#: state/widgets.slint:33
 msgid "A picture of your choice in any shape."
 msgstr "以任意形狀展示你選的圖片。"
 
-#: state/widgets.slint:33
+#: state/widgets.slint:34
 msgid "Note"
 msgstr "便條"
 
-#: state/widgets.slint:33
+#: state/widgets.slint:34
 msgid "A few words of your own."
 msgstr "寫下自己的幾句話。"
+
+#: state/widgets.slint:35
+msgid "App shortcut"
+msgstr "應用程式捷徑"
+
+#: state/widgets.slint:35
+msgid "An application's icon; click it to open the application."
+msgstr "應用程式的圖示，點一下就會開啟它。"
 
 #: wallpaper/gallery.slint:160
 msgid "LunaDash wallpapers"
@@ -2112,21 +2121,29 @@ msgstr "開啟設定"
 msgid "Get started"
 msgstr "開始使用"
 
-#: widgets/editor.slint:301
+#: widgets/editor.slint:305
 msgid "Add widget"
 msgstr "新增小工具"
 
-#: widgets/editor.slint:313
+#: widgets/editor.slint:317
 msgid ""
 "Drag a widget to move it, its corner to resize it · Delete removes it · Esc "
 "cancels"
 msgstr "拖曳小工具可移動，拖曳角落可調整大小 · Delete 移除 · Esc 取消"
 
-#: widgets/editor.slint:409
+#: widgets/editor.slint:415
 msgid "No pictures in this folder"
 msgstr "這個資料夾裡沒有圖片"
 
-#: widgets/editor.slint:420
+#: widgets/editor.slint:426 widgets/widgets.slint:469
+msgid "Choose an app"
+msgstr "選擇應用程式"
+
+#: widgets/editor.slint:482
+msgid "No applications found"
+msgstr "找不到應用程式"
+
+#: widgets/editor.slint:493
 msgid "Write a note"
 msgstr "撰寫便條"
 
@@ -2178,6 +2195,6 @@ msgstr "排列小工具時選擇圖片"
 msgid "Write something while arranging widgets"
 msgstr "排列小工具時寫點什麼"
 
-#: widgets/widgets.slint:494
+#: widgets/widgets.slint:556
 msgid "This widget is no longer available"
 msgstr "這個小工具已不再提供"
