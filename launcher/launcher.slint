@@ -29,7 +29,9 @@ component AppRow inherits Rectangle {
     callback clicked();
     callback pin();
     border-radius: Style.radius;
-    background: root.selected ? Style.chosen : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
+    border-width: root.selected ? 1px : 0px;
+    border-color: Style.selected-edge;
+    background: root.selected ? Style.selected : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     HorizontalLayout {
         padding-left: 10px;
@@ -42,7 +44,7 @@ component AppRow inherits Rectangle {
                 height: root.icon-size + 12px;
                 border-radius: Style.radius;
                 border-width: 1px;
-                border-color: root.selected ? Style.on-chosen.with-alpha(0.2) : Style.line;
+                border-color: root.selected ? Style.on-selected.with-alpha(0.2) : Style.line;
                 Image {
                     source: root.icon;
                     width: root.icon-size;
@@ -53,25 +55,24 @@ component AppRow inherits Rectangle {
                     name: "puzzle";
                     width: root.icon-size * 0.6;
                     height: self.width;
-                    color: root.selected ? Style.on-chosen : Style.text;
+                    color: root.selected ? Style.on-selected : Style.text;
                 }
             }
         }
-        if root.selected: Text { text: "//"; color: Style.on-chosen.with-alpha(0.6); vertical-alignment: center; }
         VerticalLayout {
             alignment: center;
             horizontal-stretch: 1;
             spacing: 2px;
             Text {
                 text: root.name;
-                color: root.selected ? Style.on-chosen : Style.text;
+                color: root.selected ? Style.on-selected : Style.text;
                 font-size: Style.font-size;
                 font-weight: 600;
                 overflow: elide;
             }
             if root.detail != "": Text {
                 text: root.detail;
-                color: root.selected ? Style.on-chosen.with-alpha(0.78) : Style.muted;
+                color: root.selected ? Style.on-selected.with-alpha(0.78) : Style.muted;
                 font-size: Style.font-small;
                 overflow: elide;
             }
@@ -79,11 +80,11 @@ component AppRow inherits Rectangle {
         // Pinned to the dock.
         if root.pinned: VerticalLayout {
             alignment: center;
-            Icon { name: "dock"; width: 16px; height: 16px; color: root.selected ? Style.on-chosen : Style.muted; }
+            Icon { name: "dock"; width: 16px; height: 16px; color: root.selected ? Style.on-selected : Style.muted; }
         }
         if root.selected: VerticalLayout {
             alignment: center;
-            Icon { name: "enter"; width: 16px; height: 16px; color: Style.on-chosen; }
+            Icon { name: "enter"; width: 16px; height: 16px; color: Style.on-selected; }
         }
     }
     touch := TouchArea {
@@ -99,8 +100,7 @@ component AppRow inherits Rectangle {
 export component Launcher inherits Overlay {
     name: "launcher";
     namespace: "lunadash-launcher";
-    // Rises from the bottom of the desktop.
-    edge: "bottom";
+    // Opens from the middle of the screen.
     content-width: 960px;
     content-height: 620px;
 

@@ -23,13 +23,13 @@ component Chip inherits Rectangle {
     height: 30px;
     width: text.preferred-width + 26px;
     border-radius: Style.radius;
-    background: root.selected ? Style.chosen : touch.has-hover ? Style.hover : transparent;
-    border-width: root.selected ? 0px : 1px;
-    border-color: Style.line;
+    background: root.selected ? Style.selected : touch.has-hover ? Style.hover : transparent;
+    border-width: 1px;
+    border-color: root.selected ? Style.selected-edge : Style.line;
     animate background { duration: Style.motion-fast; }
     text := Text {
         text: root.label;
-        color: root.selected ? Style.on-chosen : Style.muted;
+        color: root.selected ? Style.on-selected : Style.muted;
         font-size: Style.font-small;
         font-weight: root.selected ? 600 : 400;
     }

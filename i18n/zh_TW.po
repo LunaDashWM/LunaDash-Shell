@@ -38,17 +38,29 @@ msgstr "六"
 msgid "Sun"
 msgstr "日"
 
-#: components/choices.slint:338
+#: components/choices.slint:341
 msgid "Colour"
 msgstr "顏色"
 
-#: components/choices.slint:339
+#: components/choices.slint:342
 msgid "The theme's own colour."
 msgstr "使用主題本身的顏色。"
 
-#: components/choices.slint:339
+#: components/choices.slint:342
 msgid "A colour of its own."
 msgstr "使用自己的顏色。"
+
+#: components/power-mode.slint:12
+msgid "Power saver"
+msgstr "省電"
+
+#: components/power-mode.slint:12 dashboard/dashboard.slint:759
+msgid "Performance"
+msgstr "效能"
+
+#: components/power-mode.slint:12
+msgid "Balanced"
+msgstr "平衡"
 
 #: components/system-badge.slint:38
 #, c-format
@@ -71,208 +83,204 @@ msgstr "午安"
 msgid "Good evening"
 msgstr "晚上好"
 
-#: dashboard/dashboard.slint:116 settings/settings.slint:1673
+#: dashboard/dashboard.slint:115 settings/settings.slint:1673
 #, c-format
 msgid "Up {}"
 msgstr "已運作 {}"
 
-#: dashboard/dashboard.slint:234 settings/settings.slint:1822
+#: dashboard/dashboard.slint:233 settings/settings.slint:1822
 msgid "Style profiles"
 msgstr "風格設定檔"
 
-#: dashboard/dashboard.slint:236
+#: dashboard/dashboard.slint:235
 #, c-format
 msgid "{} saved"
 msgstr "已儲存 {} 個"
 
-#: dashboard/dashboard.slint:248
+#: dashboard/dashboard.slint:247
 msgid "No profiles yet"
 msgstr "還沒有設定檔"
 
-#: dashboard/dashboard.slint:250
+#: dashboard/dashboard.slint:249
 msgid "Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr "在「設定 → 風格設定檔」儲存桌面樣貌後，就能在這裡切換。"
 
-#: dashboard/dashboard.slint:275 panel/network-popup.slint:72
+#: dashboard/dashboard.slint:274 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278 panel/network-popup.slint:74
+#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:74
 msgid "On"
 msgstr "開啟"
 
-#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278 panel/network-popup.slint:73
+#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:73
 msgid "Off"
 msgstr "關閉"
 
-#: dashboard/dashboard.slint:278 panel/network-popup.slint:136 panel/network-popup.slint:139
+#: dashboard/dashboard.slint:277 panel/network-popup.slint:136 panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr "藍牙"
 
-#: dashboard/dashboard.slint:280 dashboard/dashboard.slint:687 settings/settings.slint:1522
+#: dashboard/dashboard.slint:279 dashboard/dashboard.slint:688 settings/settings.slint:1522
 msgid "Do not disturb"
 msgstr "勿擾模式"
 
-#: dashboard/dashboard.slint:282
+#: dashboard/dashboard.slint:281
 msgid "Keep awake"
 msgstr "保持喚醒"
 
-#: dashboard/dashboard.slint:283 settings/settings.slint:232 settings/settings.slint:326
+#: dashboard/dashboard.slint:282 settings/settings.slint:232 settings/settings.slint:326
 msgid "Dark"
 msgstr "深色"
 
-#: dashboard/dashboard.slint:283 settings/settings.slint:231 settings/settings.slint:326
+#: dashboard/dashboard.slint:282 settings/settings.slint:231 settings/settings.slint:326
 msgid "Light"
 msgstr "淺色"
 
-#: dashboard/dashboard.slint:283 settings/settings.slint:1824
+#: dashboard/dashboard.slint:282 settings/settings.slint:1824
 msgid "Appearance"
 msgstr "外觀"
 
-#: dashboard/dashboard.slint:285 settings/settings.slint:1825 wallpaper/gallery.slint:130
+#: dashboard/dashboard.slint:284 settings/settings.slint:1825
 msgid "Wallpaper"
 msgstr "桌布"
 
-#: dashboard/dashboard.slint:377
+#: dashboard/dashboard.slint:378
 msgid "Nothing is playing"
 msgstr "目前沒有播放"
 
-#: dashboard/dashboard.slint:409
+#: dashboard/dashboard.slint:410
 msgid "Players"
 msgstr "播放器"
 
-#: dashboard/dashboard.slint:579
+#: dashboard/dashboard.slint:580
 msgid "Tasks"
 msgstr "工作"
 
-#: dashboard/dashboard.slint:580
+#: dashboard/dashboard.slint:581
 #, c-format
 msgid "{} · {} thr · {} running"
 msgstr "{} · {} 執行緒 · {} 執行中"
 
-#: dashboard/dashboard.slint:583 widgets/widgets.slint:314
+#: dashboard/dashboard.slint:584 widgets/widgets.slint:314
 msgid "Load"
 msgstr "負載"
 
-#: dashboard/dashboard.slint:587
+#: dashboard/dashboard.slint:588
 msgid "Uptime"
 msgstr "運作時間"
 
-#: dashboard/dashboard.slint:589
+#: dashboard/dashboard.slint:590
 msgid "Heat"
 msgstr "溫度"
 
-#: dashboard/dashboard.slint:597 panel/network-popup.slint:61 panel/network-popup.slint:62
+#: dashboard/dashboard.slint:598 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr "網路"
 
-#: dashboard/dashboard.slint:598 session/lock-screen.slint:173 widgets/widgets.slint:210
+#: dashboard/dashboard.slint:599 session/lock-screen.slint:173 widgets/widgets.slint:210
 msgid "Disk"
 msgstr "磁碟"
 
-#: dashboard/dashboard.slint:616
+#: dashboard/dashboard.slint:617
 msgid "USER"
 msgstr "使用者"
 
-#: dashboard/dashboard.slint:633 settings/settings.slint:676
+#: dashboard/dashboard.slint:634 settings/settings.slint:676
 msgid "Command"
 msgstr "指令"
 
-#: dashboard/dashboard.slint:683 session/lock-screen.slint:192
+#: dashboard/dashboard.slint:684 session/lock-screen.slint:192
 #, c-format
 msgid "{} notifications"
 msgstr "{} 則通知"
 
-#: dashboard/dashboard.slint:687
+#: dashboard/dashboard.slint:688
 msgid "Do not disturb is on"
 msgstr "勿擾模式已開啟"
 
-#: dashboard/dashboard.slint:690
+#: dashboard/dashboard.slint:691
 msgid "Clear all"
 msgstr "全部清除"
 
-#: dashboard/dashboard.slint:692
+#: dashboard/dashboard.slint:693
 msgid "Another notification daemon is running; LunaDash shows no history."
 msgstr "另一個通知服務正在執行，LunaDash 無法顯示通知紀錄。"
 
-#: dashboard/dashboard.slint:698 session/lock-screen.slint:199
+#: dashboard/dashboard.slint:699 session/lock-screen.slint:199
 msgid "You're all caught up"
 msgstr "沒有新通知"
 
-#: dashboard/dashboard.slint:756 state/desktop-menu.slint:53 welcome/welcome.slint:116
+#: dashboard/dashboard.slint:757 state/desktop-menu.slint:53 welcome/welcome.slint:116
 msgid "Dashboard"
 msgstr "儀表板"
 
-#: dashboard/dashboard.slint:757 state/panel-layout.slint:91
+#: dashboard/dashboard.slint:758 state/panel-layout.slint:91
 msgid "Media"
 msgstr "媒體"
 
-#: dashboard/dashboard.slint:758
-msgid "Performance"
-msgstr "效能"
-
-#: dashboard/dashboard.slint:759 settings/settings.slint:1838
+#: dashboard/dashboard.slint:760 settings/settings.slint:1838
 msgid "Notifications"
 msgstr "通知"
 
-#: launcher/launcher.slint:108 wallpaper/library.slint:223
+#: launcher/launcher.slint:106 wallpaper/library.slint:223
 msgid "All"
 msgstr "全部"
 
-#: launcher/launcher.slint:109
+#: launcher/launcher.slint:107
 msgid "Internet"
 msgstr "網路"
 
-#: launcher/launcher.slint:110
+#: launcher/launcher.slint:108
 msgid "Office"
 msgstr "辦公"
 
-#: launcher/launcher.slint:111 settings/settings.slint:1704
+#: launcher/launcher.slint:109 settings/settings.slint:1704
 msgid "Graphics"
 msgstr "繪圖"
 
-#: launcher/launcher.slint:112
+#: launcher/launcher.slint:110
 msgid "Multimedia"
 msgstr "影音"
 
-#: launcher/launcher.slint:113
+#: launcher/launcher.slint:111
 msgid "Development"
 msgstr "開發"
 
-#: launcher/launcher.slint:114
+#: launcher/launcher.slint:112
 msgid "Games"
 msgstr "遊戲"
 
-#: launcher/launcher.slint:115
+#: launcher/launcher.slint:113
 msgid "Education"
 msgstr "教育"
 
-#: launcher/launcher.slint:116 session/lock-screen.slint:164
+#: launcher/launcher.slint:114 session/lock-screen.slint:164
 msgid "System"
 msgstr "系統"
 
-#: launcher/launcher.slint:117
+#: launcher/launcher.slint:115
 msgid "Utilities"
 msgstr "工具"
 
-#: launcher/launcher.slint:181
+#: launcher/launcher.slint:179
 msgid "APPLICATIONS"
 msgstr "應用程式"
 
-#: launcher/launcher.slint:278 settings/settings.slint:874
+#: launcher/launcher.slint:276 settings/settings.slint:874
 msgid "Search applications"
 msgstr "搜尋應用程式"
 
-#: launcher/launcher.slint:334
+#: launcher/launcher.slint:332
 #, c-format
 msgid "No applications match “{}”"
 msgstr "沒有符合「{}」的應用程式"
 
-#: launcher/launcher.slint:334
+#: launcher/launcher.slint:332
 msgid "No applications in this category"
 msgstr "這個分類沒有應用程式"
 
-#: launcher/launcher.slint:365
+#: launcher/launcher.slint:363
 msgid "Enter to open · Tab for the next category · right-click to pin to the dock · Esc to close"
 msgstr "Enter 開啟 · Tab 切換分類 · 右鍵釘選到 Dock · Esc 關閉"
 
@@ -312,28 +320,28 @@ msgstr "目前在剪貼簿"
 msgid "Click to paste"
 msgstr "點一下貼上"
 
-#: panel/clipboard-popup.slint:82
+#: panel/clipboard-popup.slint:88
 msgid "1 entry"
 msgstr "1 筆"
 
-#: panel/clipboard-popup.slint:82
+#: panel/clipboard-popup.slint:88
 #, c-format
 msgid "{} entries"
 msgstr "{} 筆"
 
-#: panel/clipboard-popup.slint:83 settings/settings.slint:1215 welcome/welcome.slint:110
+#: panel/clipboard-popup.slint:89 settings/settings.slint:1215 welcome/welcome.slint:110
 msgid "Clipboard"
 msgstr "剪貼簿"
 
-#: panel/clipboard-popup.slint:88
+#: panel/clipboard-popup.slint:94
 msgid "Clear"
 msgstr "清除"
 
-#: panel/clipboard-popup.slint:100
+#: panel/clipboard-popup.slint:107
 msgid "Copied text appears here."
 msgstr "複製的文字會出現在這裡。"
 
-#: panel/clipboard-popup.slint:100
+#: panel/clipboard-popup.slint:107
 msgid "This compositor does not allow a clipboard history."
 msgstr "此合成器不支援剪貼簿紀錄。"
 
@@ -427,7 +435,7 @@ msgstr "開放"
 msgid "New password"
 msgstr "新密碼"
 
-#: panel/network-popup.slint:113 session/lock-screen.slint:478 session/polkit-dialog.slint:67
+#: panel/network-popup.slint:113 session/lock-screen.slint:479 session/polkit-dialog.slint:67
 msgid "Password"
 msgstr "密碼"
 
@@ -493,11 +501,11 @@ msgstr "溫度"
 msgid "Memory"
 msgstr "記憶體"
 
-#: session/lock-screen.slint:478 session/polkit-dialog.slint:77
+#: session/lock-screen.slint:479 session/polkit-dialog.slint:77
 msgid "Checking…"
 msgstr "驗證中…"
 
-#: session/lock-screen.slint:505
+#: session/lock-screen.slint:506
 #, c-format
 msgid "Layout: {}"
 msgstr "鍵盤：{}"
@@ -781,7 +789,7 @@ msgstr "你的桌布庫與 LunaDash 內建桌布（Super+W）。"
 msgid "Browse your folders, or pick an image or video file."
 msgstr "瀏覽資料夾，或直接挑選圖片或影片檔案。"
 
-#: settings/settings.slint:482 wallpaper/gallery.slint:144
+#: settings/settings.slint:482 wallpaper/gallery.slint:368
 msgid "Choose file…"
 msgstr "選擇檔案…"
 
@@ -1746,8 +1754,8 @@ msgid "Opens the calendar."
 msgstr "開啟行事曆。"
 
 #: state/panel-layout.slint:113
-msgid "Clipboard, network, Bluetooth, sound, battery and notifications."
-msgstr "剪貼簿、網路、藍牙、音效、電池與通知。"
+msgid "Clipboard, network, Bluetooth, sound, battery, power mode and notifications."
+msgstr "剪貼簿、網路、藍牙、音效、電池、電源模式與通知。"
 
 #: state/panel-layout.slint:114
 msgid "Arranges the widgets on the desktop."
@@ -1877,38 +1885,42 @@ msgstr "寫下自己的幾句話。"
 msgid "No entries. Choose them in Settings → Desktop menu."
 msgstr "沒有項目。請到「設定 → 桌面選單」選擇。"
 
-#: wallpaper/gallery.slint:101
+#: wallpaper/gallery.slint:158
 msgid "LunaDash wallpapers"
 msgstr "LunaDash 桌布"
 
-#: wallpaper/gallery.slint:102
+#: wallpaper/gallery.slint:159
 msgid "Pictures"
 msgstr "圖片"
 
-#: wallpaper/gallery.slint:103
+#: wallpaper/gallery.slint:160
 msgid "Videos"
 msgstr "影片"
 
-#: wallpaper/gallery.slint:104
+#: wallpaper/gallery.slint:161
 msgid "Downloads"
 msgstr "下載"
 
-#: wallpaper/gallery.slint:105
+#: wallpaper/gallery.slint:162
 msgid "Home"
 msgstr "家目錄"
 
-#: wallpaper/gallery.slint:142
+#: wallpaper/gallery.slint:324
+msgid "Search or type a path"
+msgstr "搜尋或輸入路徑"
+
+#: wallpaper/gallery.slint:360
 msgid "Other folder…"
 msgstr "其他資料夾…"
 
-#: wallpaper/gallery.slint:196
-msgid "LunaDash default"
-msgstr "LunaDash 預設"
+#: wallpaper/gallery.slint:439
+msgid "No pictures match."
+msgstr "沒有符合的圖片。"
 
-#: wallpaper/gallery.slint:220
+#: wallpaper/gallery.slint:440
 #, c-format
-msgid "No images in {}. Pick a place on the left or another folder."
-msgstr "{} 中沒有圖片。請從左側選擇位置或其他資料夾。"
+msgid "No images in {}. Pick a place with the grid button or another folder."
+msgstr "{} 裡沒有圖片。用格狀按鈕選擇位置或其他資料夾。"
 
 #: wallpaper/library.slint:83 wallpaper/library.slint:223
 msgid "Live"

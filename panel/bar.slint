@@ -4,7 +4,7 @@
 // system status, settings and power. Its popouts slide out of it beside the item that opened
 // them.
 
-import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Theme, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, Session, System, Shared } from "@slintlu";
+import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Theme, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, Session, System, Shared, PowerProfiles } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
@@ -15,6 +15,7 @@ import { Apply } from "../state/apply.slint";
 import { Widgets } from "../state/widgets.slint";
 import { Icon } from "../components/icon.slint";
 import { IconButton } from "../components/controls.slint";
+import { PowerMode } from "../components/power-mode.slint";
 import { Picture } from "../components/picture.slint";
 
 // A workspace: a box with its number, or a bare mark, filled when it is the current one. The
@@ -39,9 +40,10 @@ component WorkspaceDot inherits Rectangle {
         width: root.vertical ? root.short : parent.width - (root.numbers ? 0px : 8px);
         height: root.vertical ? parent.height - (root.numbers ? 0px : 8px) : root.short;
         border-radius: Style.radius;
-        border-width: root.numbers && root.occupied && !root.active && !root.urgent ? 1px : 0px;
-        border-color: Style.line;
-        background: root.active ? Style.chosen : root.urgent ? Style.danger
+        // Numbered: each in an outline, the active one in the accent's.
+        border-width: root.numbers && (root.occupied || root.active) && !root.urgent ? 1px : 0px;
+        border-color: root.active ? Style.selected-edge : Style.line;
+        background: root.active ? (root.numbers ? Style.selected : Style.chosen) : root.urgent ? Style.danger
             : root.numbers ? (touch.has-hover ? Style.hover : transparent)
             : root.occupied ? Style.text.with-alpha(touch.has-hover ? 0.85 : 0.6) : Style.muted.with-alpha(touch.has-hover ? 0.6 : 0.3);
         animate background { duration: Style.motion-fast; }
@@ -53,7 +55,7 @@ component WorkspaceDot inherits Rectangle {
         if root.numbers: Text {
             width: 12px;
             text: root.index;
-            color: root.active ? Style.on-chosen : root.urgent ? Style.base : root.occupied ? Style.text : Style.muted;
+            color: root.active ? Style.on-selected : root.urgent ? Style.base : root.occupied ? Style.text : Style.muted;
             font-size: Style.font-small;
             font-weight: root.active ? 700 : 500;
             horizontal-alignment: center;
@@ -223,9 +225,11 @@ component StatusIcon inherits Rectangle {
     width: Style.bar-horizontal ? max(30px, row.preferred-width + 16px) : 30px;
     height: Style.bar-horizontal ? 28px : (root.label != "" ? 44px : 30px);
     border-radius: Style.radius;
-    background: root.highlighted ? Style.chosen : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
+    background: root.highlighted ? Style.selected : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
+    border-width: root.highlighted ? 1px : 0px;
+    border-color: Style.selected-edge;
     animate background { duration: Style.motion-fast; }
-    property <color> ink: root.highlighted ? Style.on-chosen : root.tint;
+    property <color> ink: root.highlighted ? Style.on-selected : root.tint;
     // Side bar: icon over a small label.
     if !Style.bar-horizontal: VerticalLayout {
         alignment: center;
@@ -284,8 +288,8 @@ component StatusIcon inherits Rectangle {
 
 component ClipboardStatus inherits StatusIcon {
     icon: "clipboard";
-    highlighted: UI.popup == "clipboard";
-    clicked => { UI.toggle-popup-at("clipboard", self.anchor); }
+    highlighted: UI.overlay == "clipboard";
+    clicked => { UI.toggle-overlay("clipboard"); }
 }
 
 component NetworkStatus inherits StatusIcon {
@@ -321,6 +325,14 @@ component BatteryStatus inherits StatusIcon {
     clicked => { UI.open-dashboard(2); }
 }
 
+// The power mode; a click moves to the next one.
+component PowerModeStatus inherits StatusIcon {
+    icon: PowerProfiles.active;
+    tint: PowerProfiles.active == "performance" ? Style.warning : Style.text;
+    clicked => { PowerProfiles.set(PowerMode.next()); }
+    right-clicked => { UI.open-dashboard(0); }
+}
+
 component NotificationStatus inherits StatusIcon {
     icon: Notifications.do-not-disturb ? "bell-off" : "bell";
     badge: !Style.bar-horizontal && Notifications.count > 0;
@@ -333,7 +345,6 @@ component NotificationStatus inherits StatusIcon {
 // The system status icons side by side.
 component StatusIcons inherits Rectangle {
     in property <bool> vertical;
-    out property <length> anchor: root.vertical ? Style.bar-offset + self.absolute-position.y + self.height / 2 : Style.bar-offset + self.absolute-position.x + self.width / 2;
     width: root.vertical ? 36px : row.preferred-width;
     height: root.vertical ? column.preferred-height : 36px;
     column := VerticalLayout {
@@ -344,6 +355,7 @@ component StatusIcons inherits Rectangle {
         if root.vertical && Bluetooth.available && Bluetooth.powered: BluetoothStatus { }
         if root.vertical && Audio.available: AudioStatus { }
         if root.vertical && Battery.available: BatteryStatus { }
+        if root.vertical && PowerProfiles.available: PowerModeStatus { }
         if root.vertical: NotificationStatus { }
     }
     row := HorizontalLayout {
@@ -354,6 +366,7 @@ component StatusIcons inherits Rectangle {
         if !root.vertical && Bluetooth.available && Bluetooth.powered: BluetoothStatus { }
         if !root.vertical && Audio.available: AudioStatus { }
         if !root.vertical && Battery.available: BatteryStatus { }
+        if !root.vertical && PowerProfiles.available: PowerModeStatus { }
         if !root.vertical: NotificationStatus { }
     }
 }
@@ -546,13 +559,12 @@ component WindowTitle inherits Rectangle {
         // Room for the title before the name.
         property <bool> named: self.title == self.name || self.most >= 240px;
         property <color> tint: Style.tint(Prefs.title-color);
-        property <color> ink: Style.on-tint(Prefs.title-color);
         width: min(self.most, line.preferred-width);
         height: Style.island;
         y: (parent.height - self.height) / 2;
         border-radius: Style.radius;
         border-width: 1px;
-        border-color: Style.line;
+        border-color: Style.edge;
         background: Style.panel;
         animate width { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
         clip: true;
@@ -564,7 +576,9 @@ component WindowTitle inherits Rectangle {
                 y: (parent.height - self.height) / 2;
                 height: Style.island - 10px;
                 border-radius: Style.radius;
-                background: box.tint;
+                background: box.tint.with-alpha(0.16);
+                border-width: 1px;
+                border-color: box.tint.with-alpha(0.75);
                 animate background { duration: Style.motion-fast; }
                 HorizontalLayout {
                     padding-left: 6px;
@@ -580,12 +594,12 @@ component WindowTitle inherits Rectangle {
                         name: "window";
                         width: 15px;
                         height: 15px;
-                        color: box.ink;
+                        color: box.tint;
                     }
                     if box.named: Text {
                         max-width: 140px;
                         text: box.name;
-                        color: box.ink;
+                        color: box.tint;
                         font-size: Style.font-small;
                         font-weight: 700;
                         vertical-alignment: center;
@@ -613,7 +627,7 @@ component WindowTitle inherits Rectangle {
         height: min(parent.height, 34px + turned.preferred-width + 10px, Prefs.title-width * 1px);
         border-radius: Style.radius;
         border-width: 1px;
-        border-color: Style.line;
+        border-color: Style.edge;
         background: Style.panel;
         animate height { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
         if Workspaces.focused-window.icon.width > 0: Image {
@@ -683,32 +697,31 @@ component ClockItem inherits Rectangle {
     property <length> time-size: Style.font-size;
     property <bool> apart: Prefs.clock-layout == "apart" && !root.vertical;
     property <color> tint: Style.tint(Prefs.clock-color);
-    property <color> ink: Style.on-tint(Prefs.clock-color);
     property <length> anchor: root.vertical ? Style.bar-offset + self.absolute-position.y + self.height / 2 : Style.bar-offset + self.absolute-position.x + self.width / 2;
     width: root.vertical ? 36px : line.preferred-width;
     height: root.vertical ? stack.preferred-height + 12px : root.apart ? Style.island : 32px;
     border-radius: Style.radius;
-    background: root.vertical && root.open ? root.tint : !root.apart && !root.open && touch.has-hover ? Style.hover : transparent;
+    background: root.vertical && root.open ? root.tint.with-alpha(0.16) : !root.apart && !root.open && touch.has-hover ? Style.hover : transparent;
     animate background { duration: Style.motion-fast; }
     stack := VerticalLayout {
         alignment: center;
         if root.vertical: Text {
             text: Prefs.clock-24h ? Time.two(Clock.hour) : Time.two(Math.mod(Clock.hour + 11, 12) + 1);
-            color: root.open ? root.ink : root.tint;
+            color: root.tint;
             font-size: 15px;
             font-weight: 600;
             horizontal-alignment: center;
         }
         if root.vertical: Text {
             text: Time.two(Clock.minute);
-            color: root.open ? root.ink : Style.text;
+            color: root.open ? root.tint : Style.text;
             font-size: 15px;
             font-weight: 500;
             horizontal-alignment: center;
         }
         if root.vertical && !Prefs.clock-24h: Text {
             text: Clock.hour < 12 ? "am" : "pm";
-            color: root.open ? root.ink : Style.muted;
+            color: root.open ? root.tint : Style.muted;
             font-size: 10px;
             horizontal-alignment: center;
         }
@@ -739,11 +752,13 @@ component ClockItem inherits Rectangle {
             width: time.preferred-width + 24px;
             height: root.apart ? parent.height : parent.height - 6px;
             border-radius: Style.radius;
-            background: root.open ? Style.accent : root.tint;
+            background: root.tint.with-alpha(root.open ? 0.3 : 0.16);
+            border-width: 1px;
+            border-color: root.tint.with-alpha(0.75);
             animate background { duration: Style.motion-fast; }
             time := Text {
                 text: Time.clock;
-                color: root.open ? Style.accent-ink : root.ink;
+                color: root.tint;
                 font-size: root.time-size;
                 font-weight: 700;
                 horizontal-alignment: center;
@@ -841,8 +856,6 @@ export component BarItem inherits Rectangle {
     // Its place in PanelLayout.entries.
     in property <int> index;
     in property <bool> vertical;
-    // The status icons moved: where the clipboard popout lines up when a shortcut opens it.
-    callback status-moved(anchor: length);
     // Arranging (panel/editor.slint): the editor's copy of the bar shows every item, the empty
     // ones and the spacers too, and lets them be dragged along it and taken out. `dragged` is
     // the item in hand (-1: none) and `pointer` where it is along the bar; `target` is where it
@@ -908,7 +921,7 @@ export component BarItem inherits Rectangle {
                 background: Style.panel;
                 border-radius: Style.radius;
                 border-width: 1px;
-                border-color: Style.line;
+                border-color: Style.edge;
             }
         }
         if root.id == "title": WindowTitle {
@@ -937,10 +950,7 @@ export component BarItem inherits Rectangle {
                 for item in Tray.items: TrayIcon { visible: item.status != "passive"; id: item.id; icon: item.icon; is-menu: item.item-is-menu; }
             }
             if root.id == "clock": ClockItem { vertical: root.vertical; }
-            if root.id == "status": StatusIcons {
-                vertical: root.vertical;
-                changed anchor => { root.status-moved(self.anchor); }
-            }
+            if root.id == "status": StatusIcons { vertical: root.vertical; }
             if root.id == "widgets": WidgetsButton { }
             if root.id == "settings": SettingsButton { }
             if root.id == "power": PowerButton { }
@@ -1017,8 +1027,6 @@ export component BarItem inherits Rectangle {
 // them.
 component BarWindow inherits PanelWindow {
     in property <bool> active;
-    // Where the clipboard popout lines up when a shortcut opens it.
-    in-out property <length> status-anchor;
     // The islands keep the same distance from the screen's ends as from its edge, less the
     // half spacing the end items bring.
     out property <length> end-padding: max(0px, (Style.bar-width - Style.island) / 2 - PanelLayout.spacing / 2);
@@ -1027,6 +1035,7 @@ component BarWindow inherits PanelWindow {
     // The bar editor shows a copy of it to arrange.
     shown: root.active && UI.overlay != "bar-editor";
     default-font-family: Style.font;
+    default-font-weight: Style.bar-font-weight;
 
     property <int> request-serial: Compositor.request-serial;
     changed request-serial => {
@@ -1046,7 +1055,7 @@ component BarWindow inherits PanelWindow {
         } else if Compositor.request == "control-center" {
             UI.toggle-overlay("dashboard");
         } else if Compositor.request == "clipboard" {
-            UI.toggle-popup-at("clipboard", root.status-anchor);
+            UI.toggle-overlay("clipboard");
         } else if Compositor.request == "power-menu" {
             UI.toggle-overlay("power");
         } else if Compositor.request == "lock" {
@@ -1128,7 +1137,6 @@ export component Bar inherits BarWindow {
             id: id;
             index: i;
             vertical: false;
-            status-moved(anchor) => { root.status-anchor = anchor; }
         }
     }
 }
@@ -1153,7 +1161,6 @@ export component SideBar inherits BarWindow {
             id: id;
             index: i;
             vertical: true;
-            status-moved(anchor) => { root.status-anchor = anchor; }
         }
     }
 }

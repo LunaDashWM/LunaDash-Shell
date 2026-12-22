@@ -34,7 +34,7 @@ export component SystemBadge inherits HorizontalLayout {
         alignment: center;
         horizontal-stretch: 1;
         spacing: 3px;
-        Text { text: System.os; color: Style.text; font-family: Style.font-serif; font-size: Style.font-title + 2px; font-weight: 700; overflow: elide; }
+        Text { text: System.os; color: Style.text; font-size: Style.font-title + 2px; font-weight: 700; overflow: elide; }
         Text { text: @tr("Kernel {}", System.kernel); color: Style.muted; font-size: Style.font-size; overflow: elide; }
         if root.detail != "": Text { text: root.detail; color: Style.muted; font-size: Style.font-small; overflow: elide; }
         HorizontalLayout {

@@ -38,16 +38,28 @@ msgstr ""
 msgid "Sun"
 msgstr ""
 
-#: components/choices.slint:338
+#: components/choices.slint:341
 msgid "Colour"
 msgstr ""
 
-#: components/choices.slint:339
+#: components/choices.slint:342
 msgid "The theme's own colour."
 msgstr ""
 
-#: components/choices.slint:339
+#: components/choices.slint:342
 msgid "A colour of its own."
+msgstr ""
+
+#: components/power-mode.slint:12
+msgid "Power saver"
+msgstr ""
+
+#: components/power-mode.slint:12 dashboard/dashboard.slint:759
+msgid "Performance"
+msgstr ""
+
+#: components/power-mode.slint:12
+msgid "Balanced"
 msgstr ""
 
 #: components/system-badge.slint:38
@@ -71,208 +83,204 @@ msgstr ""
 msgid "Good evening"
 msgstr ""
 
-#: dashboard/dashboard.slint:116 settings/settings.slint:1673
+#: dashboard/dashboard.slint:115 settings/settings.slint:1673
 #, c-format
 msgid "Up {}"
 msgstr ""
 
-#: dashboard/dashboard.slint:234 settings/settings.slint:1822
+#: dashboard/dashboard.slint:233 settings/settings.slint:1822
 msgid "Style profiles"
 msgstr ""
 
-#: dashboard/dashboard.slint:236
+#: dashboard/dashboard.slint:235
 #, c-format
 msgid "{} saved"
 msgstr ""
 
-#: dashboard/dashboard.slint:248
+#: dashboard/dashboard.slint:247
 msgid "No profiles yet"
 msgstr ""
 
-#: dashboard/dashboard.slint:250
+#: dashboard/dashboard.slint:249
 msgid "Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr ""
 
-#: dashboard/dashboard.slint:275 panel/network-popup.slint:72
+#: dashboard/dashboard.slint:274 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr ""
 
-#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278 panel/network-popup.slint:74
+#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:74
 msgid "On"
 msgstr ""
 
-#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278 panel/network-popup.slint:73
+#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:73
 msgid "Off"
 msgstr ""
 
-#: dashboard/dashboard.slint:278 panel/network-popup.slint:136 panel/network-popup.slint:139
+#: dashboard/dashboard.slint:277 panel/network-popup.slint:136 panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr ""
 
-#: dashboard/dashboard.slint:280 dashboard/dashboard.slint:687 settings/settings.slint:1522
+#: dashboard/dashboard.slint:279 dashboard/dashboard.slint:688 settings/settings.slint:1522
 msgid "Do not disturb"
 msgstr ""
 
-#: dashboard/dashboard.slint:282
+#: dashboard/dashboard.slint:281
 msgid "Keep awake"
 msgstr ""
 
-#: dashboard/dashboard.slint:283 settings/settings.slint:232 settings/settings.slint:326
+#: dashboard/dashboard.slint:282 settings/settings.slint:232 settings/settings.slint:326
 msgid "Dark"
 msgstr ""
 
-#: dashboard/dashboard.slint:283 settings/settings.slint:231 settings/settings.slint:326
+#: dashboard/dashboard.slint:282 settings/settings.slint:231 settings/settings.slint:326
 msgid "Light"
 msgstr ""
 
-#: dashboard/dashboard.slint:283 settings/settings.slint:1824
+#: dashboard/dashboard.slint:282 settings/settings.slint:1824
 msgid "Appearance"
 msgstr ""
 
-#: dashboard/dashboard.slint:285 settings/settings.slint:1825 wallpaper/gallery.slint:130
+#: dashboard/dashboard.slint:284 settings/settings.slint:1825
 msgid "Wallpaper"
 msgstr ""
 
-#: dashboard/dashboard.slint:377
+#: dashboard/dashboard.slint:378
 msgid "Nothing is playing"
 msgstr ""
 
-#: dashboard/dashboard.slint:409
+#: dashboard/dashboard.slint:410
 msgid "Players"
 msgstr ""
 
-#: dashboard/dashboard.slint:579
+#: dashboard/dashboard.slint:580
 msgid "Tasks"
 msgstr ""
 
-#: dashboard/dashboard.slint:580
+#: dashboard/dashboard.slint:581
 #, c-format
 msgid "{} · {} thr · {} running"
 msgstr ""
 
-#: dashboard/dashboard.slint:583 widgets/widgets.slint:314
+#: dashboard/dashboard.slint:584 widgets/widgets.slint:314
 msgid "Load"
 msgstr ""
 
-#: dashboard/dashboard.slint:587
+#: dashboard/dashboard.slint:588
 msgid "Uptime"
 msgstr ""
 
-#: dashboard/dashboard.slint:589
+#: dashboard/dashboard.slint:590
 msgid "Heat"
 msgstr ""
 
-#: dashboard/dashboard.slint:597 panel/network-popup.slint:61 panel/network-popup.slint:62
+#: dashboard/dashboard.slint:598 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr ""
 
-#: dashboard/dashboard.slint:598 session/lock-screen.slint:173 widgets/widgets.slint:210
+#: dashboard/dashboard.slint:599 session/lock-screen.slint:173 widgets/widgets.slint:210
 msgid "Disk"
 msgstr ""
 
-#: dashboard/dashboard.slint:616
+#: dashboard/dashboard.slint:617
 msgid "USER"
 msgstr ""
 
-#: dashboard/dashboard.slint:633 settings/settings.slint:676
+#: dashboard/dashboard.slint:634 settings/settings.slint:676
 msgid "Command"
 msgstr ""
 
-#: dashboard/dashboard.slint:683 session/lock-screen.slint:192
+#: dashboard/dashboard.slint:684 session/lock-screen.slint:192
 #, c-format
 msgid "{} notifications"
 msgstr ""
 
-#: dashboard/dashboard.slint:687
+#: dashboard/dashboard.slint:688
 msgid "Do not disturb is on"
 msgstr ""
 
-#: dashboard/dashboard.slint:690
+#: dashboard/dashboard.slint:691
 msgid "Clear all"
 msgstr ""
 
-#: dashboard/dashboard.slint:692
+#: dashboard/dashboard.slint:693
 msgid "Another notification daemon is running; LunaDash shows no history."
 msgstr ""
 
-#: dashboard/dashboard.slint:698 session/lock-screen.slint:199
+#: dashboard/dashboard.slint:699 session/lock-screen.slint:199
 msgid "You're all caught up"
 msgstr ""
 
-#: dashboard/dashboard.slint:756 state/desktop-menu.slint:53 welcome/welcome.slint:116
+#: dashboard/dashboard.slint:757 state/desktop-menu.slint:53 welcome/welcome.slint:116
 msgid "Dashboard"
 msgstr ""
 
-#: dashboard/dashboard.slint:757 state/panel-layout.slint:91
+#: dashboard/dashboard.slint:758 state/panel-layout.slint:91
 msgid "Media"
 msgstr ""
 
-#: dashboard/dashboard.slint:758
-msgid "Performance"
-msgstr ""
-
-#: dashboard/dashboard.slint:759 settings/settings.slint:1838
+#: dashboard/dashboard.slint:760 settings/settings.slint:1838
 msgid "Notifications"
 msgstr ""
 
-#: launcher/launcher.slint:108 wallpaper/library.slint:223
+#: launcher/launcher.slint:106 wallpaper/library.slint:223
 msgid "All"
 msgstr ""
 
-#: launcher/launcher.slint:109
+#: launcher/launcher.slint:107
 msgid "Internet"
 msgstr ""
 
-#: launcher/launcher.slint:110
+#: launcher/launcher.slint:108
 msgid "Office"
 msgstr ""
 
-#: launcher/launcher.slint:111 settings/settings.slint:1704
+#: launcher/launcher.slint:109 settings/settings.slint:1704
 msgid "Graphics"
 msgstr ""
 
-#: launcher/launcher.slint:112
+#: launcher/launcher.slint:110
 msgid "Multimedia"
 msgstr ""
 
-#: launcher/launcher.slint:113
+#: launcher/launcher.slint:111
 msgid "Development"
 msgstr ""
 
-#: launcher/launcher.slint:114
+#: launcher/launcher.slint:112
 msgid "Games"
 msgstr ""
 
-#: launcher/launcher.slint:115
+#: launcher/launcher.slint:113
 msgid "Education"
 msgstr ""
 
-#: launcher/launcher.slint:116 session/lock-screen.slint:164
+#: launcher/launcher.slint:114 session/lock-screen.slint:164
 msgid "System"
 msgstr ""
 
-#: launcher/launcher.slint:117
+#: launcher/launcher.slint:115
 msgid "Utilities"
 msgstr ""
 
-#: launcher/launcher.slint:181
+#: launcher/launcher.slint:179
 msgid "APPLICATIONS"
 msgstr ""
 
-#: launcher/launcher.slint:278 settings/settings.slint:874
+#: launcher/launcher.slint:276 settings/settings.slint:874
 msgid "Search applications"
 msgstr ""
 
-#: launcher/launcher.slint:334
+#: launcher/launcher.slint:332
 #, c-format
 msgid "No applications match “{}”"
 msgstr ""
 
-#: launcher/launcher.slint:334
+#: launcher/launcher.slint:332
 msgid "No applications in this category"
 msgstr ""
 
-#: launcher/launcher.slint:365
+#: launcher/launcher.slint:363
 msgid "Enter to open · Tab for the next category · right-click to pin to the dock · Esc to close"
 msgstr ""
 
@@ -312,28 +320,28 @@ msgstr ""
 msgid "Click to paste"
 msgstr ""
 
-#: panel/clipboard-popup.slint:82
+#: panel/clipboard-popup.slint:88
 msgid "1 entry"
 msgstr ""
 
-#: panel/clipboard-popup.slint:82
+#: panel/clipboard-popup.slint:88
 #, c-format
 msgid "{} entries"
 msgstr ""
 
-#: panel/clipboard-popup.slint:83 settings/settings.slint:1215 welcome/welcome.slint:110
+#: panel/clipboard-popup.slint:89 settings/settings.slint:1215 welcome/welcome.slint:110
 msgid "Clipboard"
 msgstr ""
 
-#: panel/clipboard-popup.slint:88
+#: panel/clipboard-popup.slint:94
 msgid "Clear"
 msgstr ""
 
-#: panel/clipboard-popup.slint:100
+#: panel/clipboard-popup.slint:107
 msgid "Copied text appears here."
 msgstr ""
 
-#: panel/clipboard-popup.slint:100
+#: panel/clipboard-popup.slint:107
 msgid "This compositor does not allow a clipboard history."
 msgstr ""
 
@@ -427,7 +435,7 @@ msgstr ""
 msgid "New password"
 msgstr ""
 
-#: panel/network-popup.slint:113 session/lock-screen.slint:478 session/polkit-dialog.slint:67
+#: panel/network-popup.slint:113 session/lock-screen.slint:479 session/polkit-dialog.slint:67
 msgid "Password"
 msgstr ""
 
@@ -493,11 +501,11 @@ msgstr ""
 msgid "Memory"
 msgstr ""
 
-#: session/lock-screen.slint:478 session/polkit-dialog.slint:77
+#: session/lock-screen.slint:479 session/polkit-dialog.slint:77
 msgid "Checking…"
 msgstr ""
 
-#: session/lock-screen.slint:505
+#: session/lock-screen.slint:506
 #, c-format
 msgid "Layout: {}"
 msgstr ""
@@ -781,7 +789,7 @@ msgstr ""
 msgid "Browse your folders, or pick an image or video file."
 msgstr ""
 
-#: settings/settings.slint:482 wallpaper/gallery.slint:144
+#: settings/settings.slint:482 wallpaper/gallery.slint:368
 msgid "Choose file…"
 msgstr ""
 
@@ -1746,7 +1754,7 @@ msgid "Opens the calendar."
 msgstr ""
 
 #: state/panel-layout.slint:113
-msgid "Clipboard, network, Bluetooth, sound, battery and notifications."
+msgid "Clipboard, network, Bluetooth, sound, battery, power mode and notifications."
 msgstr ""
 
 #: state/panel-layout.slint:114
@@ -1877,37 +1885,41 @@ msgstr ""
 msgid "No entries. Choose them in Settings → Desktop menu."
 msgstr ""
 
-#: wallpaper/gallery.slint:101
+#: wallpaper/gallery.slint:158
 msgid "LunaDash wallpapers"
 msgstr ""
 
-#: wallpaper/gallery.slint:102
+#: wallpaper/gallery.slint:159
 msgid "Pictures"
 msgstr ""
 
-#: wallpaper/gallery.slint:103
+#: wallpaper/gallery.slint:160
 msgid "Videos"
 msgstr ""
 
-#: wallpaper/gallery.slint:104
+#: wallpaper/gallery.slint:161
 msgid "Downloads"
 msgstr ""
 
-#: wallpaper/gallery.slint:105
+#: wallpaper/gallery.slint:162
 msgid "Home"
 msgstr ""
 
-#: wallpaper/gallery.slint:142
+#: wallpaper/gallery.slint:324
+msgid "Search or type a path"
+msgstr ""
+
+#: wallpaper/gallery.slint:360
 msgid "Other folder…"
 msgstr ""
 
-#: wallpaper/gallery.slint:196
-msgid "LunaDash default"
+#: wallpaper/gallery.slint:439
+msgid "No pictures match."
 msgstr ""
 
-#: wallpaper/gallery.slint:220
+#: wallpaper/gallery.slint:440
 #, c-format
-msgid "No images in {}. Pick a place on the left or another folder."
+msgid "No images in {}. Pick a place with the grid button or another folder."
 msgstr ""
 
 #: wallpaper/library.slint:83 wallpaper/library.slint:223

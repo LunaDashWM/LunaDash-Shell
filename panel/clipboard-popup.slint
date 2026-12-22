@@ -1,11 +1,11 @@
 // Clipboard history: the newest entry (what is on the clipboard now) first, each a card that
-// pastes on click, with copy and remove at hand.
+// pastes on click, with copy and remove at hand; in the middle of the screen.
 
 import { ClipboardHistory, ClipboardEntry, Shell } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
-import { PanelPopup } from "popup.slint";
+import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
 import { Card, IconBox, IconButton, TextButton, StateLayer } from "../components/controls.slint";
 import { Title } from "../components/choices.slint";
@@ -71,44 +71,52 @@ component Entry inherits Card {
     }
 }
 
-export component ClipboardPopup inherits PanelPopup {
+// In the middle of the screen, over the desktop.
+export component Clipboard inherits Overlay {
     name: "clipboard";
     namespace: "lunadash-clipboard";
-    preferred-width: 420px;
+    content-width: 560px;
+    content-height: 132px + (ClipboardHistory.entries.length == 0 ? 120px : min(ClipboardHistory.entries.length * 70px, 440px));
 
-    HorizontalLayout {
-        Title {
-            horizontal-stretch: 1;
-            caption: "写し · " + (ClipboardHistory.entries.length == 1 ? @tr("1 entry") : @tr("{} entries", ClipboardHistory.entries.length));
-            title: @tr("Clipboard");
+    VerticalLayout {
+        padding: Style.spacing-xl;
+        spacing: Style.spacing-md;
+        HorizontalLayout {
+            spacing: Style.spacing-sm;
+            Title {
+                horizontal-stretch: 1;
+                caption: "写し · " + (ClipboardHistory.entries.length == 1 ? @tr("1 entry") : @tr("{} entries", ClipboardHistory.entries.length));
+                title: @tr("Clipboard");
+            }
+            if ClipboardHistory.entries.length > 0: TextButton {
+                horizontal-stretch: 0;
+                y: (parent.height - self.height) / 2;
+                text: @tr("Clear");
+                icon: "trash";
+                danger: true;
+                clicked => { ClipboardHistory.clear(); }
+            }
+            IconButton { icon: "close"; size: 40px; outlined: true; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
         }
-        if ClipboardHistory.entries.length > 0: TextButton {
-            horizontal-stretch: 0;
-            y: (parent.height - self.height) / 2;
-            text: @tr("Clear");
-            icon: "trash";
-            danger: true;
-            clicked => { ClipboardHistory.clear(); }
+        if ClipboardHistory.entries.length == 0: VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+            spacing: Style.spacing-sm;
+            Icon { x: (parent.width - self.width) / 2; name: "clipboard"; width: 32px; height: 32px; color: Style.muted; }
+            Text {
+                text: ClipboardHistory.available ? @tr("Copied text appears here.") : @tr("This compositor does not allow a clipboard history.");
+                color: Style.muted;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
         }
-    }
-    if ClipboardHistory.entries.length == 0: VerticalLayout {
-        padding-top: Style.spacing-lg;
-        padding-bottom: Style.spacing-lg;
-        spacing: Style.spacing-sm;
-        Icon { x: (parent.width - self.width) / 2; name: "clipboard"; width: 32px; height: 32px; color: Style.muted; }
-        Text {
-            text: ClipboardHistory.available ? @tr("Copied text appears here.") : @tr("This compositor does not allow a clipboard history.");
-            color: Style.muted;
-            horizontal-alignment: center;
-            wrap: word-wrap;
-        }
-    }
-    ScrollArea {
-        height: min(ClipboardHistory.entries.length * 70px, 440px);
-        content-height: list.preferred-height;
-        list := VerticalLayout {
-            spacing: 6px;
-            for entry[i] in ClipboardHistory.entries: Entry { entry: entry; current: i == 0; }
+        if ClipboardHistory.entries.length > 0: ScrollArea {
+            vertical-stretch: 1;
+            content-height: list.preferred-height;
+            list := VerticalLayout {
+                spacing: 6px;
+                for entry[i] in ClipboardHistory.entries: Entry { entry: entry; current: i == 0; }
+            }
         }
     }
 }

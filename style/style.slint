@@ -1,9 +1,8 @@
 // LunaDash design tokens on top of SlintLu's Theme (which follows theme.json and the desktop's
 // light / dark preference) and the appearance preferences.
 //
-// Everything looks like a printed form: thin outlines, nearly square corners, monospace with
-// large serif titles, and what is chosen in paper white. The accent is kept for small marks
-// and for what is measured or played.
+// Clean and crisp: dark glass with bright hairline edges, outlined controls, moderately rounded
+// corners, JetBrains Mono throughout and what is chosen filled with the accent.
 
 import { Theme, Compositor, Files, Shell } from "@slintlu";
 import { Prefs } from "../state/prefs.slint";
@@ -12,12 +11,9 @@ import { PanelLayout } from "../state/panel-layout.slint";
 export global Style {
     // Accent choices offered in Settings; `accent-hex` is what LunaDash's compositor stores.
     out property <[color]> accents: [#9ccbfb, #c4b5fd, #f5a9c8, #7dcccf, #a6e3a1, #efcd8c, #f4a77c, #e2e5ed];
-    // A colour picked from `accents` for a bar item (-1: the theme's own), and text on it.
+    // A colour picked from `accents` for a bar item (-1: the theme's own).
     public pure function tint(index: int) -> color {
         index >= 0 && index < root.accents.length ? root.accents[index] : root.chosen
-    }
-    public pure function on-tint(index: int) -> color {
-        index >= 0 && index < root.accents.length ? #1c2028 : root.on-chosen
     }
     out property <[string]> accent-hex: ["#9ccbfb", "#c4b5fd", "#f5a9c8", "#7dcccf", "#a6e3a1", "#efcd8c", "#f4a77c", "#e2e5ed"];
 
@@ -45,10 +41,14 @@ export global Style {
     // On top of the primary colour: dark on light ones, white on dark ones.
     property <bool> accent-light: 0.299 * root.accent.red + 0.587 * root.accent.green + 0.114 * root.accent.blue > 135;
     out property <color> accent-ink: root.accent-light ? root.accent.mix(#000000, 0.28) : #ffffff;
-    // What is chosen or on, in paper white (ink on light surfaces) with a hint of the accent,
-    // and text on it.
-    out property <color> chosen: Theme.text.mix(root.accent, 0.82);
-    out property <color> on-chosen: Theme.background;
+    // Marks in the accent (checks, tracks, focus rings), and text on them.
+    out property <color> chosen: root.accent;
+    out property <color> on-chosen: root.accent-ink;
+    // What is selected or on (tiles, tabs, rows): a tint of the accent inside an accent
+    // outline, with accent text.
+    out property <color> selected: root.accent.with-alpha(Theme.dark ? 0.16 : 0.14);
+    out property <color> on-selected: root.accent;
+    out property <color> selected-edge: root.accent.with-alpha(0.75);
 
     // Surfaces
     out property <float> glass-alpha: Prefs.transparency ? clamp(Prefs.glass-opacity, 50, 100) / 100 : 1.0;
@@ -63,8 +63,10 @@ export global Style {
     out property <color> surface: Theme.surface;
     out property <color> elevated: Theme.surface-alt;
     // Cards, with `line` around them.
-    out property <color> card: Theme.surface.with-alpha(0.28);
-    out property <color> line: Theme.text.with-alpha(0.16);
+    out property <color> card: Theme.surface.with-alpha(0.4);
+    out property <color> line: Theme.text.with-alpha(0.14);
+    // The edge of what floats (drawers, popouts, dialogs, toolbars): brighter than `line`.
+    out property <color> edge: Theme.text.with-alpha(0.24);
     out property <color> hover: Theme.surface-alt.mix(Theme.text, 0.9);
     out property <color> pressed: Theme.surface-alt.mix(Theme.text, 0.84);
     out property <color> scrim: #000000.with-alpha(0.32);
@@ -77,22 +79,23 @@ export global Style {
     out property <color> success: Theme.green;
     out property <color> warning: Theme.yellow;
 
-    // Typography: the font picked in Settings, else the desktop's monospace family. Glyphs the
-    // family lacks (Chinese in a Latin font) come from the system's fallback fonts.
+    // Typography: the font picked in Settings, else JetBrains Mono, medium, and semibold in the
+    // bar. Glyphs the family lacks (Chinese in a Latin font) come from the system's fallback
+    // fonts.
     out property <float> text-scale: clamp(Prefs.text-scale, 80, 140) / 100;
-    out property <string> font: Prefs.font-family != "" ? Theme.font-family : Theme.monospace-font;
+    out property <string> font: Prefs.font-family != "" ? Theme.font-family : "JetBrains Mono";
+    out property <int> font-weight: 500;
+    out property <int> bar-font-weight: 600;
     // Numbers in columns, whatever the font.
     out property <string> font-mono: Theme.monospace-font;
-    // Large titles.
-    out property <string> font-serif: "Noto Serif CJK TC";
     out property <length> font-size: Theme.font-size * root.text-scale;
     out property <length> font-small: (Theme.font-size - 1.5px) * root.text-scale;
     out property <length> font-title: (Theme.font-size + 5px) * root.text-scale;
 
     // Corners: of everything, of windows, drawers and popouts, and of what may be too small
     // for them.
-    out property <length> radius: Prefs.corners == "compact" ? 0px : Prefs.corners == "round" ? 10px : 4px;
-    out property <length> panel-radius: 3 * root.radius;
+    out property <length> radius: Prefs.corners == "compact" ? 0px : Prefs.corners == "round" ? 12px : 6px;
+    out property <length> panel-radius: root.radius + (Prefs.corners == "compact" ? 0px : 4px);
     public pure function corner(most: length) -> length {
         min(most, root.radius)
     }

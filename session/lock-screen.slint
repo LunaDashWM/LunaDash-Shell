@@ -230,6 +230,7 @@ component Dot inherits Rectangle {
 
 export component LockScreen inherits LockWindow {
     default-font-family: Style.font;
+    default-font-weight: Style.font-weight;
     property <bool> locked: Session.locked;
     property <string> message: Session.message;
     property <bool> checking: Session.authenticating;
@@ -432,7 +433,7 @@ export component LockScreen inherits LockWindow {
                         }
                     }
                 }
-                Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: Style.text; font-family: Style.font-serif; font-size: Style.font-title + 4px; font-weight: 700; horizontal-alignment: center; overflow: elide; }
+                Text { text: Session.real-name != "" ? Session.real-name : Session.user; color: Style.text; font-size: Style.font-title + 4px; font-weight: 700; horizontal-alignment: center; overflow: elide; }
             }
             VerticalLayout {
                 spacing: Style.spacing-sm;

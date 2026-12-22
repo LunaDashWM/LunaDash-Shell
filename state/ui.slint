@@ -4,9 +4,9 @@
 import { Shared, Shell, Workspaces } from "@slintlu";
 
 export global UI {
-    // "calendar", "audio", "network", "clipboard", "tray", "desktop-menu" (see DesktopMenu) or "".
+    // "calendar", "audio", "network", "tray", "desktop-menu" (see DesktopMenu) or "".
     out property <string> popup: Shared.get-string("popup", "", Shared.revision);
-    // "launcher", "dashboard", "settings", "wallpapers", "gallery", "power" or "".
+    // "launcher", "dashboard", "settings", "wallpapers", "gallery", "clipboard", "power" or "".
     out property <string> overlay: Shared.get-string("overlay", "", Shared.revision);
     out property <int> dashboard-tab: Shared.get-number("dashboard-tab", 0, Shared.revision);
     out property <string> settings-page: Shared.get-string("settings-page", "quick", Shared.revision);

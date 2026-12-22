@@ -10,6 +10,8 @@ export component Drawer {
     in property <color> color: Style.sheet;
     // While it slides or fades.
     in property <bool> moving;
+    // With its edge and shadow; without, only what is in it shows.
+    in property <bool> framed: true;
     width: root.body-width;
     height: root.body-height;
     // Kept as a picture while it moves, so sliding the card redraws nothing inside. Not at rest:
@@ -17,12 +19,12 @@ export component Drawer {
     // a pixel as something in it turns, and the whole card would shake with it.
     Rectangle {
         cache-rendering-hint: root.moving;
-        background: root.color;
+        background: root.framed ? root.color : transparent;
         border-radius: Style.panel-radius;
-        border-width: 1px;
-        border-color: Style.line;
-        drop-shadow-blur: 22px;
-        drop-shadow-color: Style.shadow;
+        border-width: root.framed ? 1px : 0px;
+        border-color: Style.edge;
+        drop-shadow-blur: root.framed ? 22px : 0px;
+        drop-shadow-color: root.framed ? Style.shadow : transparent;
         drop-shadow-offset-y: 6px;
         @children
     }

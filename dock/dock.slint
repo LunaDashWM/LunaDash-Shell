@@ -8,45 +8,82 @@ import { UI } from "../state/ui.slint";
 import { Icon } from "../components/icon.slint";
 import { Drawer } from "../components/shape.slint";
 
+// An application: its icon grows under the pointer (its neighbours a little), it bounces while it
+// starts, a bar under it marks the focused one and dots count its other windows.
 component DockItem inherits Rectangle {
     in property <length> size: 52px;
     in property <image> icon;
     in property <int> windows;
     in property <bool> focused;
     in property <bool> urgent;
+    // How far it is from the item under the pointer; -1 when the pointer is elsewhere.
+    in property <int> distance: -1;
+    out property <bool> hovered: touch.has-hover;
     callback clicked();
     callback right-clicked();
     width: root.size;
     height: root.size;
     border-radius: Style.radius;
+    background: root.focused ? Style.selected : touch.has-hover ? Style.hover.with-alpha(0.6) : transparent;
     border-width: root.focused ? 1px : 0px;
-    border-color: Style.chosen;
-    background: touch.has-hover ? Style.hover : transparent;
+    border-color: Style.selected-edge;
     animate background { duration: Style.motion-fast; }
+
+    // Grows in when it first appears.
+    property <float> shown: 0;
+    init => { self.shown = 1; }
+    animate shown { duration: Style.motion; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    property <float> scale: touch.pressed ? 0.66 : root.distance == 0 ? 0.92 : root.distance == 1 ? 0.8 : 0.72;
+    animate scale { duration: Style.motion-fast; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    // Bounces after a click starts it, until its first window shows or a few bounces pass.
+    property <int> bounces;
+    property <length> lift: Math.mod(root.bounces, 2) == 1 ? -root.size * 0.16 : 0px;
+    animate lift { duration: 260ms; easing: ease-in-out; }
+    bounce := Timer {
+        interval: 280ms;
+        running: root.bounces > 0;
+        triggered => { root.bounces = root.windows > 0 || root.bounces >= 8 ? 0 : root.bounces + 1; }
+    }
+
+    property <length> icon-size: root.size * root.scale * root.shown;
     Image {
         source: root.icon;
-        width: root.size * (touch.pressed ? 0.65 : touch.has-hover ? 0.8 : 0.73);
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2 - (root.scale - 0.72) * root.size * 0.25 + root.lift;
+        width: root.icon-size;
         height: self.width;
         image-fit: contain;
-        animate width { duration: Style.motion-fast; easing: ease-out; }
     }
-    if root.icon.width == 0: Icon { name: "apps"; width: root.size * 0.54; height: self.width; color: Style.muted; }
-    // Running indicator: one dot per window, up to three.
+    if root.icon.width == 0: Icon {
+        y: (parent.height - self.height) / 2 + root.lift;
+        name: "window";
+        width: root.icon-size * 0.7;
+        height: self.width;
+        color: Style.muted;
+    }
+    // The focused application's bar, else a dot per window, up to three.
     HorizontalLayout {
-        y: parent.height - 6px;
-        height: 4px;
+        y: parent.height - 5px;
+        height: 3px;
         alignment: center;
         spacing: 3px;
         for i in min(root.windows, 3): Rectangle {
-            width: root.focused && i == 0 ? 12px : 4px;
-            height: 4px;
-            border-radius: Style.corner(2px);
+            width: root.focused && i == 0 ? 14px : 4px;
+            height: 3px;
+            border-radius: 1.5px;
             background: root.urgent ? Style.danger : root.focused ? Style.chosen : Style.muted;
-            animate width { duration: Style.motion; }
+            animate width { duration: Style.motion; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
         }
     }
     touch := TouchArea {
-        clicked => { root.clicked(); }
+        mouse-cursor: MouseCursor.pointer;
+        clicked => {
+            if root.windows == 0 {
+                root.bounces = 1;
+            }
+            root.clicked();
+        }
         pointer-event(event) => {
             if event.kind == PointerEventKind.down && event.button == PointerEventButton.right {
                 root.right-clicked();
@@ -63,15 +100,18 @@ export component Dock inherits PanelWindow {
     // ReserveBottom keeps windows clear of it.
     exclusive-mode: ExclusiveMode.ignore;
     margin-bottom: Style.inner-bottom;
-    // The launcher rises from the same edge and takes its place.
-    shown: Prefs.dock && UI.overlay != "launcher";
+    shown: Prefs.dock;
     default-font-family: Style.font;
+    default-font-weight: Style.font-weight;
+    background-blur: Prefs.transparency;
 
     property <length> item-size: Style.dock-item;
     property <length> full-height: Style.dock-height;
     // Auto-hide keeps a thin strip at the edge; reaching it brings the dock back.
     property <bool> hovered;
-    property <bool> revealed: !Prefs.dock-autohide || root.hovered || UI.overlay == "launcher";
+    property <bool> revealed: !Prefs.dock-autohide || root.hovered;
+    // The item under the pointer, which grows with its neighbours; -1 for none.
+    property <int> pointed: -1;
     hide-timer := Timer {
         interval: 600ms;
         running: Prefs.dock-autohide && !hover.has-hover && root.hovered;
@@ -167,27 +207,49 @@ export component Dock inherits PanelWindow {
             y: root.revealed ? 0px : root.full-height + Style.edge-gap;
             body-width: row.preferred-width;
             body-height: root.full-height;
+            color: Style.glass-strong;
             animate y { duration: Style.motion; easing: cubic-bezier(0.05, 0.7, 0.1, 1.0); }
             row := HorizontalLayout {
                 padding: 8px;
-                spacing: 4px;
+                spacing: 6px;
                 if Prefs.dock-launcher: Rectangle {
                     width: root.item-size;
                     height: root.item-size;
                     border-radius: Style.radius;
+                    background: Style.selected.with-alpha(UI.overlay == "launcher" || launcher-touch.has-hover ? 0.28 : 0.14);
                     border-width: 1px;
-                    border-color: Style.line;
-                    background: UI.overlay == "launcher" ? Style.chosen : launcher-touch.has-hover ? Style.hover : transparent;
-                    Icon { name: "apps"; width: root.item-size * 0.46; height: self.width; color: UI.overlay == "launcher" ? Style.on-chosen : Style.text; }
-                    launcher-touch := TouchArea { clicked => { UI.toggle-overlay("launcher"); } }
+                    border-color: Style.selected-edge;
+                    animate background { duration: Style.motion-fast; }
+                    Icon {
+                        name: "apps";
+                        width: root.item-size * (launcher-touch.pressed ? 0.4 : 0.46);
+                        height: self.width;
+                        color: Style.on-selected;
+                        animate width { duration: Style.motion-fast; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+                    }
+                    launcher-touch := TouchArea {
+                        mouse-cursor: MouseCursor.pointer;
+                        clicked => { UI.toggle-overlay("launcher"); }
+                    }
                 }
                 if Prefs.dock-launcher && root.items.length > 0: Rectangle {
-                    width: 1px;
-                    height: root.item-size * 0.5;
-                    background: Style.line;
+                    width: 9px;
+                    Rectangle {
+                        width: 1px;
+                        height: root.item-size * 0.56;
+                        background: Style.line;
+                    }
                 }
-                for item in root.items: DockItem {
+                for item[i] in root.items: DockItem {
                     size: root.item-size;
+                    distance: root.pointed < 0 ? -1 : abs(i - root.pointed);
+                    changed hovered => {
+                        if self.hovered {
+                            root.pointed = i;
+                        } else if root.pointed == i {
+                            root.pointed = -1;
+                        }
+                    }
                     icon: item.app.icon;
                     windows: item.windows.length;
                     focused: item.focused;

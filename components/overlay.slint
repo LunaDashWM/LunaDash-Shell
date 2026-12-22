@@ -1,7 +1,7 @@
 // Full-screen overlays (dashboard, launcher, settings …). With an `edge`, the content is a
 // floating card that slides in from that side of the desktop; without one ("center") it is a
-// card over a dimmed backdrop that rises into place, or with `drop-in` slides down from above
-// the screen and back up when it closes. A click beside it closes it.
+// card over a dimmed backdrop that grows out of the middle of the screen, or with `drop-in`
+// slides down from above the screen and back up when it closes. A click beside it closes it.
 
 import { KeyboardMode, Compositor } from "@slintlu";
 import { Style } from "../style/style.slint";
@@ -19,6 +19,8 @@ export component Overlay inherits Modal {
     in property <bool> dim: root.edge == "center";
     // A centred card comes down from above the screen and goes back up when closed.
     in property <bool> drop-in;
+    // Drawn as a card; without, the content floats on the backdrop.
+    in property <bool> framed: true;
     callback escape();
     // After it opened and took the keyboard: move focus to a field here.
     callback opened();
@@ -59,13 +61,14 @@ export component Overlay inherits Modal {
             }
             reject
         }
-        // Edge cards slide in from their side as they fade in; a centred card rises instead.
+        // Edge cards slide in from their side as they fade in; a centred card grows instead.
         Rectangle {
             x: root.inner-x;
             y: root.inner-y;
             width: root.inner-width;
             height: root.inner-height;
             Drawer {
+                framed: root.framed;
                 color: root.edge == "center" ? Style.glass-strong : Style.sheet;
                 moving: root.drop-in ? root.drop > 0 && root.drop != 1 : root.entrance > 0 && root.entrance < 1;
                 body-width: root.body-width;
@@ -77,7 +80,9 @@ export component Overlay inherits Modal {
                 y: root.edge == "top" ? Style.edge-gap - (1 - root.entrance) * root.travel
                     : root.edge == "bottom" ? parent.height - self.height - Style.edge-gap + (1 - root.entrance) * root.travel
                     : root.drop-in ? (parent.height - self.height) / 2 - (1 - root.drop) * ((parent.height + self.height) / 2 + root.inner-y + 40px)
-                    : (parent.height - self.height) / 2 + (root.edge == "center" ? (1 - root.entrance) * 24px : 0px);
+                    : (parent.height - self.height) / 2;
+                transform-scale: root.edge == "center" && !root.drop-in ? 0.9 + 0.1 * root.entrance : 1;
+                transform-origin: { x: self.width / 2, y: self.height / 2 };
                 // Swallow clicks so they do not reach the backdrop.
                 TouchArea { }
                 @children

@@ -26,6 +26,7 @@ export component Toasts inherits PanelWindow {
     preferred-width: root.body-width + 2 * Style.edge-gap;
     preferred-height: root.body-height + 2 * Style.edge-gap;
     default-font-family: Style.font;
+    default-font-weight: Style.font-weight;
 
     Drawer {
         x: Style.edge-gap;
@@ -65,7 +66,7 @@ export component Toasts inherits PanelWindow {
                     horizontal-stretch: 1;
                     spacing: 2px;
                     HorizontalLayout {
-                        Text { text: "// " + n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; overflow: elide; }
+                        Text { text: n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; overflow: elide; }
                         Text { text: n.time; color: Style.muted; font-size: Style.font-small; }
                     }
                     Text { text: n.summary; color: Style.text; font-weight: 600; wrap: word-wrap; }

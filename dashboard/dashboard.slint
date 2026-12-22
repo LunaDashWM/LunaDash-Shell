@@ -1,8 +1,8 @@
 // The dashboard: an overview (you, the machine, the time, the month, gauges, now playing, quick
-// settings and style profiles); media, performance and notifications with the quick settings
+// settings, the power mode and style profiles); media, performance and notifications with the quick settings
 // beside them.
 
-import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell } from "@slintlu";
+import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, Idle, Theme, Session, Store, Compositor, Shell, PowerProfiles } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -10,6 +10,7 @@ import { UI } from "../state/ui.slint";
 import { Time } from "../state/time.slint";
 import { Overlay } from "../components/overlay.slint";
 import { Icon } from "../components/icon.slint";
+import { PowerModeSwitch } from "../components/power-mode.slint";
 import { Card, QuickToggle, Slider, IconButton, TextButton, IconBox, Reveal, StateLayer } from "../components/controls.slint";
 import { Heading } from "../components/choices.slint";
 import { MonthView } from "../components/calendar.slint";
@@ -32,17 +33,16 @@ component Tab inherits Rectangle {
     preferred-width: 0px;
     height: 40px;
     border-radius: Style.radius;
-    border-width: root.selected ? 0px : 1px;
-    border-color: Style.line;
-    background: root.selected ? Style.chosen : transparent;
+    border-width: 1px;
+    border-color: root.selected ? Style.selected-edge : Style.line;
+    background: root.selected ? Style.selected : transparent;
     animate background { duration: Style.motion-fast; }
-    property <color> ink: root.selected ? Style.on-chosen : Style.text;
+    property <color> ink: root.selected ? Style.on-selected : Style.text;
     StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
     HorizontalLayout {
         padding-left: 14px;
         padding-right: 14px;
         spacing: 8px;
-        if root.selected: Text { text: "//"; color: root.ink.with-alpha(0.6); vertical-alignment: center; }
         Text { horizontal-stretch: 1; text: root.label; color: root.ink; font-weight: root.selected ? 700 : 400; vertical-alignment: center; overflow: elide; }
         Text { text: root.kanji; color: root.ink.with-alpha(0.55); font-size: Style.font-small; vertical-alignment: center; }
     }
@@ -99,7 +99,6 @@ component AvatarCard inherits Card {
             Text {
                 text: Session.real-name != "" ? Session.real-name : Session.user;
                 color: Style.text;
-                font-family: Style.font-serif;
                 font-size: 28px;
                 font-weight: 700;
                 overflow: elide;
@@ -318,6 +317,7 @@ component QuickToggles inherits Rectangle {
 component ControlsColumn inherits VerticalLayout {
     spacing: Style.spacing-sm;
     QuickToggles { columns: 2; }
+    if PowerProfiles.available: PowerModeSwitch { }
     if Audio.available: Slider {
         icon: Audio.output.muted ? "volume-mute" : "volume";
         value: Audio.output.volume;
@@ -360,6 +360,7 @@ component OverviewTab inherits VerticalLayout {
         ProfilesCard { width: 280px; }
     }
     QuickToggles { columns: 6; }
+    if PowerProfiles.available: PowerModeSwitch { }
 }
 
 // The player beside its cover, over a wave of what is playing (it listens only while shown and
@@ -386,7 +387,7 @@ component MediaTab inherits VerticalLayout {
             alignment: center;
             spacing: Style.spacing-sm;
             Text { text: Media.player.identity; color: Style.accent; font-size: Style.font-small; }
-            Text { text: Media.player.title; color: Style.text; font-family: Style.font-serif; font-size: 30px; font-weight: 700; wrap: word-wrap; }
+            Text { text: Media.player.title; color: Style.text; font-size: 30px; font-weight: 700; wrap: word-wrap; }
             Text { text: Media.player.artist + (Media.player.album != "" ? " — " + Media.player.album : ""); color: Style.muted; wrap: word-wrap; }
             if Media.player.length > 0: VerticalLayout {
                 spacing: 4px;
@@ -713,7 +714,7 @@ component NotificationsTab inherits VerticalLayout {
                         horizontal-stretch: 1;
                         spacing: 2px;
                         HorizontalLayout {
-                            Text { text: "// " + n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; }
+                            Text { text: n.app-name; color: Style.accent; font-size: Style.font-small; horizontal-stretch: 1; }
                             Text { text: n.time; color: Style.muted; font-size: Style.font-small; }
                         }
                         Text { text: n.summary; color: Style.text; font-weight: 600; wrap: word-wrap; }

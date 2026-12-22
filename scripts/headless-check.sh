@@ -66,7 +66,7 @@ msg() { "$slintlu" msg "$@" >/dev/null || fail "IPC failed: $*"; }
 step startup
 [[ $("$slintlu" msg call Shared.get-string overlay "" 0) == welcome ]] || fail "the welcome card did not open"
 msg call Store.set-bool welcome-done true
-for overlay in dashboard launcher settings gallery power ""; do
+for overlay in dashboard launcher settings gallery clipboard power ""; do
     msg call Shared.set-string overlay "$overlay"
     step "overlay-${overlay:-none}"
 done
@@ -76,7 +76,7 @@ for tab in 1 2 3; do
     step "dashboard-tab-$tab"
 done
 msg call Shared.set-string overlay ""
-for popup in calendar audio network clipboard ""; do
+for popup in calendar audio network ""; do
     msg call Shared.set-string popup "$popup"
     step "popup-${popup:-none}"
 done

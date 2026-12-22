@@ -18,15 +18,15 @@ export component Segmented inherits Rectangle {
         for label[i] in root.labels: button := Rectangle {
             property <bool> on: i == root.selected;
             border-radius: Style.radius;
-            background: self.on ? Style.chosen : transparent;
-            border-width: self.on ? 0px : 1px;
-            border-color: Style.line;
+            background: self.on ? Style.selected : transparent;
+            border-width: 1px;
+            border-color: self.on ? Style.selected-edge : Style.line;
             animate background { duration: Style.motion-fast; }
             // All equally wide, whatever they say.
             min-width: 0px;
             preferred-width: 0px;
             horizontal-stretch: 1;
-            StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: button.on ? Style.on-chosen : Style.text; }
+            StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: button.on ? Style.on-selected : Style.text; }
             HorizontalLayout {
                 padding-left: 8px;
                 padding-right: 8px;
@@ -37,11 +37,11 @@ export component Segmented inherits Rectangle {
                     name: root.icons.length > 0 ? root.icons[i] : "check";
                     width: 16px;
                     height: 16px;
-                    color: button.on ? Style.on-chosen : Style.text;
+                    color: button.on ? Style.on-selected : Style.text;
                 }
                 if label != "": Text {
                     text: label;
-                    color: button.on ? Style.on-chosen : Style.text;
+                    color: button.on ? Style.on-selected : Style.text;
                     font-size: Style.font-small;
                     font-weight: button.on ? 600 : 500;
                     vertical-alignment: center;
@@ -69,11 +69,11 @@ export component ChoiceTile inherits Rectangle {
     min-height: 52px;
     horizontal-stretch: 1;
     border-radius: Style.radius;
-    background: root.selected ? Style.chosen : transparent;
-    border-width: root.selected ? 0px : 1px;
-    border-color: Style.line;
+    background: root.selected ? Style.selected : transparent;
+    border-width: 1px;
+    border-color: root.selected ? Style.selected-edge : Style.line;
     animate background { duration: Style.motion-fast; }
-    property <color> ink: root.selected ? Style.on-chosen : Style.text;
+    property <color> ink: root.selected ? Style.on-selected : Style.text;
     StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
     Icon {
         x: root.beside ? 13px : (parent.width - self.width) / 2;
@@ -120,11 +120,14 @@ export component ColourDot inherits Rectangle {
     }
 }
 
-// A section's name, with a line after it.
+// A section's name after an accent mark, with a line after it.
 export component Heading inherits HorizontalLayout {
     in property <string> title;
     spacing: 10px;
-    Text { text: "//"; color: Style.accent; font-weight: 700; vertical-alignment: center; }
+    Rectangle {
+        width: 3px;
+        Rectangle { width: 3px; height: 14px; border-radius: 1.5px; background: Style.accent; }
+    }
     Text {
         text: root.title;
         color: Style.text;
@@ -153,14 +156,14 @@ export component Wave inherits Rectangle {
     }
 }
 
-// What a window is: a small line over its name in large serif letters, and a wave under it.
+// What a window is: a small line over its name in large bold letters, and a wave under it.
 export component Title inherits VerticalLayout {
     in property <string> caption;
     in property <string> title;
     in property <length> size: 28px;
     spacing: 2px;
     Text { text: root.caption; color: Style.muted; font-size: Style.font-small - 1px; letter-spacing: 2px; overflow: elide; }
-    Text { text: root.title; color: Style.text; font-family: Style.font-serif; font-size: root.size; font-weight: 700; overflow: elide; }
+    Text { text: root.title; color: Style.text; font-size: root.size; font-weight: 700; overflow: elide; }
     HorizontalLayout { padding-top: 6px; alignment: start; Wave { width: min(160px, root.size * 4); clip: true; } }
 }
 

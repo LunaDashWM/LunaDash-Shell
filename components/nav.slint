@@ -31,7 +31,9 @@ export component NavHighlight inherits Rectangle {
     x: 0px;
     height: 34px;
     border-radius: Style.radius;
-    background: Style.chosen;
+    background: Style.selected;
+    border-width: 1px;
+    border-color: Style.selected-edge;
     animate opacity { duration: Style.motion-fast; }
     animate y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
 }
@@ -44,13 +46,12 @@ export component NavItem inherits Rectangle {
     in property <bool> selected;
     callback clicked();
     height: 34px;
-    property <color> ink: root.selected ? Style.on-chosen : Style.text;
+    property <color> ink: root.selected ? Style.on-selected : Style.text;
     StateLayer { border-radius: Style.radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.ink; }
     HorizontalLayout {
         padding-left: 12px;
         padding-right: 12px;
         spacing: 8px;
-        if root.selected: Text { text: "//"; color: root.ink.with-alpha(0.6); vertical-alignment: center; }
         Text {
             horizontal-stretch: 1;
             text: root.label;

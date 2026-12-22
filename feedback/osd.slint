@@ -18,6 +18,7 @@ export component Osd inherits PanelWindow {
     preferred-height: 220px + 2 * Style.edge-gap;
     shown: root.visible-now && UI.on-active-screen;
     default-font-family: Style.font;
+    default-font-weight: Style.font-weight;
 
     property <bool> visible-now;
     // Startup values arrive as changes too: ignore them for a moment.

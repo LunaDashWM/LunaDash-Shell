@@ -25,6 +25,7 @@ export component PanelPopup inherits PanelWindow {
     margin-right: Style.bar-edge == "right" ? Style.bar-width : 0px;
     shown: UI.popup == root.name && UI.on-active-screen;
     default-font-family: Style.font;
+    default-font-weight: Style.font-weight;
 
     // Set by each popout; the band is as wide as the screen beside a top or bottom bar.
     property <length> body-width: root.preferred-width;

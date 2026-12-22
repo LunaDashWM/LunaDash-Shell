@@ -82,7 +82,7 @@ component AccountPage inherits Page {
             horizontal-stretch: 1;
             spacing: 6px;
             Text { text: "@" + Session.user + " · " + System.hostname; color: Style.text; font-size: Style.font-size + 2px; overflow: elide; }
-            Text { text: "by-" + Author.name; color: Style.muted; font-family: Style.font-serif; font-italic: true; font-size: Style.font-title; overflow: elide; }
+            Text { text: "by-" + Author.name; color: Style.muted; font-italic: true; font-size: Style.font-title; overflow: elide; }
             if Session.avatar-error != "": Text {
                 text: Session.avatar-error;
                 color: Style.danger;
@@ -698,17 +698,17 @@ component MarkTile inherits Rectangle {
     in property <bool> selected;
     callback clicked();
     border-radius: Style.radius;
-    background: root.selected ? Style.chosen : transparent;
-    border-width: root.selected ? 0px : 1px;
-    border-color: Style.line;
+    background: root.selected ? Style.selected : transparent;
+    border-width: 1px;
+    border-color: root.selected ? Style.selected-edge : Style.line;
     animate background { duration: Style.motion-fast; }
-    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.on-chosen : Style.text; }
+    StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover; pressed: touch.pressed; ink: root.selected ? Style.on-selected : Style.text; }
     Image {
         width: 26px;
         height: 26px;
         source: root.mark;
         image-fit: contain;
-        colorize: root.selected ? Style.on-chosen : Style.text;
+        colorize: root.selected ? Style.on-selected : Style.text;
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -1662,7 +1662,7 @@ component AboutPage inherits Page {
                 alignment: center;
                 horizontal-stretch: 1;
                 spacing: 2px;
-                Text { text: "LunaDash"; color: Style.text; font-family: Style.font-serif; font-size: 30px; font-weight: 700; }
+                Text { text: "LunaDash"; color: Style.text; font-size: 30px; font-weight: 700; }
                 Text { text: @tr("Desktop shell written in Slint, running on SlintLu {}", Shell.version); color: Style.muted; wrap: word-wrap; }
                 HorizontalLayout {
                     padding-top: Style.spacing-sm;
