@@ -1,0 +1,55 @@
+// The song's lyrics (SlintLu's Lyrics): timed ones as the line sung at `position`, large in the
+// accent, with two before and two after it fading away; untimed ones as a list to scroll.
+
+import { Lyrics } from "@slintlu";
+import { Style } from "../style/style.slint";
+import { ScrollArea } from "scroll.slint";
+
+// The line at `index`, `current` being the one sung. "♪" stands for a pause, and for the
+// wait before the first line.
+component LyricRow inherits Text {
+    in property <int> index;
+    in property <int> current;
+    property <int> distance: abs(root.index - root.current);
+    property <bool> known: root.index >= 0 && root.index < Lyrics.lines.length;
+    text: root.known ? (Lyrics.lines[root.index].text != "" ? Lyrics.lines[root.index].text : "♪") : root.distance == 0 ? "♪" : "";
+    color: root.distance == 0 ? Style.accent : Style.muted;
+    opacity: root.distance == 0 ? 1 : root.distance == 1 ? 0.8 : 0.4;
+    font-size: root.distance == 0 ? Style.font-title : root.distance == 1 ? Style.font-size : Style.font-small;
+    font-weight: root.distance == 0 ? 700 : 400;
+    horizontal-alignment: center;
+    wrap: word-wrap;
+}
+
+export component LyricsView inherits Rectangle {
+    // Seconds into the song.
+    in property <float> position;
+    property <int> current: Lyrics.line-at(root.position, Lyrics.revision);
+    clip: true;
+
+    if Lyrics.synced: VerticalLayout {
+        width: parent.width;
+        height: self.preferred-height;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        spacing: 6px;
+        for offset in 5: LyricRow { index: root.current + offset - 2; current: root.current; }
+    }
+    if !Lyrics.synced: VerticalLayout {
+        spacing: 6px;
+        Text { text: @tr("These lyrics are not timed"); color: Style.muted; font-size: Style.font-small; horizontal-alignment: center; }
+        ScrollArea {
+            vertical-stretch: 1;
+            content-height: rows.preferred-height;
+            rows := VerticalLayout {
+                width: root.width;
+                spacing: 4px;
+                for line in Lyrics.lines: Text {
+                    text: line.text;
+                    color: Style.text;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

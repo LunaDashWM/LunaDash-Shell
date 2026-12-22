@@ -1,8 +1,8 @@
 // The dashboard: an overview (you, the machine, the time, the month, gauges, now playing, quick
-// settings, the power mode and style profiles); media, performance and notifications with the quick settings
-// beside them.
+// settings, the power mode and style profiles); media across the whole width; performance and
+// notifications with the quick settings beside them.
 
-import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, MediaPlayerInfo, Idle, Theme, Session, Store, Compositor, Shell, PowerProfiles } from "@slintlu";
+import { Clock, System, Network, Audio, Brightness, Bluetooth, Notifications, Media, MediaPlayerInfo, Lyrics, Idle, Theme, Session, Store, Compositor, Shell, PowerProfiles } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
@@ -19,6 +19,7 @@ import { Ring } from "../components/ring.slint";
 import { Arc } from "../components/arc.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
+import { LyricsView } from "../components/lyrics.slint";
 import { CoverRing } from "../components/cover-ring.slint";
 import { Spinner } from "../components/spinner.slint";
 import { SystemBadge } from "../components/system-badge.slint";
@@ -429,7 +430,31 @@ component MediaTab inherits Rectangle {
     // Cirno and the chooser keep to this much of the right.
     property <length> side: 190px;
     property <length> chooser-height: 32px;
+    // The lyrics take the wave's place once they are found.
+    property <bool> lyrics-wanted: Prefs.media-lyrics;
+    property <bool> lyrics-shown: root.lyrics-wanted && Lyrics.state == "found";
+    // Players report the position once a second; between reports it moves on here.
+    property <float> reported: root.player.position;
+    property <float> heard: root.player.position;
+    property <string> track: root.player.title + "\n" + root.player.artist + "\n" + root.player.album + "\n" + Math.round(root.player.length);
     clip: true;
+
+    // Asks for the lyrics of what is shown, only while the tab is on screen.
+    function find-lyrics() {
+        if root.shown && root.lyrics-wanted {
+            Lyrics.find(root.player.title, root.player.artist, root.player.album, root.player.length);
+        }
+    }
+    init => { root.find-lyrics(); }
+    changed shown => { root.find-lyrics(); }
+    changed track => { root.find-lyrics(); }
+    changed lyrics-wanted => { root.find-lyrics(); }
+    changed reported => { root.heard = root.reported; }
+    Timer {
+        interval: 100ms;
+        running: root.shown && root.lyrics-shown && Lyrics.synced && root.player.playing;
+        triggered => { root.heard += 0.1; }
+    }
 
     pure function clock(seconds: float) -> string {
         Math.floor(seconds / 60) + ":" + (Math.mod(Math.floor(seconds), 60) < 10 ? "0" : "") + Math.mod(Math.floor(seconds), 60)
@@ -476,17 +501,34 @@ component MediaTab inherits Rectangle {
                 if root.player.artist != "": Text { text: root.player.artist; color: Style.muted; horizontal-alignment: center; overflow: elide; }
                 if root.player.album != "": Text { text: root.player.album; color: Style.accent; font-size: Style.font-small; horizontal-alignment: center; overflow: elide; }
             }
-            Visualizer {
+            if root.lyrics-shown: LyricsView {
+                height: 176px;
+                position: root.heard;
+            }
+            if !root.lyrics-shown: Visualizer {
                 height: 72px;
                 owner: "dashboard@" + Shell.screen.name;
                 active: root.shown && root.player.playing;
             }
             HorizontalLayout {
-                alignment: center;
                 spacing: Style.spacing-lg;
+                // As wide as the lyrics toggle's side, so the buttons stay centred.
+                Rectangle { horizontal-stretch: 1; }
                 IconButton { icon: "previous"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.command(root.player.bus-name, "previous"); } }
                 IconButton { icon: root.player.playing ? "pause" : "play"; size: 52px; width: 76px; icon-size: 24px; active: true; clicked => { Media.command(root.player.bus-name, "play-pause"); } }
                 IconButton { icon: "next"; size: 44px; icon-size: 20px; outlined: true; clicked => { Media.command(root.player.bus-name, "next"); } }
+                HorizontalLayout {
+                    horizontal-stretch: 1;
+                    alignment: end;
+                    IconButton {
+                        icon: "text";
+                        size: 44px;
+                        icon-size: 20px;
+                        outlined: true;
+                        active: Prefs.media-lyrics;
+                        clicked => { Store.set-bool("media-lyrics", !Prefs.media-lyrics); }
+                    }
+                }
             }
             if root.player.length > 0: VerticalLayout {
                 spacing: 6px;
@@ -902,14 +944,15 @@ export component Dashboard inherits Overlay {
             IconButton { icon: "close"; size: 40px; outlined: true; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
         }
         if UI.dashboard-tab == 0: Reveal { vertical-stretch: 1; OverviewTab { } }
-        // The other tabs keep the quick settings beside them.
+        // Performance and notifications keep the quick settings beside them; media has the
+        // whole width.
         if UI.dashboard-tab != 0: HorizontalLayout {
             vertical-stretch: 1;
             spacing: Style.spacing-lg;
             if UI.dashboard-tab == 1: Reveal { horizontal-stretch: 3; MediaTab { shown: UI.overlay == "dashboard" && UI.on-active-screen; } }
             if UI.dashboard-tab == 2: Reveal { horizontal-stretch: 3; PerformanceTab { order <=> root.process-order; } }
             if UI.dashboard-tab == 3: Reveal { horizontal-stretch: 3; NotificationsTab { } }
-            ControlsColumn { width: 300px; }
+            if UI.dashboard-tab != 1: ControlsColumn { width: 300px; }
         }
     }
 }

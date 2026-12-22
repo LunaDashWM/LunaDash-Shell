@@ -102,6 +102,10 @@ export global Prefs {
     // "top-right", "top-center" or "bottom-right".
     out property <string> toast-position: Store.get-string("toast-position", "top-right", Store.revision);
 
+    // Dashboard
+    // The Media tab shows the song's lyrics (looked up at lrclib.net) instead of the wave.
+    out property <bool> media-lyrics: Store.get-bool("media-lyrics", true, Store.revision);
+
     // Launcher
     // "comfortable" or "compact".
     out property <string> launcher-density: Store.get-string("launcher-density", "comfortable", Store.revision);

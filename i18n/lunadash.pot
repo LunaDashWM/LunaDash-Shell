@@ -50,11 +50,15 @@ msgstr ""
 msgid "A colour of its own."
 msgstr ""
 
+#: components/lyrics.slint:39
+msgid "These lyrics are not timed"
+msgstr ""
+
 #: components/power-mode.slint:12
 msgid "Power saver"
 msgstr ""
 
-#: components/power-mode.slint:12 dashboard/dashboard.slint:893
+#: components/power-mode.slint:12 dashboard/dashboard.slint:935
 msgid "Performance"
 msgstr ""
 
@@ -67,194 +71,194 @@ msgstr ""
 msgid "Kernel {}"
 msgstr ""
 
-#: dashboard/dashboard.slint:97 widgets/widgets.slint:148
+#: dashboard/dashboard.slint:98 widgets/widgets.slint:148
 msgid "Good night"
 msgstr ""
 
-#: dashboard/dashboard.slint:97 widgets/widgets.slint:148
+#: dashboard/dashboard.slint:98 widgets/widgets.slint:148
 msgid "Good morning"
 msgstr ""
 
-#: dashboard/dashboard.slint:98 widgets/widgets.slint:149
+#: dashboard/dashboard.slint:99 widgets/widgets.slint:149
 msgid "Good afternoon"
 msgstr ""
 
-#: dashboard/dashboard.slint:98 widgets/widgets.slint:149
+#: dashboard/dashboard.slint:99 widgets/widgets.slint:149
 msgid "Good evening"
 msgstr ""
 
-#: dashboard/dashboard.slint:117 settings/settings.slint:1657
+#: dashboard/dashboard.slint:118 settings/settings.slint:1657
 #, c-format
 msgid "Up {}"
 msgstr ""
 
-#: dashboard/dashboard.slint:235 settings/settings.slint:1806
+#: dashboard/dashboard.slint:236 settings/settings.slint:1806
 msgid "Style profiles"
 msgstr ""
 
-#: dashboard/dashboard.slint:237
+#: dashboard/dashboard.slint:238
 #, c-format
 msgid "{} saved"
 msgstr ""
 
-#: dashboard/dashboard.slint:249
+#: dashboard/dashboard.slint:250
 msgid "No profiles yet"
 msgstr ""
 
-#: dashboard/dashboard.slint:251
+#: dashboard/dashboard.slint:252
 msgid "Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr ""
 
-#: dashboard/dashboard.slint:276 panel/network-popup.slint:72
+#: dashboard/dashboard.slint:277 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr ""
 
-#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:74
+#: dashboard/dashboard.slint:278 dashboard/dashboard.slint:280 panel/network-popup.slint:74
 msgid "On"
 msgstr ""
 
-#: dashboard/dashboard.slint:277 dashboard/dashboard.slint:279 panel/network-popup.slint:73
+#: dashboard/dashboard.slint:278 dashboard/dashboard.slint:280 panel/network-popup.slint:73
 msgid "Off"
 msgstr ""
 
-#: dashboard/dashboard.slint:279 panel/network-popup.slint:136 panel/network-popup.slint:139
+#: dashboard/dashboard.slint:280 panel/network-popup.slint:136 panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr ""
 
-#: dashboard/dashboard.slint:281 dashboard/dashboard.slint:820 settings/settings.slint:1506
+#: dashboard/dashboard.slint:282 dashboard/dashboard.slint:862 settings/settings.slint:1506
 msgid "Do not disturb"
 msgstr ""
 
-#: dashboard/dashboard.slint:283
+#: dashboard/dashboard.slint:284
 msgid "Keep awake"
 msgstr ""
 
-#: dashboard/dashboard.slint:284 settings/settings.slint:267 settings/settings.slint:361
+#: dashboard/dashboard.slint:285 settings/settings.slint:267 settings/settings.slint:361
 msgid "Dark"
 msgstr ""
 
-#: dashboard/dashboard.slint:284 settings/settings.slint:266 settings/settings.slint:361
+#: dashboard/dashboard.slint:285 settings/settings.slint:266 settings/settings.slint:361
 msgid "Light"
 msgstr ""
 
-#: dashboard/dashboard.slint:284 settings/settings.slint:1808
+#: dashboard/dashboard.slint:285 settings/settings.slint:1808
 msgid "Appearance"
 msgstr ""
 
-#: dashboard/dashboard.slint:286 settings/settings.slint:1809
+#: dashboard/dashboard.slint:287 settings/settings.slint:1809
 msgid "Wallpaper"
 msgstr ""
 
-#: dashboard/dashboard.slint:322 launcher/launcher.slint:116 session/lock-screen.slint:164
+#: dashboard/dashboard.slint:323 launcher/launcher.slint:116 session/lock-screen.slint:164
 msgid "System"
 msgstr ""
 
-#: dashboard/dashboard.slint:323
+#: dashboard/dashboard.slint:324
 msgid "Kernel"
 msgstr ""
 
-#: dashboard/dashboard.slint:324 settings/settings.slint:1743
+#: dashboard/dashboard.slint:325 settings/settings.slint:1743
 msgid "Desktop"
 msgstr ""
 
-#: dashboard/dashboard.slint:325 settings/settings.slint:1744
+#: dashboard/dashboard.slint:326 settings/settings.slint:1744
 msgid "Shell"
 msgstr ""
 
-#: dashboard/dashboard.slint:326
+#: dashboard/dashboard.slint:327
 msgid "Renderer"
 msgstr ""
 
-#: dashboard/dashboard.slint:327
+#: dashboard/dashboard.slint:328
 msgid "Packages"
 msgstr ""
 
-#: dashboard/dashboard.slint:328
+#: dashboard/dashboard.slint:329
 msgid "Uptime"
 msgstr ""
 
-#: dashboard/dashboard.slint:329
+#: dashboard/dashboard.slint:330
 msgid "Host"
 msgstr ""
 
-#: dashboard/dashboard.slint:453
+#: dashboard/dashboard.slint:478
 msgid "Nothing is playing"
 msgstr ""
 
-#: dashboard/dashboard.slint:534
+#: dashboard/dashboard.slint:576
 msgid "Follow what plays"
 msgstr ""
 
-#: dashboard/dashboard.slint:576
+#: dashboard/dashboard.slint:618
 msgid "Temp"
 msgstr ""
 
-#: dashboard/dashboard.slint:592
+#: dashboard/dashboard.slint:634
 msgid "Usage"
 msgstr ""
 
-#: dashboard/dashboard.slint:655 panel/network-popup.slint:61 panel/network-popup.slint:62
+#: dashboard/dashboard.slint:697 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr ""
 
-#: dashboard/dashboard.slint:658
+#: dashboard/dashboard.slint:700
 msgid "Download"
 msgstr ""
 
-#: dashboard/dashboard.slint:659
+#: dashboard/dashboard.slint:701
 msgid "Upload"
 msgstr ""
 
-#: dashboard/dashboard.slint:660
+#: dashboard/dashboard.slint:702
 msgid "Busiest"
 msgstr ""
 
-#: dashboard/dashboard.slint:731 session/lock-screen.slint:172 settings/settings.slint:1709
+#: dashboard/dashboard.slint:773 session/lock-screen.slint:172 settings/settings.slint:1709
 msgid "Memory"
 msgstr ""
 
-#: dashboard/dashboard.slint:732 settings/settings.slint:1716
+#: dashboard/dashboard.slint:774 settings/settings.slint:1716
 msgid "Storage"
 msgstr ""
 
-#: dashboard/dashboard.slint:748
+#: dashboard/dashboard.slint:790
 msgid "USER"
 msgstr ""
 
-#: dashboard/dashboard.slint:765 settings/settings.slint:711
+#: dashboard/dashboard.slint:807 settings/settings.slint:711
 msgid "Command"
 msgstr ""
 
-#: dashboard/dashboard.slint:816 session/lock-screen.slint:192
+#: dashboard/dashboard.slint:858 session/lock-screen.slint:192
 #, c-format
 msgid "{} notifications"
 msgstr ""
 
-#: dashboard/dashboard.slint:820
+#: dashboard/dashboard.slint:862
 msgid "Do not disturb is on"
 msgstr ""
 
-#: dashboard/dashboard.slint:823
+#: dashboard/dashboard.slint:865
 msgid "Clear all"
 msgstr ""
 
-#: dashboard/dashboard.slint:825
+#: dashboard/dashboard.slint:867
 msgid "Another notification daemon is running; LunaDash shows no history."
 msgstr ""
 
-#: dashboard/dashboard.slint:831 session/lock-screen.slint:199
+#: dashboard/dashboard.slint:873 session/lock-screen.slint:199
 msgid "You're all caught up"
 msgstr ""
 
-#: dashboard/dashboard.slint:891 welcome/welcome.slint:116
+#: dashboard/dashboard.slint:933 welcome/welcome.slint:116
 msgid "Dashboard"
 msgstr ""
 
-#: dashboard/dashboard.slint:892 state/panel-layout.slint:91
+#: dashboard/dashboard.slint:934 state/panel-layout.slint:91
 msgid "Media"
 msgstr ""
 
-#: dashboard/dashboard.slint:894 settings/settings.slint:1821
+#: dashboard/dashboard.slint:936 settings/settings.slint:1821
 msgid "Notifications"
 msgstr ""
 
