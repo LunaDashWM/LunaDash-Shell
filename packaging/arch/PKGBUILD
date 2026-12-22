@@ -1,0 +1,56 @@
+# The shell from this checkout and SlintLu as its main is now, as two packages:
+#   cd packaging/arch && makepkg -si
+# LunaDash's install.sh builds them for a full desktop. The AUR packages are in
+# packaging/aur.
+pkgbase=lunadash-shell
+pkgname=('lunadash-shell' 'slintlu')
+pkgver=0
+pkgrel=1
+pkgdesc='LunaDash session shell and its runtime, SlintLu'
+arch=('x86_64' 'aarch64')
+url='https://github.com/LunaDashWM/LunaDash-Shell'
+license=('GPL-3.0-only')
+makedepends=('cargo' 'git' 'bash')
+source=('slintlu::git+https://github.com/LunaDashWM/SlintLu.git#branch=main')
+sha256sums=('SKIP')
+
+# This checkout, two levels up.
+_shell=$(cd -- "$startdir/../.." && pwd)
+
+pkgver() {
+  printf '0.%s.g%s' "$(git -C "$_shell" log -1 --format=%cd --date=format:%Y%m%d.%H%M%S)" \
+    "$(git -C "$_shell" rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  cd slintlu
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+}
+
+build() {
+  cd slintlu
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release --bin slintlu
+}
+
+package_lunadash-shell() {
+  pkgdesc='LunaDash session shell (panel, dock, launcher, dashboard) written in Slint and run by SlintLu'
+  arch=('any')
+  depends=('slintlu' 'sh' 'python')
+  bash "$_shell/install.sh" --prefix /usr --destdir "$pkgdir" --no-check
+  install -Dm644 "$_shell/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
+
+package_slintlu() {
+  pkgdesc='Run Wayland desktop shells (bars, docks, launchers, overlays) written in the Slint language'
+  depends=('gcc-libs' 'glibc' 'wayland' 'libxkbcommon' 'fontconfig' 'libglvnd')
+  optdepends=('vulkan-icd-loader: Vulkan renderer'
+              'vulkan-driver: Vulkan renderer')
+  cd slintlu
+  install -Dm755 target/release/slintlu "$pkgdir/usr/bin/slintlu"
+  sed 's|^ExecStart=.*|ExecStart=/usr/bin/slintlu|' dist/slintlu.service |
+    install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/slintlu.service"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

@@ -1,0 +1,4 @@
+# makepkg works here: only the recipe is tracked.
+*
+!PKGBUILD
+!.gitignore

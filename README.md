@@ -89,9 +89,31 @@ without cloning:
 curl -fsSL https://raw.githubusercontent.com/LunaDashWM/LunaDash-Shell/main/install.sh | bash -s -- --install-slintlu
 ```
 
+The installer also puts `lunadash-app-theme` next to the launcher. With Settings → Appearance →
+Application colours on, the shell runs it whenever its colours change, so GTK applications and
+Kitty use them too; with it off, it only passes on light or dark.
+
+### Arch packages
+
+`packaging/arch` builds two packages, `lunadash-shell` from this checkout and `slintlu` from
+SlintLu's current main (`cd packaging/arch && makepkg -si`). LunaDash's `install.sh` builds them
+for a full desktop. The AUR packages are in `packaging/aur`; `.github/workflows/release-aur.yml`
+publishes them when a release is published here.
+
+### Everyday applications
+
+```sh
+./install.sh --apps
+```
+
+On Arch, a list of everyday applications to pick from: utilities, fonts, an input method,
+browsers, editors, media and office tools, Kitty, Fish and more. Official packages are installed
+with pacman, AUR ones with yay (built first, after showing its recipe, when missing). Nothing is
+upgraded.
+
 ### Terminal starters
 
-`terminal/` holds starter settings for Kitty, Fish, Starship and Fastfetch that match the
+`extras/terminal/` holds starter settings for Kitty, Fish, Starship and Fastfetch that match the
 shell's look. Copy them with:
 
 ```sh

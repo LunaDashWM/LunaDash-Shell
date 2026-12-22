@@ -15,14 +15,16 @@ dry_run=false
 install_slintlu=false
 check=auto
 terminal_config=false
+apps=false
 
 usage() {
     cat <<'EOF'
 Usage: ./install.sh [--prefix DIR] [--destdir DIR] [--install-slintlu] [--no-check] [--dry-run]
        ./install.sh --terminal-config [--dry-run]
+       ./install.sh --apps [--dry-run]
 
-Install this LunaDash Shell revision to PREFIX/share/lunadash/shell and a
-`lunadash-shell` launcher to PREFIX/bin.
+Install this LunaDash Shell revision to PREFIX/share/lunadash/shell, and the
+`lunadash-shell` launcher and `lunadash-app-theme` to PREFIX/bin.
 By default, files go to ~/.local/share/lunadash/shell (or
 XDG_DATA_HOME/lunadash/shell when XDG_DATA_HOME is set) and ~/.local/bin.
 For a system install, use: sudo ./install.sh --prefix /usr
@@ -32,8 +34,11 @@ The shell runs on SlintLu (https://github.com/LunaDashWM/SlintLu).
   --no-check         do not compile the shell with `slintlu check` first
 
   --terminal-config  only copy the Kitty, Fish, Starship and Fastfetch starters
-                     from terminal/ into your config directory. An app whose
+                     from extras/terminal/ into your config directory. An app whose
                      settings already exist is left alone.
+  --apps             only pick everyday applications (browsers, editors, media,
+                     fonts, input method, Kitty, Fish, ...) to install on Arch
+                     with pacman, or yay for the AUR. Nothing is upgraded.
 
 When run from a downloaded installer without the source tree, the script
 fetches the current main branch first. It requires git and Bash.
@@ -47,6 +52,7 @@ while (($#)); do
         --install-slintlu) install_slintlu=true ;;
         --no-check) check=false ;;
         --terminal-config) terminal_config=true ;;
+        --apps) apps=true ;;
         --dry-run) dry_run=true ;;
         --help|-h) usage; exit 0 ;;
         *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
@@ -65,6 +71,7 @@ if [[ -z $script_dir || ! -f $script_dir/shell.slint ]]; then
     $install_slintlu && args+=(--install-slintlu)
     [[ $check == false ]] && args+=(--no-check)
     $terminal_config && args+=(--terminal-config)
+    $apps && args+=(--apps)
     $dry_run && args+=(--dry-run)
     "$checkout/install.sh" "${args[@]}"
     exit $?
@@ -95,7 +102,7 @@ copy_terminal_config() {
             if $dry_run; then
                 printf 'Would copy %s\n' "$config/$file"
             else
-                install -D -m 0600 -- "$script_dir/terminal/$file" "$config/$file"
+                install -D -m 0600 -- "$script_dir/extras/terminal/$file" "$config/$file"
                 printf 'Copied %s\n' "$config/$file"
             fi
         done
@@ -105,6 +112,10 @@ copy_terminal_config() {
 if $terminal_config; then
     copy_terminal_config
     exit 0
+fi
+if $apps; then
+    if $dry_run; then exec bash "$script_dir/extras/apps.sh" --dry-run; fi
+    exec bash "$script_dir/extras/apps.sh"
 fi
 
 if $prefix_set; then
@@ -119,6 +130,7 @@ fi
 shell_directory=${data_directory%/}/lunadash/shell
 destination=${destdir%/}$shell_directory
 launcher=${destdir%/}${bin_directory%/}/lunadash-shell
+app_theme=${destdir%/}${bin_directory%/}/lunadash-app-theme
 [[ $destination == /* ]] || { echo 'DESTDIR and PREFIX must form an absolute path.' >&2; exit 2; }
 
 # SlintLu: use the one on PATH, or build it when asked to.
@@ -136,6 +148,7 @@ fi
 if $dry_run; then
     printf 'Would install LunaDash Shell from %s to %s\n' "$script_dir" "$destination"
     printf 'Would install the launcher to %s\n' "$launcher"
+    printf 'Would install %s\n' "$app_theme"
     printf 'SlintLu: %s\n' "${slintlu:-not found}"
     exit 0
 fi
@@ -152,7 +165,7 @@ trap cleanup EXIT
 while IFS= read -r -d '' file; do
     relative=${file#"$script_dir"/}
     case "$relative" in
-        .git/*|.github/*|scripts/*|terminal/*|tests/*)
+        .git/*|.github/*|bin/*|extras/*|packaging/*|scripts/*|tests/*)
             continue
             ;;
         *.slint|*.po|theme.json|*.svg|*.png|*.jpg|*.jpeg|*.webp|LICENSE)
@@ -178,9 +191,11 @@ slintlu=\$(command -v slintlu || printf '%s\n' "\$HOME/.cargo/bin/slintlu")
 exec "\$slintlu" --config '$quoted_shell_directory' "\$@"
 EOF
 chmod 0755 "$launcher"
+install -m 0755 -- "$script_dir/bin/lunadash-app-theme" "$app_theme"
 
 printf 'Installed LunaDash Shell to %s\n' "$destination"
 printf 'Installed the launcher %s\n' "$launcher"
+printf 'Installed %s\n' "$app_theme"
 if [[ -z $slintlu ]]; then
     printf '\nSlintLu was not found. Install it with ./install.sh --install-slintlu or:\n'
     printf '  cargo install --locked --git %s slintlu\n' "$slintlu_url"
