@@ -14,10 +14,12 @@ destdir=
 dry_run=false
 install_slintlu=false
 check=auto
+terminal_config=false
 
 usage() {
     cat <<'EOF'
 Usage: ./install.sh [--prefix DIR] [--destdir DIR] [--install-slintlu] [--no-check] [--dry-run]
+       ./install.sh --terminal-config [--dry-run]
 
 Install this LunaDash Shell revision to PREFIX/share/lunadash/shell and a
 `lunadash-shell` launcher to PREFIX/bin.
@@ -28,6 +30,10 @@ For a system install, use: sudo ./install.sh --prefix /usr
 The shell runs on SlintLu (https://github.com/LunaDashWM/SlintLu).
   --install-slintlu  build and install SlintLu with cargo when it is missing
   --no-check         do not compile the shell with `slintlu check` first
+
+  --terminal-config  only copy the Kitty, Fish, Starship and Fastfetch starters
+                     from terminal/ into your config directory. An app whose
+                     settings already exist is left alone.
 
 When run from a downloaded installer without the source tree, the script
 fetches the current main branch first. It requires git and Bash.
@@ -40,6 +46,7 @@ while (($#)); do
         --destdir) (($# >= 2)) || { usage >&2; exit 2; }; destdir=$2; shift ;;
         --install-slintlu) install_slintlu=true ;;
         --no-check) check=false ;;
+        --terminal-config) terminal_config=true ;;
         --dry-run) dry_run=true ;;
         --help|-h) usage; exit 0 ;;
         *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
@@ -57,9 +64,47 @@ if [[ -z $script_dir || ! -f $script_dir/shell.slint ]]; then
     [[ -z $destdir ]] || args+=(--destdir "$destdir")
     $install_slintlu && args+=(--install-slintlu)
     [[ $check == false ]] && args+=(--no-check)
+    $terminal_config && args+=(--terminal-config)
     $dry_run && args+=(--dry-run)
     "$checkout/install.sh" "${args[@]}"
     exit $?
+fi
+
+# Each app's starter is copied whole, and only when none of its files exist yet,
+# so a starter is never mixed into settings of your own.
+copy_terminal_config() {
+    ((EUID)) || { echo 'Run --terminal-config as your own user, not root.' >&2; exit 2; }
+    local config=${XDG_CONFIG_HOME:-$HOME/.config} app file found
+    [[ $config == /* ]] || { echo 'XDG_CONFIG_HOME must be an absolute path.' >&2; exit 2; }
+    local -A apps=(
+        [kitty]='kitty/kitty.conf kitty/lunadash.conf kitty/__custom__.conf'
+        [fish]='fish/config.fish fish/__custom__.fish'
+        [starship]='starship.toml'
+        [fastfetch]='fastfetch/config.jsonc'
+    )
+    for app in kitty fish starship fastfetch; do
+        found=
+        for file in ${apps[$app]}; do
+            if [[ -e $config/$file || -L $config/$file ]]; then found=$file; break; fi
+        done
+        if [[ -n $found ]]; then
+            printf 'Kept your %s settings (%s exists)\n' "$app" "$config/$found"
+            continue
+        fi
+        for file in ${apps[$app]}; do
+            if $dry_run; then
+                printf 'Would copy %s\n' "$config/$file"
+            else
+                install -D -m 0600 -- "$script_dir/terminal/$file" "$config/$file"
+                printf 'Copied %s\n' "$config/$file"
+            fi
+        done
+    done
+}
+
+if $terminal_config; then
+    copy_terminal_config
+    exit 0
 fi
 
 if $prefix_set; then
@@ -107,7 +152,7 @@ trap cleanup EXIT
 while IFS= read -r -d '' file; do
     relative=${file#"$script_dir"/}
     case "$relative" in
-        .git/*|.github/*|scripts/*|tests/*)
+        .git/*|.github/*|scripts/*|terminal/*|tests/*)
             continue
             ;;
         *.slint|*.po|theme.json|*.svg|*.png|*.jpg|*.jpeg|*.webp|LICENSE)

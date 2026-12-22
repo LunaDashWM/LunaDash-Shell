@@ -89,6 +89,19 @@ without cloning:
 curl -fsSL https://raw.githubusercontent.com/LunaDashWM/LunaDash-Shell/main/install.sh | bash -s -- --install-slintlu
 ```
 
+### Terminal starters
+
+`terminal/` holds starter settings for Kitty, Fish, Starship and Fastfetch that match the
+shell's look. Copy them with:
+
+```sh
+./install.sh --terminal-config
+```
+
+An app is skipped when any of its files already exist, so your own settings stay as they are.
+Your changes go in `kitty/__custom__.conf` and `fish/__custom__.fish`, which load last. The
+starters never change your login shell or install the apps.
+
 ## Run
 
 ```sh
