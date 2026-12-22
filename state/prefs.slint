@@ -62,6 +62,8 @@ export global Prefs {
     // "fast", "normal" or "relaxed".
     out property <string> animation-speed: Store.get-string("animation-speed", "normal", Store.revision);
     out property <bool> transparency: Store.get-bool("transparency", true, Store.revision);
+    // GTK applications and Kitty take the shell's colours (bin/lunadash-app-theme).
+    out property <bool> app-colours: Store.get-bool("app-colours", false, Store.revision);
     // Opacity of panels and popups while transparency is on, 50–100 %.
     out property <int> glass-opacity: Store.get-number("glass-opacity", 86, Store.revision);
     // "compact", "default" or "round".

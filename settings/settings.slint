@@ -335,6 +335,13 @@ component AppearancePage inherits Page {
             on: Compositor.preference-bool("wallpaperColors", true, Compositor.preferences-revision);
             toggled => { Apply.set-wallpaper-colours(!self.on); }
         }
+        SwitchCard {
+            icon: "palette";
+            title: @tr("Application colours");
+            description: @tr("GTK applications and Kitty use these colours too.");
+            on: Prefs.app-colours;
+            toggled => { Store.set-bool("app-colours", !Prefs.app-colours); }
+        }
     }
     Group {
         title: @tr("Glass and shape");

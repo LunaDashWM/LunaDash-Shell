@@ -4,7 +4,7 @@
 // system status, settings and power. Its popouts slide out of it beside the item that opened
 // them.
 
-import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, Session, System, Shared } from "@slintlu";
+import { PanelWindow, ExclusiveMode, MediaPlayerInfo, Shell, Theme, Workspaces, WindowInfo, Audio, Network, Bluetooth, Battery, Notifications, Tray, Compositor, ClipboardHistory, Clock, Apps, AppInfo, Media, Session, System, Shared } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
@@ -1062,11 +1062,32 @@ component BarWindow inherits PanelWindow {
         }
     }
 
+    // Applications follow the light / dark mode and, with Application colours on, the
+    // colours (bin/lunadash-app-theme). Colours may change for a while, as when a new
+    // wallpaper fades in, so it runs once they settle.
+    property <string> app-theme: (Theme.dark ? "dark" : "light") + (!Prefs.app-colours ? ""
+        : " " + Theme.hex(Style.base) + " " + Theme.hex(Style.text) + " " + Theme.hex(Style.surface)
+          + " " + Theme.hex(Style.accent) + " " + Theme.hex(Style.accent-ink));
+    changed app-theme => {
+        if UI.primary && root.active {
+            app-theme-timer.restart();
+        }
+    }
+    app-theme-timer := Timer {
+        interval: 600ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            Shell.run("lunadash-app-theme " + root.app-theme);
+        }
+    }
+
     ready => {
         // Shell-wide settings are applied once, from the primary screen. Both bars exist (one
         // hidden), so only the one in use does it.
         if UI.primary && root.active {
             Apply.all();
+            app-theme-timer.restart();
             // The first run, on every compositor: on LunaDash closing it also finishes
             // the desktop's setup (Welcome).
             if !Prefs.welcome-done {
