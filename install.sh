@@ -168,7 +168,7 @@ while IFS= read -r -d '' file; do
         .git/*|.github/*|bin/*|extras/*|packaging/*|scripts/*|tests/*)
             continue
             ;;
-        *.slint|*.po|theme.json|*.svg|*.png|*.jpg|*.jpeg|*.webp|LICENSE)
+        *.slint|*.po|theme.json|*.svg|*.png|*.jpg|*.jpeg|*.webp|*.ttf|LICENSE|*-LICENSE.txt)
             install -D -m 0644 -- "$file" "$stage/$relative"
             ;;
     esac
