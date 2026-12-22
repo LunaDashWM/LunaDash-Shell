@@ -2,7 +2,7 @@
 // space it is given and scales its type with it. They follow the System and Clock services,
 // which change every two seconds and every minute at most.
 
-import { Clock, System, Session, Media, Battery } from "@slintlu";
+import { Clock, System, Session, Media, Battery, Apps, AppInfo } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { Time } from "../state/time.slint";
@@ -424,6 +424,66 @@ component NoteFace inherits Rectangle {
     }
 }
 
+// An application's icon and name; a click opens it (not while arranging, when a click picks the
+// widget). On bare wallpaper the name lies on a dark chip, readable over any picture.
+component AppFace inherits Rectangle {
+    in property <string> app;
+    in property <color> ink;
+    in property <bool> bare;
+    in property <bool> editing;
+    property <AppInfo> info: Apps.get(root.app);
+    property <bool> known: root.app != "" && root.info.id != "";
+    property <length> size: round(clamp(min(root.width - 16px, root.height - 44px) * 0.9, 24px, 128px) / 1px) * 1px;
+    VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+        Rectangle {
+            height: root.size;
+            if root.known: Image {
+                x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                width: touch.pressed ? round(root.size * 0.9 / 1px) * 1px : root.size;
+                height: self.width;
+                source: root.info.icon.width > 0 ? root.info.icon : Style.window-icon;
+                image-fit: contain;
+                animate width { duration: Style.motion-fast; easing: ease-out; }
+            }
+            if !root.known: Icon {
+                x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                name: "apps";
+                width: round(root.size * 0.6 / 1px) * 1px;
+                height: self.width;
+                color: root.ink.with-alpha(0.6);
+            }
+        }
+        HorizontalLayout {
+            alignment: center;
+            Rectangle {
+                width: min(name.preferred-width + 16px, root.width - 8px);
+                height: 22px;
+                border-radius: Style.radius;
+                background: root.bare ? #000000.with-alpha(touch.has-hover ? 0.6 : 0.45) : transparent;
+                name := Text {
+                    width: parent.width - 16px;
+                    text: root.known ? root.info.name : @tr("Choose an app");
+                    color: root.bare ? #ffffff : root.ink;
+                    font-size: Style.font-small;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+            }
+        }
+    }
+    touch := TouchArea {
+        enabled: !root.editing && root.known;
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { Apps.launch(root.app); }
+    }
+}
+
 // One widget: its shape's surface with the face of its kind.
 // What is playing as lines of its frequencies, listening only while something plays.
 component WaveFace inherits Rectangle {
@@ -446,9 +506,10 @@ export component DesktopWidget inherits Rectangle {
     // While the desktop is arranged.
     in property <bool> editing;
     in property <string> shape: "rounded";
-    // A picture frame's file and a note's text.
+    // A picture frame's file, a note's text and an app shortcut's desktop file id.
     in property <string> picture;
     in property <string> note;
+    in property <string> app;
     // The size the picture is cut for (the editor keeps it while resizing).
     in property <length> settled-width: self.width;
     in property <length> settled-height: self.height;
@@ -488,6 +549,7 @@ export component DesktopWidget inherits Rectangle {
         radii: [root.top-left, root.top-right, root.bottom-right, root.bottom-left];
     }
     if root.kind == "note": NoteFace { note: root.note; ink: root.ink; }
+    if root.kind == "app": AppFace { app: root.app; ink: root.ink; bare: root.bare; editing: root.editing; }
     // One an earlier shell had (the desktop leaves it out; the editor offers to remove it).
     if !Widgets.known(root.kind): Text {
         width: parent.width - 24px;

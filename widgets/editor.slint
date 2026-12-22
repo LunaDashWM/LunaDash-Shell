@@ -2,14 +2,14 @@
 // to drag, resize and reshape, and sheets to add widgets, choose pictures and write notes.
 // Everything happens on a draft in Shared; Save keeps it, Cancel or Escape drops it.
 
-import { Shell, Files, FileEntry } from "@slintlu";
+import { Shell, Files, FileEntry, Apps, AppInfo } from "@slintlu";
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
 import { Widgets } from "../state/widgets.slint";
 import { Icon } from "../components/icon.slint";
-import { IconBox, IconButton, TextButton } from "../components/controls.slint";
+import { IconBox, IconButton, TextButton, TextField } from "../components/controls.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 import { Picture } from "../components/picture.slint";
 import { Modal } from "../components/modal.slint";
@@ -53,6 +53,7 @@ component Arranged inherits Rectangle {
         shape: Widgets.text(true, "widget-shape", root.id, Widgets.default-shape(root.kind));
         picture: Widgets.text(true, "widget-image", root.id, "");
         note: Widgets.text(true, "widget-text", root.id, "");
+        app: Widgets.text(true, "widget-app", root.id, "");
         settled-width: root.base-width;
         settled-height: root.base-height;
     }
@@ -198,8 +199,10 @@ export component WidgetEditor inherits Modal {
     open: UI.overlay == "widgets" && UI.on-active-screen;
 
     property <string> selected;
-    // "add", "picture", "note" or "".
+    // "add", "picture", "note", "app" or "".
     property <string> sheet;
+    property <string> app-query;
+    property <[AppInfo]> apps: Apps.all.length >= 0 ? (root.app-query == "" ? Apps.all : Apps.search(root.app-query, 60)) : [];
     property <string> folder: Files.user-dir("pictures") != "" ? Files.user-dir("pictures") : Files.home;
     property <[FileEntry]> pictures: Files.list(root.folder, "png,jpg,jpeg,webp,bmp,gif");
     property <string> selected-kind: Widgets.kind(true, root.selected);
@@ -264,7 +267,7 @@ export component WidgetEditor inherits Modal {
             opacity: root.entrance;
             select => {
                 root.selected = id;
-                if root.sheet == "picture" || root.sheet == "note" {
+                if root.sheet == "picture" || root.sheet == "note" || root.sheet == "app" {
                     root.sheet = "";
                 }
             }
@@ -285,6 +288,7 @@ export component WidgetEditor inherits Modal {
             Separator { }
             if root.selected-kind == "picture": IconButton { y: (parent.height - self.height) / 2; icon: "image"; size: 36px; active: root.sheet == "picture"; clicked => { root.sheet = "picture"; } }
             if root.selected-kind == "note": IconButton { y: (parent.height - self.height) / 2; icon: "edit"; size: 36px; active: root.sheet == "note"; clicked => { root.sheet = "note"; } }
+            if root.selected-kind == "app": IconButton { y: (parent.height - self.height) / 2; icon: "apps"; size: 36px; active: root.sheet == "app"; clicked => { root.app-query = ""; root.sheet = "app"; } }
             IconButton { y: (parent.height - self.height) / 2; icon: "layers"; size: 36px; clicked => { Widgets.raise(root.selected); } }
             IconButton { y: (parent.height - self.height) / 2; icon: "trash"; size: 36px; tint: Style.danger; clicked => { root.remove-selected(); } }
         }
@@ -350,7 +354,9 @@ export component WidgetEditor inherits Modal {
                             clicked => {
                                 root.selected = Widgets.add(kind.id, Shell.screen.name,
                                     (root.width - Widgets.default-width(kind.id)) / 2, (root.height - Widgets.default-height(kind.id)) / 2);
-                                root.sheet = "";
+                                // A new shortcut asks for its application at once.
+                                root.app-query = "";
+                                root.sheet = kind.id == "app" ? "app" : "";
                             }
                         }
                     }
@@ -407,6 +413,73 @@ export component WidgetEditor inherits Modal {
                     width: parent.width;
                     y: 40px;
                     text: @tr("No pictures in this folder");
+                    color: Style.muted;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+
+        Sheet {
+            area-width: root.width;
+            area-height: root.height;
+            open: root.sheet == "app";
+            title: @tr("Choose an app");
+            close => { root.sheet = ""; }
+            if root.sheet == "app": TextField {
+                placeholder: @tr("Search applications");
+                icon: "search";
+                text <=> root.app-query;
+                init => { self.focus(); }
+                accepted => {
+                    if root.apps.length > 0 {
+                        Widgets.set(root.selected, "widget-app", root.apps[0].id);
+                        root.sheet = "";
+                    }
+                }
+            }
+            ScrollArea {
+                vertical-stretch: 1;
+                content-height: app-list.preferred-height;
+                app-list := VerticalLayout {
+                    alignment: start;
+                    spacing: 2px;
+                    for app in root.apps: Rectangle {
+                        property <bool> chosen: Widgets.text(true, "widget-app", root.selected, "") == app.id;
+                        height: 48px;
+                        border-radius: Style.radius;
+                        border-width: self.chosen ? 1px : 0px;
+                        border-color: Style.chosen;
+                        background: pick.has-hover ? Style.hover : transparent;
+                        HorizontalLayout {
+                            padding-left: 10px;
+                            padding-right: 10px;
+                            spacing: 12px;
+                            Image {
+                                y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                                width: 30px;
+                                height: 30px;
+                                source: app.icon.width > 0 ? app.icon : Style.window-icon;
+                                image-fit: contain;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 1px;
+                                Text { text: app.name; color: Style.text; font-weight: 600; overflow: elide; }
+                                if app.comment != "": Text { text: app.comment; color: Style.muted; font-size: Style.font-small; overflow: elide; }
+                            }
+                        }
+                        pick := TouchArea {
+                            clicked => {
+                                Widgets.set(root.selected, "widget-app", app.id);
+                                root.sheet = "";
+                            }
+                        }
+                    }
+                }
+                if root.apps.length == 0: Text {
+                    width: parent.width;
+                    y: 40px;
+                    text: @tr("No applications found");
                     color: Style.muted;
                     horizontal-alignment: center;
                 }
