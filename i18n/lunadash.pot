@@ -2090,3 +2090,35 @@ msgstr ""
 #: widgets/widgets.slint:494
 msgid "This widget is no longer available"
 msgstr ""
+
+#: settings/settings.slint
+msgid "Fill"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Solid"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Tint"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Outline only"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Outline"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Corner radius"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Focused window"
+msgstr ""
+
+#: settings/settings.slint
+msgid "Current workspace"
+msgstr ""

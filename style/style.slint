@@ -99,6 +99,20 @@ export global Style {
     public pure function corner(most: length) -> length {
         min(most, root.radius)
     }
+    // A block marking what is current (Prefs.task-block-*, Prefs.workspace-mark-*): its fill,
+    // outline and corners.
+    public pure function block-fill(fill: string, colour: int) -> color {
+        fill == "solid" ? root.tint(colour) : fill == "tint" ? root.tint(colour).with-alpha(Theme.dark ? 0.16 : 0.14) : transparent
+    }
+    public pure function block-edge(colour: int) -> color {
+        root.tint(colour).with-alpha(0.75)
+    }
+    public pure function block-border(width: int) -> length {
+        clamp(width, 0, 4) * 1px
+    }
+    public pure function block-radius(radius: int, most: length) -> length {
+        min(radius >= 0 ? radius * 1px : root.radius, most)
+    }
     out property <length> spacing-xs: 4px;
     out property <length> spacing-sm: 8px;
     out property <length> spacing-md: 12px;

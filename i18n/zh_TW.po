@@ -2090,3 +2090,35 @@ msgstr "排列小工具時寫點什麼"
 #: widgets/widgets.slint:494
 msgid "This widget is no longer available"
 msgstr "這個小工具已不再提供"
+
+#: settings/settings.slint
+msgid "Fill"
+msgstr "填色"
+
+#: settings/settings.slint
+msgid "Solid"
+msgstr "實心"
+
+#: settings/settings.slint
+msgid "Tint"
+msgstr "淡色"
+
+#: settings/settings.slint
+msgid "Outline only"
+msgstr "只有框線"
+
+#: settings/settings.slint
+msgid "Outline"
+msgstr "框線粗細"
+
+#: settings/settings.slint
+msgid "Corner radius"
+msgstr "圓角"
+
+#: settings/settings.slint
+msgid "Focused window"
+msgstr "焦點視窗"
+
+#: settings/settings.slint
+msgid "Current workspace"
+msgstr "目前工作區"

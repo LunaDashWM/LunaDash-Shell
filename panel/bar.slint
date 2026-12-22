@@ -18,8 +18,8 @@ import { IconButton } from "../components/controls.slint";
 import { PowerMode } from "../components/power-mode.slint";
 import { Picture } from "../components/picture.slint";
 
-// A workspace: a box with its number, or a bare mark, filled when it is the current one. The
-// windows themselves are in the taskbar after it.
+// A workspace: a box with its number, or a bare mark; the current one is marked as set in
+// Settings → Panel. The windows themselves are in the taskbar after it.
 component WorkspaceDot inherits Rectangle {
     in property <bool> vertical;
     in property <bool> numbers;
@@ -39,11 +39,11 @@ component WorkspaceDot inherits Rectangle {
     Rectangle {
         width: root.vertical ? root.short : parent.width - (root.numbers ? 0px : 8px);
         height: root.vertical ? parent.height - (root.numbers ? 0px : 8px) : root.short;
-        border-radius: Style.radius;
-        // Numbered: each in an outline, the active one in the accent's.
-        border-width: root.numbers && (root.occupied || root.active) && !root.urgent ? 1px : 0px;
-        border-color: root.active ? Style.selected-edge : Style.line;
-        background: root.active ? (root.numbers ? Style.selected : Style.chosen) : root.urgent ? Style.danger
+        border-radius: Style.block-radius(Prefs.workspace-mark-radius, root.short / 2);
+        // The current one in its outline; numbered, the others with windows in a faint one.
+        border-width: !root.urgent && (root.active || (root.numbers && root.occupied)) ? Style.block-border(Prefs.workspace-mark-border) : 0px;
+        border-color: root.active ? Style.block-edge(Prefs.workspace-mark-color) : Style.line;
+        background: root.active ? Style.block-fill(Prefs.workspace-mark-fill, Prefs.workspace-mark-color) : root.urgent ? Style.danger
             : root.numbers ? (touch.has-hover ? Style.hover : transparent)
             : root.occupied ? Style.text.with-alpha(touch.has-hover ? 0.85 : 0.6) : Style.muted.with-alpha(touch.has-hover ? 0.6 : 0.3);
         animate background { duration: Style.motion-fast; }
@@ -55,7 +55,7 @@ component WorkspaceDot inherits Rectangle {
         if root.numbers: Text {
             width: 12px;
             text: root.index;
-            color: root.active ? Style.on-selected : root.urgent ? Style.base : root.occupied ? Style.text : Style.muted;
+            color: root.active ? (Prefs.workspace-mark-fill == "solid" ? Style.on-chosen : Style.tint(Prefs.workspace-mark-color)) : root.urgent ? Style.base : root.occupied ? Style.text : Style.muted;
             font-size: Style.font-small;
             font-weight: root.active ? 700 : 500;
             horizontal-alignment: center;
@@ -150,7 +150,7 @@ component TaskIcon inherits Rectangle {
         name: "window";
         width: root.size - 2px;
         height: root.size - 2px;
-        color: root.focused ? Style.on-chosen : Style.text;
+        color: root.focused && Prefs.task-block-fill == "solid" ? Style.on-chosen : Style.text;
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -179,8 +179,10 @@ component Taskbar inherits Rectangle {
         y: root.block-y;
         width: root.vertical ? 24px : 30px;
         height: 24px;
-        border-radius: Style.radius;
-        background: Style.chosen;
+        border-radius: Style.block-radius(Prefs.task-block-radius, self.height / 2);
+        border-width: Style.block-border(Prefs.task-block-border);
+        border-color: Style.block-edge(Prefs.task-block-color);
+        background: Style.block-fill(Prefs.task-block-fill, Prefs.task-block-color);
         opacity: Workspaces.focused-window.focused ? 1 : 0;
         animate x, y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
         animate opacity { duration: Style.motion-fast; }

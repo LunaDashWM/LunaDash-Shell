@@ -26,6 +26,17 @@ export global Prefs {
     out property <int> bar-opacity: Store.get-number("bar-opacity", 80, Store.revision);
     // "dots" or "numbers".
     out property <string> workspace-style: Store.get-string("workspace-style", "numbers", Store.revision);
+    // The block under the focused window's icon and the current workspace's mark: filled
+    // "solid", "tint" or "none", an outline of 0–4 px, a colour from Style.accents (-1: the
+    // accent) and a corner radius in px (-1: the Corners setting's).
+    out property <string> task-block-fill: Store.get-string("task-block-fill", "tint", Store.revision);
+    out property <int> task-block-border: Store.get-number("task-block-border", 1, Store.revision);
+    out property <int> task-block-color: Store.get-number("task-block-color", -1, Store.revision);
+    out property <int> task-block-radius: Store.get-number("task-block-radius", -1, Store.revision);
+    out property <string> workspace-mark-fill: Store.get-string("workspace-mark-fill", "tint", Store.revision);
+    out property <int> workspace-mark-border: Store.get-number("workspace-mark-border", 1, Store.revision);
+    out property <int> workspace-mark-color: Store.get-number("workspace-mark-color", -1, Store.revision);
+    out property <int> workspace-mark-radius: Store.get-number("workspace-mark-radius", -1, Store.revision);
     out property <bool> clock-date: Store.get-bool("clock-date", true, Store.revision);
     out property <bool> clock-24h: Store.get-bool("clock-24h", true, Store.revision);
     out property <bool> clock-seconds: Store.get-bool("clock-seconds", false, Store.revision);

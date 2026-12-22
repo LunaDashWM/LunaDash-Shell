@@ -178,6 +178,42 @@ component WorkspaceStyleCard inherits ChoiceCard {
     chosen(i) => { Store.set-string("workspace-style", ["dots", "numbers"][i]); }
 }
 
+// How a block marking what is current looks: the Store keys `key`-fill, -border, -color and
+// -radius.
+component BlockStyle inherits Group {
+    in property <string> key;
+    in property <string> fill;
+    in property <int> border;
+    in property <int> colour;
+    in property <int> radius;
+    ChoiceCard {
+        icon: "layers";
+        title: @tr("Fill");
+        labels: [@tr("Solid"), @tr("Tint"), @tr("Outline only")];
+        selected: root.fill == "solid" ? 0 : root.fill == "none" ? 2 : 1;
+        chosen(i) => { Store.set-string(root.key + "-fill", ["solid", "tint", "none"][i]); }
+    }
+    SliderCard {
+        icon: "minus";
+        title: @tr("Outline");
+        minimum: 0;
+        maximum: 4;
+        unit: "px";
+        value: root.border;
+        committed(v) => { Store.set-number(root.key + "-border", v); }
+    }
+    ColourCard { selected: root.colour; chosen(i) => { Store.set-number(root.key + "-color", i); } }
+    SliderCard {
+        icon: "shapes";
+        title: @tr("Corner radius");
+        minimum: 0;
+        maximum: 12;
+        unit: "px";
+        value: root.radius >= 0 ? root.radius : Style.radius / 1px;
+        committed(v) => { Store.set-number(root.key + "-radius", v); }
+    }
+}
+
 // What is changed most, at a glance: the wallpaper and colours, then the bar and the screen.
 component QuickPage inherits Page {
     Group {
@@ -741,6 +777,22 @@ component PanelPage inherits Page {
             committed(v) => { Store.set-number("bar-opacity", v); }
         }
         WorkspaceStyleCard { }
+    }
+    BlockStyle {
+        title: @tr("Focused window");
+        key: "task-block";
+        fill: Prefs.task-block-fill;
+        border: Prefs.task-block-border;
+        colour: Prefs.task-block-color;
+        radius: Prefs.task-block-radius;
+    }
+    BlockStyle {
+        title: @tr("Current workspace");
+        key: "workspace-mark";
+        fill: Prefs.workspace-mark-fill;
+        border: Prefs.workspace-mark-border;
+        colour: Prefs.workspace-mark-color;
+        radius: Prefs.workspace-mark-radius;
     }
     Group {
         title: @tr("Window title");
