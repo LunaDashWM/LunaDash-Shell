@@ -914,10 +914,10 @@ export component Dashboard inherits Overlay {
     namespace: "lunadash-dashboard";
     // Slides in from the top of the desktop.
     edge: "top";
-    content-width: 1080px;
-    // The player needs less room than the other tabs.
+    // The player needs less room than the other tabs, and narrows the card to fit.
+    content-width: UI.dashboard-tab == 1 ? 840px : 1080px;
     content-height: UI.dashboard-tab == 1 ? 440px : 620px;
-    animate content-height { duration: Style.motion; easing: cubic-bezier(0.05, 0.7, 0.1, 1.0); }
+    animate content-width, content-height { duration: Style.motion; easing: cubic-bezier(0.05, 0.7, 0.1, 1.0); }
 
     // Processes are read only while the performance tab is on screen.
     property <string> process-order: "cpu";
