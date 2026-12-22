@@ -54,7 +54,7 @@ msgstr ""
 msgid "Power saver"
 msgstr ""
 
-#: components/power-mode.slint:12 dashboard/dashboard.slint:850
+#: components/power-mode.slint:12 dashboard/dashboard.slint:771
 msgid "Performance"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgstr ""
 msgid "Bluetooth"
 msgstr ""
 
-#: dashboard/dashboard.slint:280 dashboard/dashboard.slint:779 settings/settings.slint:1506
+#: dashboard/dashboard.slint:280 dashboard/dashboard.slint:700 settings/settings.slint:1506
 msgid "Do not disturb"
 msgstr ""
 
@@ -145,81 +145,84 @@ msgstr ""
 msgid "Wallpaper"
 msgstr ""
 
-#: dashboard/dashboard.slint:421
+#: dashboard/dashboard.slint:379
 msgid "Nothing is playing"
 msgstr ""
 
-#: dashboard/dashboard.slint:501
-msgid "Follow what plays"
+#: dashboard/dashboard.slint:411
+msgid "Players"
 msgstr ""
 
-#: dashboard/dashboard.slint:671
-msgid "Tasks"
+#: dashboard/dashboard.slint:456
+msgid "Temp"
 msgstr ""
 
-#: dashboard/dashboard.slint:672
-#, c-format
-msgid "{} · {} thr · {} running"
+#: dashboard/dashboard.slint:472
+msgid "Usage"
 msgstr ""
 
-#: dashboard/dashboard.slint:675 widgets/widgets.slint:314
-msgid "Load"
-msgstr ""
-
-#: dashboard/dashboard.slint:679
-msgid "Uptime"
-msgstr ""
-
-#: dashboard/dashboard.slint:681
-msgid "Heat"
-msgstr ""
-
-#: dashboard/dashboard.slint:689 panel/network-popup.slint:61 panel/network-popup.slint:62
+#: dashboard/dashboard.slint:535 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr ""
 
-#: dashboard/dashboard.slint:690 session/lock-screen.slint:173 widgets/widgets.slint:210
-msgid "Disk"
+#: dashboard/dashboard.slint:538
+msgid "Download"
 msgstr ""
 
-#: dashboard/dashboard.slint:707
+#: dashboard/dashboard.slint:539
+msgid "Upload"
+msgstr ""
+
+#: dashboard/dashboard.slint:540
+msgid "Busiest"
+msgstr ""
+
+#: dashboard/dashboard.slint:611 session/lock-screen.slint:172 settings/settings.slint:1709
+msgid "Memory"
+msgstr ""
+
+#: dashboard/dashboard.slint:612 settings/settings.slint:1716
+msgid "Storage"
+msgstr ""
+
+#: dashboard/dashboard.slint:628
 msgid "USER"
 msgstr ""
 
-#: dashboard/dashboard.slint:724 settings/settings.slint:711
+#: dashboard/dashboard.slint:645 settings/settings.slint:711
 msgid "Command"
 msgstr ""
 
-#: dashboard/dashboard.slint:775 session/lock-screen.slint:192
+#: dashboard/dashboard.slint:696 session/lock-screen.slint:192
 #, c-format
 msgid "{} notifications"
 msgstr ""
 
-#: dashboard/dashboard.slint:779
+#: dashboard/dashboard.slint:700
 msgid "Do not disturb is on"
 msgstr ""
 
-#: dashboard/dashboard.slint:782
+#: dashboard/dashboard.slint:703
 msgid "Clear all"
 msgstr ""
 
-#: dashboard/dashboard.slint:784
+#: dashboard/dashboard.slint:705
 msgid "Another notification daemon is running; LunaDash shows no history."
 msgstr ""
 
-#: dashboard/dashboard.slint:790 session/lock-screen.slint:199
+#: dashboard/dashboard.slint:711 session/lock-screen.slint:199
 msgid "You're all caught up"
 msgstr ""
 
-#: dashboard/dashboard.slint:848 welcome/welcome.slint:116
+#: dashboard/dashboard.slint:769 welcome/welcome.slint:116
 msgid "Dashboard"
 msgstr ""
 
-#: dashboard/dashboard.slint:849 state/panel-layout.slint:91
+#: dashboard/dashboard.slint:770 state/panel-layout.slint:91
 msgid "Media"
 msgstr ""
 
-#: dashboard/dashboard.slint:851 settings/settings.slint:1821
+#: dashboard/dashboard.slint:772 settings/settings.slint:1821
 msgid "Notifications"
 msgstr ""
 
@@ -497,8 +500,8 @@ msgstr ""
 msgid "Temperature"
 msgstr ""
 
-#: session/lock-screen.slint:172 settings/settings.slint:1709 widgets/widgets.slint:209
-msgid "Memory"
+#: session/lock-screen.slint:173 widgets/widgets.slint:210
+msgid "Disk"
 msgstr ""
 
 #: session/lock-screen.slint:479 session/polkit-dialog.slint:77
@@ -1585,10 +1588,6 @@ msgstr ""
 msgid "{} in use"
 msgstr ""
 
-#: settings/settings.slint:1716
-msgid "Storage"
-msgstr ""
-
 #: settings/settings.slint:1718
 #, c-format
 msgid "{}% of the system disk used"
@@ -2080,6 +2079,10 @@ msgstr ""
 
 #: widgets/widgets.slint:305
 msgid "This card does not report its load, or it is asleep."
+msgstr ""
+
+#: widgets/widgets.slint:314
+msgid "Load"
 msgstr ""
 
 #: widgets/widgets.slint:320

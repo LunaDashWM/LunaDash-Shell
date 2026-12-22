@@ -16,6 +16,7 @@ import { Heading } from "../components/choices.slint";
 import { MonthView } from "../components/calendar.slint";
 import { History } from "../components/history.slint";
 import { Ring } from "../components/ring.slint";
+import { Arc } from "../components/arc.slint";
 import { Picture } from "../components/picture.slint";
 import { Visualizer } from "../components/visualizer.slint";
 import { Disc } from "../components/disc.slint";
@@ -424,64 +425,120 @@ component MediaTab inherits VerticalLayout {
     }
 }
 
-// A task manager in the manner of htop: meters for every core, memory and swap, a summary
-// with the processor's last minute, and the processes using the most, sorted by processor or
-// memory. The processes are only read while this tab is on screen (see Dashboard).
+// Performance: the processor and the graphics card, memory, storage and the network as cards
+// over the processes using the most, sorted by processor or memory. The processes are only
+// read while this tab is on screen (see Dashboard).
 
-// A load in 0..1 as a thin line: the accent, then yellow when busy and red when nearly full.
-// Readings come every two seconds; the line jumps to them rather than animate, which would
-// redraw the whole dashboard for each of many meters.
-component Meter inherits Rectangle {
-    in property <string> label;
-    in property <float> ratio;
-    in property <string> value;
-    in property <length> label-width: 22px;
-    in property <length> value-width: 44px;
-    height: 16px;
+// A chip: its name, its load large in `tint` and its temperature over a thin line.
+component ChipCard inherits Card {
+    in property <string> icon;
+    in property <string> name;
+    in property <float> usage;
+    in property <bool> known: true;
+    in property <float> temperature;
+    in property <color> tint;
     HorizontalLayout {
-        spacing: 8px;
-        Text {
-            width: root.label-width;
-            text: root.label;
-            color: Style.muted;
-            font-size: Style.font-small;
-            horizontal-alignment: right;
-            vertical-alignment: center;
-        }
-        Rectangle {
-            Rectangle {
-                y: (parent.height - self.height) / 2;
-                height: 6px;
-                border-radius: Style.corner(3px);
-                border-width: 1px;
-                border-color: Style.line;
+        padding: Style.spacing-lg;
+        spacing: Style.spacing-md;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 6px;
+            HorizontalLayout {
+                spacing: 8px;
+                Icon { name: root.icon; width: 18px; height: 18px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: root.tint; }
+                Text { horizontal-stretch: 1; text: root.name; color: Style.text; font-weight: 600; vertical-alignment: center; overflow: elide; }
+            }
+            Rectangle { vertical-stretch: 1; }
+            if root.temperature > 0: HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                Text { text: Math.round(root.temperature) + "°C"; color: root.temperature > 85 ? Style.danger : Style.text; font-weight: 600; vertical-alignment: bottom; }
+                Text { text: @tr("Temp"); color: Style.muted; font-size: Style.font-small; vertical-alignment: bottom; }
+            }
+            if root.temperature > 0: Rectangle {
+                height: 4px;
+                border-radius: Style.corner(2px);
+                background: Style.line;
                 Rectangle {
                     x: 0;
-                    width: max(root.ratio > 0.005 ? 2px : 0px, parent.width * clamp(root.ratio, 0, 1));
-                    border-radius: Style.corner(3px);
-                    background: root.ratio > 0.85 ? Style.danger : root.ratio > 0.6 ? Style.warning : Style.accent;
+                    width: round(parent.width * clamp(root.temperature / 100, 0, 1) / 1px) * 1px;
+                    border-radius: Style.corner(2px);
+                    background: root.temperature > 85 ? Style.danger : root.tint;
                 }
             }
         }
-        Text {
-            width: root.value-width;
-            text: root.value;
-            color: root.ratio > 0.6 ? Style.text : Style.muted;
-            font-size: Style.font-small;
-            horizontal-alignment: right;
-            vertical-alignment: center;
+        VerticalLayout {
+            alignment: start;
+            Text { text: @tr("Usage"); color: Style.muted; font-size: Style.font-small; horizontal-alignment: right; }
+            Text {
+                text: root.known ? Math.round(root.usage * 100) + "%" : "—";
+                color: root.tint;
+                font-size: Style.font-title + 12px;
+                font-weight: 700;
+                horizontal-alignment: right;
+            }
         }
     }
 }
 
-// One line of the summary: a name and its value.
-component Summary inherits HorizontalLayout {
+// A share in 0..1 as an open ring with the figure inside and what it is of beneath.
+component GaugeCard inherits Card {
+    in property <string> icon;
+    in property <string> title;
+    in property <float> value;
+    in property <string> detail;
+    in property <color> tint;
+    VerticalLayout {
+        padding: Style.spacing-lg;
+        spacing: Style.spacing-sm;
+        HorizontalLayout {
+            spacing: 8px;
+            Icon { name: root.icon; width: 18px; height: 18px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: root.tint; }
+            Text { horizontal-stretch: 1; text: root.title; color: Style.text; font-weight: 600; vertical-alignment: center; overflow: elide; }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            Arc {
+                width: round(min(parent.width, parent.height) / 1px) * 1px;
+                height: self.width;
+                x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                value: root.value;
+                tint: root.value > 0.9 ? Style.danger : root.tint;
+            }
+            Text { text: Math.round(root.value * 100) + "%"; color: root.value > 0.9 ? Style.danger : root.tint; font-size: Style.font-title + 4px; font-weight: 700; }
+        }
+        Text { text: root.detail; color: Style.muted; font-size: Style.font-small; horizontal-alignment: center; overflow: elide; }
+    }
+}
+
+// A row of the network card: an icon, what it is and its value in `tint`.
+component TrafficRow inherits HorizontalLayout {
+    in property <string> icon;
     in property <string> label;
     in property <string> value;
-    in property <color> value-color: Style.text;
+    in property <color> tint;
     spacing: 8px;
-    Text { width: 64px; text: root.label; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; }
-    Text { text: root.value; color: root.value-color; font-size: Style.font-small; overflow: elide; vertical-alignment: center; }
+    Icon { name: root.icon; width: 14px; height: 14px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: root.tint; }
+    Text { horizontal-stretch: 1; text: root.label; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; overflow: elide; }
+    Text { text: root.value; color: root.tint; font-size: Style.font-small; font-weight: 600; vertical-alignment: center; }
+}
+
+// The network: the last minute of downloads, and the traffic now and at its busiest.
+component NetworkCard inherits Card {
+    VerticalLayout {
+        padding: Style.spacing-lg;
+        spacing: Style.spacing-sm;
+        HorizontalLayout {
+            spacing: 8px;
+            Icon { name: "network"; width: 18px; height: 18px; y: round((parent.height - self.height) / 2 / 1px) * 1px; color: Style.accent; }
+            Text { horizontal-stretch: 1; text: @tr("Network"); color: Style.text; font-weight: 600; vertical-alignment: center; overflow: elide; }
+        }
+        History { vertical-stretch: 1; values: System.download-history; }
+        TrafficRow { icon: "download"; label: @tr("Download"); value: System.download-text; tint: Style.accent; }
+        TrafficRow { icon: "upload"; label: @tr("Upload"); value: System.upload-text; tint: Style.warning; }
+        TrafficRow { icon: "arrows-diagonal"; label: @tr("Busiest"); value: System.network-peak-text; tint: Style.text; }
+    }
 }
 
 // A column heading of the process list; the sortable ones say which order is in use.
@@ -525,83 +582,35 @@ component PerformanceTab inherits VerticalLayout {
     // Columns: PID, user, resident memory, processor, memory, processor time; the command fills
     // the rest.
     property <[length]> columns: [62px, 86px, 58px, 58px, 58px, 76px];
-    property <int> core-columns: System.cpu-cores.length > 32 ? 4 : 2;
-    property <int> core-rows: Math.ceil(System.cpu-cores.length / root.core-columns);
     spacing: Style.spacing-md;
 
-    Card {
-        HorizontalLayout {
-            padding: Style.spacing-lg;
-            spacing: Style.spacing-xl;
-            VerticalLayout {
-                horizontal-stretch: 1;
-                spacing: 6px;
-                // htop's order: the first half of the cores down the left, the rest beside them.
-                cores := Rectangle {
-                    height: root.core-rows * 18px - 2px;
-                    for usage[i] in System.cpu-cores: Meter {
-                        x: Math.floor(i / root.core-rows) * (cores.width + 12px) / root.core-columns;
-                        y: Math.mod(i, root.core-rows) * 18px;
-                        width: (cores.width + 12px) / root.core-columns - 12px;
-                        label: i;
-                        ratio: usage;
-                        value: Math.round(usage * 1000) / 10 + "%";
-                    }
-                }
-                Rectangle { height: 4px; }
-                Meter {
-                    label: "Mem";
-                    label-width: 30px;
-                    value-width: 150px;
-                    ratio: System.memory;
-                    value: System.memory-text;
-                }
-                Meter {
-                    label: "Swp";
-                    label-width: 30px;
-                    value-width: 150px;
-                    ratio: System.swap;
-                    value: Math.round(System.swap * 1000) / 10 + "%";
-                }
-            }
-            VerticalLayout {
-                width: 236px;
-                spacing: 5px;
-                alignment: start;
-                HorizontalLayout {
-                    spacing: 8px;
-                    Text {
-                        text: Math.round(System.cpu * 100) + "%";
-                        color: Style.text;
-                        font-size: Style.font-title + 6px;
-                        font-weight: 700;
-                        vertical-alignment: center;
-                    }
-                    History { height: 44px; horizontal-stretch: 1; values: System.cpu-history; }
-                }
-                Summary {
-                    label: @tr("Tasks");
-                    value: @tr("{} · {} thr · {} running", System.tasks, System.threads, System.running);
-                }
-                Summary {
-                    label: @tr("Load");
-                    value: System.load-average.length < 3 ? "" : (Math.round(System.load-average[0] * 100) / 100) + "  " + (Math.round(System.load-average[1] * 100) / 100) + "  " + (Math.round(System.load-average[2] * 100) / 100);
-                    value-color: System.load-average.length > 0 && System.load-average[0] > System.cpu-cores.length ? Style.danger : Style.text;
-                }
-                Summary { label: @tr("Uptime"); value: System.uptime; }
-                if System.temperature > 0: Summary {
-                    label: @tr("Heat");
-                    value: Math.round(System.temperature) + "°C";
-                    value-color: System.temperature > 85 ? Style.danger : System.temperature > 70 ? Style.warning : Style.text;
-                }
-                if System.gpu-available: Summary {
-                    label: "GPU";
-                    value: Math.round(System.gpu * 100) + "%" + (System.gpu-temperature > 0 ? " · " + Math.round(System.gpu-temperature) + "°C" : "");
-                }
-                Summary { label: @tr("Network"); value: "↓ " + System.download-text + "  ↑ " + System.upload-text; }
-                Summary { label: @tr("Disk"); value: System.disk-text; }
-            }
+    HorizontalLayout {
+        height: 112px;
+        spacing: Style.spacing-md;
+        ChipCard {
+            horizontal-stretch: 1;
+            icon: "cpu";
+            name: "CPU" + (System.processor != "" ? " · " + System.processor : "");
+            usage: System.cpu;
+            temperature: System.temperature;
+            tint: Style.accent;
         }
+        ChipCard {
+            horizontal-stretch: 1;
+            icon: "gpu";
+            name: "GPU" + (System.gpus.length > 0 ? " · " + System.gpus[0] : "");
+            usage: System.gpu;
+            known: System.gpu-available;
+            temperature: System.gpu-temperature;
+            tint: Style.warning;
+        }
+    }
+    HorizontalLayout {
+        height: 180px;
+        spacing: Style.spacing-md;
+        GaugeCard { horizontal-stretch: 1; icon: "memory"; title: @tr("Memory"); value: System.memory; detail: System.memory-text; tint: Style.accent; }
+        GaugeCard { horizontal-stretch: 1; icon: "disk"; title: @tr("Storage"); value: System.disk; detail: System.disk-text; tint: Style.warning; }
+        NetworkCard { horizontal-stretch: 1; }
     }
     Card {
         vertical-stretch: 1;

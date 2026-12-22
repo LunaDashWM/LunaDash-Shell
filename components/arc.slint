@@ -1,0 +1,29 @@
+// An open ring, three quarters of a turn with the gap at the bottom, that fills clockwise from
+// the lower left.
+
+import { Style } from "../style/style.slint";
+
+export component Arc inherits Rectangle {
+    in property <float> value;
+    in property <length> thickness: 8px;
+    in property <color> tint: Style.accent;
+    in property <color> track: Style.line;
+    property <float> v: clamp(root.value, 0, 1);
+    property <angle> end: -135deg + root.v * 270deg;
+    Path {
+        viewbox-width: 100;
+        viewbox-height: 100;
+        stroke: root.track;
+        stroke-width: root.thickness;
+        stroke-line-cap: round;
+        commands: "M " + (50 - 44 * sin(135deg)) + " " + (50 - 44 * cos(135deg)) + " A 44 44 0 1 1 " + (50 + 44 * sin(135deg)) + " " + (50 - 44 * cos(135deg));
+    }
+    if root.v > 0.005: Path {
+        viewbox-width: 100;
+        viewbox-height: 100;
+        stroke: root.tint;
+        stroke-width: root.thickness;
+        stroke-line-cap: round;
+        commands: "M " + (50 - 44 * sin(135deg)) + " " + (50 - 44 * cos(135deg)) + " A 44 44 0 " + (root.v > 2 / 3 ? "1" : "0") + " 1 " + (50 + 44 * sin(root.end)) + " " + (50 - 44 * cos(root.end));
+    }
+}
