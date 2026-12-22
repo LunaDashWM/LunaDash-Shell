@@ -33,7 +33,7 @@ export component Segmented inherits Rectangle {
                 spacing: 6px;
                 alignment: center;
                 if button.on || root.icons.length > 0: Icon {
-                    y: (parent.height - self.height) / 2;
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
                     name: root.icons.length > 0 ? root.icons[i] : "check";
                     width: 16px;
                     height: 16px;

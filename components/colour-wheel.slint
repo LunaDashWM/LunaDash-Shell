@@ -47,8 +47,8 @@ export component ColourWheel inherits Rectangle {
     property <length> middle: (root.size - root.thickness) / 2;
 
     wheel := Rectangle {
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         width: root.size;
         height: root.size;
 
@@ -79,8 +79,8 @@ export component ColourWheel inherits Rectangle {
         disc := Rectangle {
             property <float> edge: 0.1464;
             property <float> span: 1 - 2 * self.edge;
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round((parent.width - self.width) / 2 / 1px) * 1px;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             width: root.size - 2 * root.thickness - root.size * 0.1;
             height: self.width;
             border-radius: self.width / 2;

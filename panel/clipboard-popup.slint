@@ -29,7 +29,7 @@ component Entry inherits Card {
         padding-left: 12px;
         padding-right: 8px;
         spacing: 12px;
-        IconBox { y: (parent.height - self.height) / 2; icon: root.current ? "check" : "clipboard"; on: root.current; }
+        IconBox { y: round((parent.height - self.height) / 2 / 1px) * 1px; icon: root.current ? "check" : "clipboard"; on: root.current; }
         VerticalLayout {
             alignment: center;
             horizontal-stretch: 1;
@@ -52,7 +52,7 @@ component Entry inherits Card {
             opacity: root.hovered ? 1 : 0;
             animate opacity { duration: Style.motion-fast; }
             copy := IconButton {
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 icon: "clipboard";
                 size: 34px;
                 icon-size: 16px;
@@ -60,7 +60,7 @@ component Entry inherits Card {
                 clicked => { ClipboardHistory.copy(root.entry.id); }
             }
             remove := IconButton {
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 icon: "trash";
                 size: 34px;
                 icon-size: 16px;
@@ -90,19 +90,19 @@ export component Clipboard inherits Overlay {
             }
             if ClipboardHistory.entries.length > 0: TextButton {
                 horizontal-stretch: 0;
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 text: @tr("Clear");
                 icon: "trash";
                 danger: true;
                 clicked => { ClipboardHistory.clear(); }
             }
-            IconButton { icon: "close"; size: 40px; outlined: true; y: (parent.height - self.height) / 2; clicked => { UI.close-all(); } }
+            IconButton { icon: "close"; size: 40px; outlined: true; y: round((parent.height - self.height) / 2 / 1px) * 1px; clicked => { UI.close-all(); } }
         }
         if ClipboardHistory.entries.length == 0: VerticalLayout {
             vertical-stretch: 1;
             alignment: center;
             spacing: Style.spacing-sm;
-            Icon { x: (parent.width - self.width) / 2; name: "clipboard"; width: 32px; height: 32px; color: Style.muted; }
+            Icon { x: round((parent.width - self.width) / 2 / 1px) * 1px; name: "clipboard"; width: 32px; height: 32px; color: Style.muted; }
             Text {
                 text: ClipboardHistory.available ? @tr("Copied text appears here.") : @tr("This compositor does not allow a clipboard history.");
                 color: Style.muted;

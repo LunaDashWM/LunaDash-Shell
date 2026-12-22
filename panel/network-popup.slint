@@ -122,7 +122,7 @@ export component NetworkPopup inherits PanelPopup {
                         }
                         TextButton {
                             horizontal-stretch: 0;
-                            y: (parent.height - self.height) / 2;
+                            y: round((parent.height - self.height) / 2 / 1px) * 1px;
                             text: @tr("Connect");
                             primary: true;
                             enabled: password.text != "";

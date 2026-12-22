@@ -23,7 +23,7 @@ export component SystemBadge inherits HorizontalLayout {
     in property <string> detail;
     spacing: Style.spacing-xl;
     Image {
-        y: (parent.height - self.height) / 2;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         width: root.logo-size;
         height: root.logo-size;
         source: Brand.system.logo;

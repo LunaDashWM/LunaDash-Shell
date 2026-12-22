@@ -94,6 +94,8 @@ export global Style {
 
     // Corners: of everything, of windows, drawers and popouts, and of what may be too small
     // for them.
+    // Drawn for a window that has no icon of its own.
+    out property <image> window-icon: @image-url("../assets/window-icon.png");
     out property <length> radius: Prefs.corners == "compact" ? 0px : Prefs.corners == "round" ? 12px : 6px;
     out property <length> panel-radius: root.radius + (Prefs.corners == "compact" ? 0px : 4px);
     public pure function corner(most: length) -> length {

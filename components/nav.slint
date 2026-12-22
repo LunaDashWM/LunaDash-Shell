@@ -15,7 +15,7 @@ export component Masthead inherits Rectangle {
     HorizontalLayout {
         padding: 14px;
         spacing: 14px;
-        Image { y: (parent.height - self.height) / 2; width: 28px; height: 28px; source: Brand.system.logo; image-fit: contain; colorize: Style.text; }
+        Image { y: round((parent.height - self.height) / 2 / 1px) * 1px; width: 28px; height: 28px; source: Brand.system.logo; image-fit: contain; colorize: Style.text; }
         VerticalLayout {
             alignment: center;
             horizontal-stretch: 1;

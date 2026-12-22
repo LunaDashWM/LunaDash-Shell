@@ -1,4 +1,4 @@
-// Settings: appearance, wallpaper, panel and its items, dock, desktop menu, windows, display,
+// Settings: appearance, wallpaper, panel and its items, dock, windows, display,
 // notifications, power, language and about. Pages group their settings in cards.
 
 import { Theme, Store, Idle, Session, Notifications, I18n, Shell, System, Compositor, Brightness, Files, KeyBindingInfo, Shared, Apps, AppInfo, Weather } from "@slintlu";
@@ -20,7 +20,6 @@ import { ColourWheel } from "../components/colour-wheel.slint";
 import { Picture } from "../components/picture.slint";
 import { Wallpapers } from "../wallpaper/wallpaper.slint";
 import { Apply } from "../state/apply.slint";
-import { DesktopMenu } from "../state/desktop-menu.slint";
 import { PanelLayout } from "../state/panel-layout.slint";
 import { Widgets } from "../state/widgets.slint";
 import { Profiles } from "../state/profiles.slint";
@@ -654,7 +653,7 @@ component ProfilesPage inherits Page {
     }
 }
 
-// One entry of an arrangement the user edits (desktop menu, bar items): its icon, name and a
+// One entry of an arrangement the user edits (bar items): its icon, name and a
 // detail line, with buttons to move it, edit it (commands of the user's) and take it out.
 component EntryRow inherits Setting {
     in property <bool> muted;
@@ -987,108 +986,21 @@ component DockPage inherits Page {
     }
 }
 
-component DesktopMenuPage inherits Page {
-    // The command being edited ("" while adding one) and the form's fields.
-    property <string> editing;
-    property <string> label-text;
-    property <string> command-text;
-    function clear-form() {
-        root.editing = "";
-        root.label-text = "";
-        root.command-text = "";
-    }
-    function submit() {
-        if root.command-text == "" {
-            return;
-        }
-        if root.editing != "" {
-            DesktopMenu.update-command(root.editing, root.label-text, root.command-text);
-        } else {
-            DesktopMenu.add-command(root.label-text, root.command-text);
-        }
-        root.clear-form();
-    }
-
-    Group {
-        for id[i] in DesktopMenu.entries: EntryRow {
-            icon: DesktopMenu.icon(id);
-            title: DesktopMenu.label(id);
-            description: DesktopMenu.is-command(id) ? DesktopMenu.command(id)
-                : DesktopMenu.needs-lunadash(id) && !Compositor.has-commands ? @tr("Only on LunaDash") : "";
-            muted: id == "separator" || (DesktopMenu.needs-lunadash(id) && !Compositor.has-commands);
-            index: i;
-            count: DesktopMenu.entries.length;
-            editable: DesktopMenu.is-command(id);
-            deletes: DesktopMenu.is-command(id);
-            moved(offset) => { DesktopMenu.move(i, offset); }
-            edit => {
-                root.editing = id;
-                root.label-text = DesktopMenu.command-label(id);
-                root.command-text = DesktopMenu.command(id);
-            }
-            removed => {
-                if id == root.editing { root.clear-form(); }
-                DesktopMenu.remove(i);
-            }
-        }
-    }
-    Group {
-        title: @tr("Add");
-        ActionCard {
-            wide: true;
-            icon: DesktopMenu.icon("separator");
-            title: DesktopMenu.label("separator");
-            description: @tr("A line between groups of entries.");
-            action: "plus";
-            clicked => { DesktopMenu.add("separator"); }
-        }
-        // Those in the menu are lit; a click takes them out.
-        for id in DesktopMenu.builtins: ChoiceTile {
-            min-width: 180px;
-            beside: true;
-            icon: DesktopMenu.icon(id);
-            label: DesktopMenu.label(id);
-            selected: DesktopMenu.has(id);
-            clicked => {
-                if self.selected {
-                    DesktopMenu.take-out(id);
-                } else {
-                    DesktopMenu.add(id);
-                }
-            }
-        }
-    }
-    CommandGroup {
-        editing: root.editing != "";
-        name <=> root.label-text;
-        command <=> root.command-text;
-        name-description: @tr("Shown in the menu. Empty: the command itself.");
-        submitted => { root.submit(); }
-        cancelled => { root.clear-form(); }
-    }
-    HorizontalLayout {
-        alignment: start;
-        TextButton {
-            icon: "reboot";
-            text: @tr("Restore defaults");
-            enabled: DesktopMenu.edited;
-            clicked => {
-                root.clear-form();
-                DesktopMenu.reset();
-            }
-        }
-    }
-}
-
 component WindowsPage inherits Page {
     property <int> revision: Compositor.preferences-revision;
+    // The palette colour a frame colour is, -1 for the accent.
+    pure function frame-colour(hex: string) -> int {
+        hex == Style.accent-hex[0] ? 0 : hex == Style.accent-hex[1] ? 1 : hex == Style.accent-hex[2] ? 2
+            : hex == Style.accent-hex[3] ? 3 : hex == Style.accent-hex[4] ? 4 : hex == Style.accent-hex[5] ? 5
+            : hex == Style.accent-hex[6] ? 6 : hex == Style.accent-hex[7] ? 7 : -1
+    }
     Group {
         title: @tr("Layout");
         Setting {
             wide: true;
             icon: "grid";
             title: @tr("Tiling");
-            description: @tr("Windows split the screen between them; each new one splits the focused window. Drop a window onto another to split it there, and drag the gap between two windows to resize them.");
+            description: @tr("Windows split the screen between them; each new one splits the focused window. Drop a window onto another to split it there, and drag the gap between two windows to resize them. Meta+C, while dragging too, floats a window above the tiles or puts it back.");
         }
         SliderCard {
             wide: true;
@@ -1112,6 +1024,14 @@ component WindowsPage inherits Page {
             value: Compositor.preference-number("outerGap", 12, root.revision);
             committed(v) => { Compositor.set-preference-number("outerGap", v); }
         }
+        SwitchCard {
+            wide: true;
+            icon: "arrows-diagonal";
+            title: @tr("Others fill in after a corner resize");
+            description: @tr("Off: dragging a window's corner changes its own size and the other windows stay. On: they make room, as when dragging the gap between windows.");
+            on: Compositor.preference-bool("resizeFillsGaps", false, root.revision);
+            toggled => { Compositor.set-preference-bool("resizeFillsGaps", !self.on); }
+        }
     }
     Group {
         title: @tr("Look");
@@ -1125,6 +1045,17 @@ component WindowsPage inherits Page {
             unit: "%";
             value: Compositor.preference-number("windowOpacity", 90, root.revision);
             committed(v) => { Compositor.set-preference-number("windowOpacity", v); }
+        }
+        frame := SwitchCard {
+            icon: "focus";
+            title: @tr("Frame around the focused window");
+            on: Compositor.preference-bool("focusFrame", true, root.revision);
+            toggled => { Compositor.set-preference-bool("focusFrame", !self.on); }
+        }
+        if frame.on: ColourCard {
+            title: @tr("Frame colour");
+            selected: root.frame-colour(Compositor.preference-string("focusFrameColor", "", root.revision));
+            chosen(i) => { Compositor.set-preference-string("focusFrameColor", i < 0 ? "" : Style.accent-hex[i]); }
         }
         blur := SwitchCard {
             icon: "shapes";
@@ -1245,6 +1176,7 @@ component ShortcutsPage inherits Page {
             : name == "toggle-split" ? @tr("Split the other way")
             : name == "resize-split" ? @tr("Resize in its split {}", argument)
             : name == "maximize-window" ? @tr("Maximize")
+            : name == "toggle-floating" ? @tr("Float or tile the window")
             : name == "fullscreen-window" ? @tr("Fullscreen")
             : name == "close-window" ? @tr("Close window")
             : name == "minimize-window" ? @tr("Minimize window")
@@ -1283,7 +1215,7 @@ component ShortcutsPage inherits Page {
             || name == "focus-window-down" || name == "move-window-left" || name == "move-window-right"
             || name == "move-window-up" || name == "move-window-down" || name == "toggle-split"
             || name == "resize-split"
-            || name == "maximize-window" || name == "fullscreen-window" || name == "close-window"
+            || name == "maximize-window" || name == "toggle-floating" || name == "fullscreen-window" || name == "close-window"
             || name == "minimize-window" || name == "toggle-scratchpad" ? "windows"
             : "apps"
     }
@@ -1885,7 +1817,6 @@ export component Settings inherits Overlay {
         { id: "display", label: @tr("Display"), kanji: "画面", terms: @tr("Screen brightness") + " " + @tr("Night light") + " " + @tr("Colour temperature") + " " + @tr("Cursor size"), lunadash: true },
         { id: "pointer", label: @tr("Mouse & touchpad"), kanji: "操作", terms: @tr("Pointer speed") + " " + @tr("Scroll speed") + " " + @tr("Pointer acceleration") + " " + @tr("Natural scrolling") + " " + @tr("Tap to click") + " " + @tr("Ignore while typing"), lunadash: true },
         { id: "shortcuts", label: @tr("Keyboard shortcuts"), kanji: "鍵盤", terms: @tr("Add a shortcut"), lunadash: true, advanced: true },
-        { id: "menu", label: @tr("Desktop menu"), kanji: "献立", terms: @tr("Your own command"), advanced: true },
         { id: "", label: @tr("SYSTEM"), kanji: "05" },
         { id: "notifications", label: @tr("Notifications"), kanji: "知らせ", terms: @tr("Pop-ups") + " " + @tr("Do not disturb") + " " + @tr("Position") + " " + @tr("Launcher layout") },
         { id: "power", label: @tr("Power & lock"), kanji: "施錠", terms: @tr("Lock after inactivity") + " " + @tr("Lock before sleep") + " " + @tr("Keep the screen awake") + " " + @tr("Weather on the lock screen") },
@@ -2006,7 +1937,6 @@ export component Settings inherits Overlay {
                 if UI.settings-page == "panel": Section { direction: root.direction; PanelPage { } }
                 if UI.settings-page == "panel-items": Section { direction: root.direction; PanelItemsPage { } }
                 if UI.settings-page == "dock": Section { direction: root.direction; DockPage { } }
-                if UI.settings-page == "menu": Section { direction: root.direction; DesktopMenuPage { } }
                 if UI.settings-page == "windows": Section { direction: root.direction; WindowsPage { } }
                 if UI.settings-page == "shortcuts": Section { direction: root.direction; ShortcutsPage { } }
                 if UI.settings-page == "display": Section { direction: root.direction; DisplayPage { } }

@@ -54,7 +54,7 @@ msgstr ""
 msgid "Power saver"
 msgstr ""
 
-#: components/power-mode.slint:12 dashboard/dashboard.slint:759
+#: components/power-mode.slint:12 dashboard/dashboard.slint:850
 msgid "Performance"
 msgstr ""
 
@@ -67,220 +67,220 @@ msgstr ""
 msgid "Kernel {}"
 msgstr ""
 
-#: dashboard/dashboard.slint:95 widgets/widgets.slint:148
+#: dashboard/dashboard.slint:96 widgets/widgets.slint:148
 msgid "Good night"
 msgstr ""
 
-#: dashboard/dashboard.slint:95 widgets/widgets.slint:148
+#: dashboard/dashboard.slint:96 widgets/widgets.slint:148
 msgid "Good morning"
 msgstr ""
 
-#: dashboard/dashboard.slint:96 widgets/widgets.slint:149
+#: dashboard/dashboard.slint:97 widgets/widgets.slint:149
 msgid "Good afternoon"
 msgstr ""
 
-#: dashboard/dashboard.slint:96 widgets/widgets.slint:149
+#: dashboard/dashboard.slint:97 widgets/widgets.slint:149
 msgid "Good evening"
 msgstr ""
 
-#: dashboard/dashboard.slint:115 settings/settings.slint:1673
+#: dashboard/dashboard.slint:116 settings/settings.slint:1657
 #, c-format
 msgid "Up {}"
 msgstr ""
 
-#: dashboard/dashboard.slint:233 settings/settings.slint:1822
+#: dashboard/dashboard.slint:234 settings/settings.slint:1806
 msgid "Style profiles"
 msgstr ""
 
-#: dashboard/dashboard.slint:235
+#: dashboard/dashboard.slint:236
 #, c-format
 msgid "{} saved"
 msgstr ""
 
-#: dashboard/dashboard.slint:247
+#: dashboard/dashboard.slint:248
 msgid "No profiles yet"
 msgstr ""
 
-#: dashboard/dashboard.slint:249
+#: dashboard/dashboard.slint:250
 msgid "Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr ""
 
-#: dashboard/dashboard.slint:274 panel/network-popup.slint:72
+#: dashboard/dashboard.slint:275 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr ""
 
-#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:74
+#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278 panel/network-popup.slint:74
 msgid "On"
 msgstr ""
 
-#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:73
+#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278 panel/network-popup.slint:73
 msgid "Off"
 msgstr ""
 
-#: dashboard/dashboard.slint:277 panel/network-popup.slint:136 panel/network-popup.slint:139
+#: dashboard/dashboard.slint:278 panel/network-popup.slint:136 panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr ""
 
-#: dashboard/dashboard.slint:279 dashboard/dashboard.slint:688 settings/settings.slint:1522
+#: dashboard/dashboard.slint:280 dashboard/dashboard.slint:779 settings/settings.slint:1506
 msgid "Do not disturb"
 msgstr ""
 
-#: dashboard/dashboard.slint:281
+#: dashboard/dashboard.slint:282
 msgid "Keep awake"
 msgstr ""
 
-#: dashboard/dashboard.slint:282 settings/settings.slint:232 settings/settings.slint:326
+#: dashboard/dashboard.slint:283 settings/settings.slint:267 settings/settings.slint:361
 msgid "Dark"
 msgstr ""
 
-#: dashboard/dashboard.slint:282 settings/settings.slint:231 settings/settings.slint:326
+#: dashboard/dashboard.slint:283 settings/settings.slint:266 settings/settings.slint:361
 msgid "Light"
 msgstr ""
 
-#: dashboard/dashboard.slint:282 settings/settings.slint:1824
+#: dashboard/dashboard.slint:283 settings/settings.slint:1808
 msgid "Appearance"
 msgstr ""
 
-#: dashboard/dashboard.slint:284 settings/settings.slint:1825
+#: dashboard/dashboard.slint:285 settings/settings.slint:1809
 msgid "Wallpaper"
 msgstr ""
 
-#: dashboard/dashboard.slint:378
+#: dashboard/dashboard.slint:421
 msgid "Nothing is playing"
 msgstr ""
 
-#: dashboard/dashboard.slint:410
-msgid "Players"
+#: dashboard/dashboard.slint:501
+msgid "Follow what plays"
 msgstr ""
 
-#: dashboard/dashboard.slint:580
+#: dashboard/dashboard.slint:671
 msgid "Tasks"
 msgstr ""
 
-#: dashboard/dashboard.slint:581
+#: dashboard/dashboard.slint:672
 #, c-format
 msgid "{} · {} thr · {} running"
 msgstr ""
 
-#: dashboard/dashboard.slint:584 widgets/widgets.slint:314
+#: dashboard/dashboard.slint:675 widgets/widgets.slint:314
 msgid "Load"
 msgstr ""
 
-#: dashboard/dashboard.slint:588
+#: dashboard/dashboard.slint:679
 msgid "Uptime"
 msgstr ""
 
-#: dashboard/dashboard.slint:590
+#: dashboard/dashboard.slint:681
 msgid "Heat"
 msgstr ""
 
-#: dashboard/dashboard.slint:598 panel/network-popup.slint:61 panel/network-popup.slint:62
+#: dashboard/dashboard.slint:689 panel/network-popup.slint:61 panel/network-popup.slint:62
 msgid "Network"
 msgstr ""
 
-#: dashboard/dashboard.slint:599 session/lock-screen.slint:173 widgets/widgets.slint:210
+#: dashboard/dashboard.slint:690 session/lock-screen.slint:173 widgets/widgets.slint:210
 msgid "Disk"
 msgstr ""
 
-#: dashboard/dashboard.slint:617
+#: dashboard/dashboard.slint:707
 msgid "USER"
 msgstr ""
 
-#: dashboard/dashboard.slint:634 settings/settings.slint:676
+#: dashboard/dashboard.slint:724 settings/settings.slint:711
 msgid "Command"
 msgstr ""
 
-#: dashboard/dashboard.slint:684 session/lock-screen.slint:192
+#: dashboard/dashboard.slint:775 session/lock-screen.slint:192
 #, c-format
 msgid "{} notifications"
 msgstr ""
 
-#: dashboard/dashboard.slint:688
+#: dashboard/dashboard.slint:779
 msgid "Do not disturb is on"
 msgstr ""
 
-#: dashboard/dashboard.slint:691
+#: dashboard/dashboard.slint:782
 msgid "Clear all"
 msgstr ""
 
-#: dashboard/dashboard.slint:693
+#: dashboard/dashboard.slint:784
 msgid "Another notification daemon is running; LunaDash shows no history."
 msgstr ""
 
-#: dashboard/dashboard.slint:699 session/lock-screen.slint:199
+#: dashboard/dashboard.slint:790 session/lock-screen.slint:199
 msgid "You're all caught up"
 msgstr ""
 
-#: dashboard/dashboard.slint:757 state/desktop-menu.slint:53 welcome/welcome.slint:116
+#: dashboard/dashboard.slint:848 welcome/welcome.slint:116
 msgid "Dashboard"
 msgstr ""
 
-#: dashboard/dashboard.slint:758 state/panel-layout.slint:91
+#: dashboard/dashboard.slint:849 state/panel-layout.slint:91
 msgid "Media"
 msgstr ""
 
-#: dashboard/dashboard.slint:760 settings/settings.slint:1838
+#: dashboard/dashboard.slint:851 settings/settings.slint:1821
 msgid "Notifications"
 msgstr ""
 
-#: launcher/launcher.slint:106 wallpaper/library.slint:223
+#: launcher/launcher.slint:108 wallpaper/library.slint:223
 msgid "All"
 msgstr ""
 
-#: launcher/launcher.slint:107
+#: launcher/launcher.slint:109
 msgid "Internet"
 msgstr ""
 
-#: launcher/launcher.slint:108
+#: launcher/launcher.slint:110
 msgid "Office"
 msgstr ""
 
-#: launcher/launcher.slint:109 settings/settings.slint:1704
+#: launcher/launcher.slint:111 settings/settings.slint:1688
 msgid "Graphics"
 msgstr ""
 
-#: launcher/launcher.slint:110
+#: launcher/launcher.slint:112
 msgid "Multimedia"
 msgstr ""
 
-#: launcher/launcher.slint:111
+#: launcher/launcher.slint:113
 msgid "Development"
 msgstr ""
 
-#: launcher/launcher.slint:112
+#: launcher/launcher.slint:114
 msgid "Games"
 msgstr ""
 
-#: launcher/launcher.slint:113
+#: launcher/launcher.slint:115
 msgid "Education"
 msgstr ""
 
-#: launcher/launcher.slint:114 session/lock-screen.slint:164
+#: launcher/launcher.slint:116 session/lock-screen.slint:164
 msgid "System"
 msgstr ""
 
-#: launcher/launcher.slint:115
+#: launcher/launcher.slint:117
 msgid "Utilities"
 msgstr ""
 
-#: launcher/launcher.slint:179
+#: launcher/launcher.slint:181
 msgid "APPLICATIONS"
 msgstr ""
 
-#: launcher/launcher.slint:276 settings/settings.slint:874
+#: launcher/launcher.slint:278 settings/settings.slint:925
 msgid "Search applications"
 msgstr ""
 
-#: launcher/launcher.slint:332
+#: launcher/launcher.slint:334
 #, c-format
 msgid "No applications match “{}”"
 msgstr ""
 
-#: launcher/launcher.slint:332
+#: launcher/launcher.slint:334
 msgid "No applications in this category"
 msgstr ""
 
-#: launcher/launcher.slint:363
+#: launcher/launcher.slint:365
 msgid "Enter to open · Tab for the next category · right-click to pin to the dock · Esc to close"
 msgstr ""
 
@@ -329,7 +329,7 @@ msgstr ""
 msgid "{} entries"
 msgstr ""
 
-#: panel/clipboard-popup.slint:89 settings/settings.slint:1215 welcome/welcome.slint:110
+#: panel/clipboard-popup.slint:89 settings/settings.slint:1199 welcome/welcome.slint:110
 msgid "Clipboard"
 msgstr ""
 
@@ -349,7 +349,7 @@ msgstr ""
 msgid "Move the bar here"
 msgstr ""
 
-#: panel/editor.slint:238 settings/settings.slint:723 settings/settings.slint:1828
+#: panel/editor.slint:238 settings/settings.slint:758 settings/settings.slint:1812
 msgid "Arrange the bar"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 msgid "Screens"
 msgstr ""
 
-#: screencast/picker.slint:57 settings/settings.slint:1376 settings/settings.slint:1832
+#: screencast/picker.slint:57 settings/settings.slint:1360 settings/settings.slint:1816
 msgid "Windows"
 msgstr ""
 
@@ -489,7 +489,7 @@ msgstr ""
 msgid "No media"
 msgstr ""
 
-#: session/lock-screen.slint:167 settings/settings.slint:1696 widgets/widgets.slint:208
+#: session/lock-screen.slint:167 settings/settings.slint:1680 widgets/widgets.slint:208
 msgid "Processor"
 msgstr ""
 
@@ -497,7 +497,7 @@ msgstr ""
 msgid "Temperature"
 msgstr ""
 
-#: session/lock-screen.slint:172 settings/settings.slint:1725 widgets/widgets.slint:209
+#: session/lock-screen.slint:172 settings/settings.slint:1709 widgets/widgets.slint:209
 msgid "Memory"
 msgstr ""
 
@@ -547,1158 +547,1170 @@ msgstr ""
 msgid "Shut down"
 msgstr ""
 
-#: settings/settings.slint:97 settings/settings.slint:1821
+#: settings/settings.slint:96 settings/settings.slint:1805
 msgid "Change picture"
 msgstr ""
 
-#: settings/settings.slint:101 widgets/editor.slint:365
+#: settings/settings.slint:100 widgets/editor.slint:365
 msgid "Choose a picture"
 msgstr ""
 
-#: settings/settings.slint:107
+#: settings/settings.slint:106
 msgid "PROCESSOR"
 msgstr ""
 
-#: settings/settings.slint:108
+#: settings/settings.slint:107
 msgid "GRAPHICS"
 msgstr ""
 
-#: settings/settings.slint:109
+#: settings/settings.slint:108
 msgid "MEMORY"
 msgstr ""
 
-#: settings/settings.slint:110
+#: settings/settings.slint:109
 msgid "NETWORK"
 msgstr ""
 
-#: settings/settings.slint:115 settings/settings.slint:1837
+#: settings/settings.slint:114 settings/settings.slint:1820
 msgid "SYSTEM"
 msgstr ""
 
-#: settings/settings.slint:116 settings/settings.slint:1831
+#: settings/settings.slint:115 settings/settings.slint:1815
 msgid "DESKTOP"
 msgstr ""
 
-#: settings/settings.slint:117
+#: settings/settings.slint:116
 msgid "SCREEN"
 msgstr ""
 
-#: settings/settings.slint:118
+#: settings/settings.slint:117
 msgid "UPTIME"
 msgstr ""
 
-#: settings/settings.slint:135
+#: settings/settings.slint:134
 msgid "Audio lines on the desktop"
 msgstr ""
 
-#: settings/settings.slint:136 settings/settings.slint:306
+#: settings/settings.slint:135 settings/settings.slint:341
 msgid "Bottom"
 msgstr ""
 
-#: settings/settings.slint:136 settings/settings.slint:306
+#: settings/settings.slint:135 settings/settings.slint:341
 msgid "Top"
 msgstr ""
 
-#: settings/settings.slint:149 settings/settings.slint:761 settings/settings.slint:1828
+#: settings/settings.slint:148 settings/settings.slint:812 settings/settings.slint:1812
 msgid "Processor and memory"
 msgstr ""
 
-#: settings/settings.slint:150 settings/settings.slint:159
+#: settings/settings.slint:149 settings/settings.slint:158
 msgid "Together"
 msgstr ""
 
-#: settings/settings.slint:150 settings/settings.slint:159
+#: settings/settings.slint:149 settings/settings.slint:158
 msgid "Apart"
 msgstr ""
 
-#: settings/settings.slint:158 settings/settings.slint:766 settings/settings.slint:1828
+#: settings/settings.slint:157 settings/settings.slint:817 settings/settings.slint:1812
 msgid "Clock"
 msgstr ""
 
-#: settings/settings.slint:167 settings/settings.slint:1824
+#: settings/settings.slint:166 settings/settings.slint:1808
 msgid "Corners"
 msgstr ""
 
-#: settings/settings.slint:168 settings/settings.slint:1550
+#: settings/settings.slint:167 settings/settings.slint:1534
 msgid "Compact"
 msgstr ""
 
-#: settings/settings.slint:168 settings/settings.slint:403
+#: settings/settings.slint:167 settings/settings.slint:438
 msgid "Default"
 msgstr ""
 
-#: settings/settings.slint:168
+#: settings/settings.slint:167
 msgid "Round"
 msgstr ""
 
-#: settings/settings.slint:175 settings/settings.slint:1828
+#: settings/settings.slint:174 settings/settings.slint:1812
 msgid "Workspace indicator"
 msgstr ""
 
-#: settings/settings.slint:176
+#: settings/settings.slint:175
 msgid "Dots"
 msgstr ""
 
-#: settings/settings.slint:176
+#: settings/settings.slint:175
 msgid "Numbers"
 msgstr ""
 
-#: settings/settings.slint:184 settings/settings.slint:1820
+#: settings/settings.slint:190
+msgid "Fill"
+msgstr ""
+
+#: settings/settings.slint:191
+msgid "Solid"
+msgstr ""
+
+#: settings/settings.slint:191
+msgid "Tint"
+msgstr ""
+
+#: settings/settings.slint:191
+msgid "Outline only"
+msgstr ""
+
+#: settings/settings.slint:197
+msgid "Outline"
+msgstr ""
+
+#: settings/settings.slint:207
+msgid "Corner radius"
+msgstr ""
+
+#: settings/settings.slint:219 settings/settings.slint:1804
 msgid "Wallpaper and colours"
 msgstr ""
 
-#: settings/settings.slint:262 settings/settings.slint:326
+#: settings/settings.slint:297 settings/settings.slint:361
 msgid "Auto"
 msgstr ""
 
-#: settings/settings.slint:266
+#: settings/settings.slint:301
 msgid "Eyedropper"
 msgstr ""
 
-#: settings/settings.slint:293 settings/settings.slint:350 settings/settings.slint:1820
+#: settings/settings.slint:328 settings/settings.slint:385 settings/settings.slint:1804
 msgid "Transparency"
 msgstr ""
 
-#: settings/settings.slint:296
+#: settings/settings.slint:331
 msgid "Light and dark automatically"
 msgstr ""
 
-#: settings/settings.slint:302 settings/settings.slint:1820
+#: settings/settings.slint:337 settings/settings.slint:1804
 msgid "Bar and screen"
 msgstr ""
 
-#: settings/settings.slint:305 settings/settings.slint:1820
+#: settings/settings.slint:340 settings/settings.slint:1804
 msgid "Bar position"
 msgstr ""
 
-#: settings/settings.slint:306
+#: settings/settings.slint:341
 msgid "Left"
 msgstr ""
 
-#: settings/settings.slint:306
+#: settings/settings.slint:341
 msgid "Right"
 msgstr ""
 
-#: settings/settings.slint:322 settings/settings.slint:1824
+#: settings/settings.slint:357 settings/settings.slint:1808
 msgid "Theme"
 msgstr ""
 
-#: settings/settings.slint:325
+#: settings/settings.slint:360
 msgid "Mode"
 msgstr ""
 
-#: settings/settings.slint:333 settings/settings.slint:1824
+#: settings/settings.slint:368 settings/settings.slint:1808
 msgid "Colours from the wallpaper"
 msgstr ""
 
-#: settings/settings.slint:334
+#: settings/settings.slint:369
 msgid "LunaDash derives its palette from the current wallpaper."
 msgstr ""
 
-#: settings/settings.slint:340
+#: settings/settings.slint:375
 msgid "Application colours"
 msgstr ""
 
-#: settings/settings.slint:341
+#: settings/settings.slint:376
 msgid "GTK applications and Kitty use these colours too."
 msgstr ""
 
-#: settings/settings.slint:347 settings/settings.slint:1824
+#: settings/settings.slint:382 settings/settings.slint:1808
 msgid "Glass and shape"
 msgstr ""
 
-#: settings/settings.slint:351
+#: settings/settings.slint:386
 msgid "Translucent panels and popups."
 msgstr ""
 
-#: settings/settings.slint:357
+#: settings/settings.slint:392
 msgid "Glass opacity"
 msgstr ""
 
-#: settings/settings.slint:368 settings/settings.slint:1824
+#: settings/settings.slint:403 settings/settings.slint:1808
 msgid "Text size"
 msgstr ""
 
-#: settings/settings.slint:375
+#: settings/settings.slint:410
 msgid "Motion"
 msgstr ""
 
-#: settings/settings.slint:378 settings/settings.slint:1824
+#: settings/settings.slint:413 settings/settings.slint:1808
 msgid "Animations"
 msgstr ""
 
-#: settings/settings.slint:379
+#: settings/settings.slint:414
 msgid "Shell transitions and, on LunaDash, window animations."
 msgstr ""
 
-#: settings/settings.slint:385 settings/settings.slint:1824
+#: settings/settings.slint:420 settings/settings.slint:1808
 msgid "Animation speed"
 msgstr ""
 
-#: settings/settings.slint:386
+#: settings/settings.slint:421
 msgid "Fast"
 msgstr ""
 
-#: settings/settings.slint:386
+#: settings/settings.slint:421
 msgid "Normal"
 msgstr ""
 
-#: settings/settings.slint:386
+#: settings/settings.slint:421
 msgid "Relaxed"
 msgstr ""
 
-#: settings/settings.slint:397 settings/settings.slint:1824
+#: settings/settings.slint:432 settings/settings.slint:1808
 #, c-format
 msgid "Font · {}"
 msgstr ""
 
-#: settings/settings.slint:398
+#: settings/settings.slint:433
 msgid "Search installed fonts"
 msgstr ""
 
-#: settings/settings.slint:418 settings/settings.slint:1824
+#: settings/settings.slint:453 settings/settings.slint:1808
 #, c-format
 msgid "Palette · {}"
 msgstr ""
 
-#: settings/settings.slint:423
+#: settings/settings.slint:458
 msgid "LunaDash"
 msgstr ""
 
-#: settings/settings.slint:465
+#: settings/settings.slint:500
 msgid "Video · playing"
 msgstr ""
 
-#: settings/settings.slint:465
+#: settings/settings.slint:500
 msgid "Video"
 msgstr ""
 
-#: settings/settings.slint:471
+#: settings/settings.slint:506
 msgid "Video wallpapers play with mpvpaper. Install it to see this one move."
 msgstr ""
 
-#: settings/settings.slint:478 settings/settings.slint:1825
+#: settings/settings.slint:513 settings/settings.slint:1809
 msgid "Wallpaper library"
 msgstr ""
 
-#: settings/settings.slint:479
+#: settings/settings.slint:514
 msgid "Your library and LunaDash's own wallpapers."
 msgstr ""
 
-#: settings/settings.slint:479
+#: settings/settings.slint:514
 msgid "Browse your folders, or pick an image or video file."
 msgstr ""
 
-#: settings/settings.slint:482 wallpaper/gallery.slint:368
+#: settings/settings.slint:517 wallpaper/gallery.slint:370
 msgid "Choose file…"
 msgstr ""
 
-#: settings/settings.slint:482
+#: settings/settings.slint:517
 msgid "An image or a video."
 msgstr ""
 
-#: settings/settings.slint:483
+#: settings/settings.slint:518
 msgid "Browse folders"
 msgstr ""
 
-#: settings/settings.slint:484
+#: settings/settings.slint:519
 msgid "Change folder…"
 msgstr ""
 
-#: settings/settings.slint:484
+#: settings/settings.slint:519
 msgid "The one browsing starts in."
 msgstr ""
 
-#: settings/settings.slint:488 settings/settings.slint:1220 settings/settings.slint:1825
+#: settings/settings.slint:523 settings/settings.slint:1204 settings/settings.slint:1809
 msgid "Random wallpaper"
 msgstr ""
 
-#: settings/settings.slint:489
+#: settings/settings.slint:524
 msgid "Picks another image from the LunaDash wallpaper library."
 msgstr ""
 
-#: settings/settings.slint:495 settings/settings.slint:1740 settings/settings.slint:1833
+#: settings/settings.slint:530 settings/settings.slint:1724 settings/settings.slint:1817
 msgid "Display"
 msgstr ""
 
-#: settings/settings.slint:498 settings/settings.slint:1825
+#: settings/settings.slint:533 settings/settings.slint:1809
 msgid "Fit"
 msgstr ""
 
-#: settings/settings.slint:499
+#: settings/settings.slint:534
 msgid "Fill screen"
 msgstr ""
 
-#: settings/settings.slint:499
+#: settings/settings.slint:534
 msgid "Whole image"
 msgstr ""
 
-#: settings/settings.slint:499
+#: settings/settings.slint:534
 msgid "Stretch"
 msgstr ""
 
-#: settings/settings.slint:505 settings/settings.slint:1825
+#: settings/settings.slint:540 settings/settings.slint:1809
 msgid "Dim"
 msgstr ""
 
-#: settings/settings.slint:506
+#: settings/settings.slint:541
 msgid "Darkens the wallpaper so text and windows stand out."
 msgstr ""
 
-#: settings/settings.slint:517 settings/settings.slint:1825
+#: settings/settings.slint:552 settings/settings.slint:1809
 msgid "Transition"
 msgstr ""
 
-#: settings/settings.slint:518
+#: settings/settings.slint:553
 msgid "How a new wallpaper replaces the old one."
 msgstr ""
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Random"
 msgstr ""
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Fade"
 msgstr ""
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Wipe"
 msgstr ""
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Disc"
 msgstr ""
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Zoom"
 msgstr ""
 
-#: settings/settings.slint:534 settings/settings.slint:1826 widgets/editor.slint:298
+#: settings/settings.slint:569 settings/settings.slint:1810 widgets/editor.slint:298
 msgid "Arrange widgets"
 msgstr ""
 
-#: settings/settings.slint:535
+#: settings/settings.slint:570
 msgid "No widgets on the desktop"
 msgstr ""
 
-#: settings/settings.slint:535
+#: settings/settings.slint:570
 msgid "1 widget on the desktop"
 msgstr ""
 
-#: settings/settings.slint:535
+#: settings/settings.slint:570
 #, c-format
 msgid "{} widgets on the desktop"
 msgstr ""
 
-#: settings/settings.slint:536
+#: settings/settings.slint:571
 msgid "Move them, change their size and shape, add and remove them; nothing changes until you save."
 msgstr ""
 
-#: settings/settings.slint:541 settings/settings.slint:1826
+#: settings/settings.slint:576 settings/settings.slint:1810
 msgid "Audio lines"
 msgstr ""
 
-#: settings/settings.slint:545
+#: settings/settings.slint:580
 msgid "Height"
 msgstr ""
 
-#: settings/settings.slint:556 settings/settings.slint:1826 widgets/editor.slint:323
+#: settings/settings.slint:591 settings/settings.slint:1810 widgets/editor.slint:323
 msgid "Add a widget"
 msgstr ""
 
-#: settings/settings.slint:587 settings/settings.slint:1822
+#: settings/settings.slint:622 settings/settings.slint:1806
 msgid "Save the current look"
 msgstr ""
 
-#: settings/settings.slint:588
+#: settings/settings.slint:623
 msgid "Colours, font, panel, dock, wallpaper and widgets, under a name, to switch back to at any time."
 msgstr ""
 
-#: settings/settings.slint:594
+#: settings/settings.slint:629
 msgid "Name for the current look"
 msgstr ""
 
-#: settings/settings.slint:597 settings/settings.slint:687 widgets/editor.slint:303
+#: settings/settings.slint:632 settings/settings.slint:722 widgets/editor.slint:303
 msgid "Save"
 msgstr ""
 
-#: settings/settings.slint:607
+#: settings/settings.slint:642
 msgid "In use"
 msgstr ""
 
-#: settings/settings.slint:607
+#: settings/settings.slint:642
 msgid "Saved look"
 msgstr ""
 
-#: settings/settings.slint:610
+#: settings/settings.slint:645
 msgid "Delete this profile?"
 msgstr ""
 
-#: settings/settings.slint:611
+#: settings/settings.slint:646
 msgid "Delete"
 msgstr ""
 
-#: settings/settings.slint:612
+#: settings/settings.slint:647
 msgid "Keep"
 msgstr ""
 
-#: settings/settings.slint:613
+#: settings/settings.slint:648
 msgid "Apply"
 msgstr ""
 
-#: settings/settings.slint:614
+#: settings/settings.slint:649
 msgid "Update"
 msgstr ""
 
-#: settings/settings.slint:665
+#: settings/settings.slint:700
 msgid "Edit command"
 msgstr ""
 
-#: settings/settings.slint:665 settings/settings.slint:1829 settings/settings.slint:1836
+#: settings/settings.slint:700 settings/settings.slint:1813
 msgid "Your own command"
 msgstr ""
 
-#: settings/settings.slint:669
+#: settings/settings.slint:704
 msgid "Name"
 msgstr ""
 
-#: settings/settings.slint:671
+#: settings/settings.slint:706
 msgid "System monitor"
 msgstr ""
 
-#: settings/settings.slint:677
+#: settings/settings.slint:712
 msgid "A program and its arguments. It starts without a shell: quotes group words, but pipes, variables and ; reach the program as text."
 msgstr ""
 
-#: settings/settings.slint:687
+#: settings/settings.slint:722
 msgid "Add command"
 msgstr ""
 
-#: settings/settings.slint:724
+#: settings/settings.slint:759
 msgid "Drag its items and edges on the bar itself. Right-click the bar to start too."
 msgstr ""
 
-#: settings/settings.slint:729
+#: settings/settings.slint:764
 msgid "Applications and commands"
 msgstr ""
 
-#: settings/settings.slint:730
+#: settings/settings.slint:765
 msgid "Buttons of your own on the bar."
 msgstr ""
 
-#: settings/settings.slint:735 settings/settings.slint:1828
+#: settings/settings.slint:770 settings/settings.slint:1812
 msgid "Bar opacity"
 msgstr ""
 
-#: settings/settings.slint:736
+#: settings/settings.slint:771
 msgid "Also the panels and popouts that open from it."
 msgstr ""
 
-#: settings/settings.slint:746 settings/settings.slint:1828 state/panel-layout.slint:90
+#: settings/settings.slint:781
+msgid "Focused window"
+msgstr ""
+
+#: settings/settings.slint:789
+msgid "Current workspace"
+msgstr ""
+
+#: settings/settings.slint:797 settings/settings.slint:1812 state/panel-layout.slint:90
 msgid "Window title"
 msgstr ""
 
-#: settings/settings.slint:749
+#: settings/settings.slint:800
 msgid "Length"
 msgstr ""
 
-#: settings/settings.slint:750
+#: settings/settings.slint:801
 msgid "Longer titles are cut short with “…”."
 msgstr ""
 
-#: settings/settings.slint:762 settings/settings.slint:767 settings/settings.slint:1034
+#: settings/settings.slint:813 settings/settings.slint:818 settings/settings.slint:998
 msgid "Layout"
 msgstr ""
 
-#: settings/settings.slint:769 settings/settings.slint:1828
+#: settings/settings.slint:820 settings/settings.slint:1812
 msgid "24-hour clock"
 msgstr ""
 
-#: settings/settings.slint:770
+#: settings/settings.slint:821
 msgid "Show seconds"
 msgstr ""
 
-#: settings/settings.slint:771
+#: settings/settings.slint:822
 msgid "Show the date"
 msgstr ""
 
-#: settings/settings.slint:772
+#: settings/settings.slint:823
 msgid "Weeks start on Monday"
 msgstr ""
 
-#: settings/settings.slint:775 settings/settings.slint:911 settings/settings.slint:1828
+#: settings/settings.slint:826 settings/settings.slint:962 settings/settings.slint:1812
 msgid "Launcher button"
 msgstr ""
 
-#: settings/settings.slint:777
+#: settings/settings.slint:828
 msgid "This system"
 msgstr ""
 
-#: settings/settings.slint:820
+#: settings/settings.slint:871
 msgid "Arrange the bar by dragging"
 msgstr ""
 
-#: settings/settings.slint:821
+#: settings/settings.slint:872
 msgid "Here they are in order: from the left, or from the top in a side bar."
 msgstr ""
 
-#: settings/settings.slint:829
+#: settings/settings.slint:880
 msgid "Only in a top or bottom bar"
 msgstr ""
 
-#: settings/settings.slint:848 settings/settings.slint:984
+#: settings/settings.slint:899
 msgid "Add"
 msgstr ""
 
-#: settings/settings.slint:873 settings/settings.slint:1829
+#: settings/settings.slint:924 settings/settings.slint:1813
 msgid "Application launcher"
 msgstr ""
 
-#: settings/settings.slint:890
+#: settings/settings.slint:941
 msgid "Shown beside its icon in a top or bottom bar. Empty: the icon alone."
 msgstr ""
 
-#: settings/settings.slint:898 settings/settings.slint:1021 settings/settings.slint:1319
+#: settings/settings.slint:949 settings/settings.slint:1303
 msgid "Restore defaults"
 msgstr ""
 
-#: settings/settings.slint:910
+#: settings/settings.slint:961
 msgid "Show the dock"
 msgstr ""
 
-#: settings/settings.slint:915 settings/settings.slint:1830
+#: settings/settings.slint:966 settings/settings.slint:1814
 msgid "Hide automatically"
 msgstr ""
 
-#: settings/settings.slint:916
+#: settings/settings.slint:967
 msgid "Slides away until the pointer reaches the bottom edge."
 msgstr ""
 
-#: settings/settings.slint:923 settings/settings.slint:1830
+#: settings/settings.slint:974 settings/settings.slint:1814
 msgid "Icon size"
 msgstr ""
 
-#: settings/settings.slint:924
+#: settings/settings.slint:975
 msgid "Small"
 msgstr ""
 
-#: settings/settings.slint:924
+#: settings/settings.slint:975
 msgid "Medium"
 msgstr ""
 
-#: settings/settings.slint:924
+#: settings/settings.slint:975
 msgid "Large"
 msgstr ""
 
-#: settings/settings.slint:931 settings/settings.slint:1830
+#: settings/settings.slint:982 settings/settings.slint:1814
 msgid "Pinned applications"
 msgstr ""
 
-#: settings/settings.slint:932
+#: settings/settings.slint:983
 #, c-format
 msgid "{} pinned. Right-click an application in the launcher or dock to pin or unpin it."
 msgstr ""
 
-#: settings/settings.slint:933
+#: settings/settings.slint:984
 msgid "Unpin all"
 msgstr ""
 
-#: settings/settings.slint:965
-msgid "Only on LunaDash"
-msgstr ""
-
-#: settings/settings.slint:989
-msgid "A line between groups of entries."
-msgstr ""
-
-#: settings/settings.slint:1013
-msgid "Shown in the menu. Empty: the command itself."
-msgstr ""
-
-#: settings/settings.slint:1038 settings/settings.slint:1832
+#: settings/settings.slint:1002 settings/settings.slint:1816
 msgid "Tiling"
 msgstr ""
 
-#: settings/settings.slint:1039
-msgid "Windows split the screen between them; each new one splits the focused window. Drop a window onto another to split it there, and drag the gap between two windows to resize them."
+#: settings/settings.slint:1003
+msgid "Windows split the screen between them; each new one splits the focused window. Drop a window onto another to split it there, and drag the gap between two windows to resize them. Meta+C, while dragging too, floats a window above the tiles or puts it back."
 msgstr ""
 
-#: settings/settings.slint:1044
+#: settings/settings.slint:1008
 msgid "Gaps between windows"
 msgstr ""
 
-#: settings/settings.slint:1055
+#: settings/settings.slint:1019
 msgid "Gaps at the screen edges"
 msgstr ""
 
-#: settings/settings.slint:1065
+#: settings/settings.slint:1030
+msgid "Others fill in after a corner resize"
+msgstr ""
+
+#: settings/settings.slint:1031
+msgid "Off: dragging a window's corner changes its own size and the other windows stay. On: they make room, as when dragging the gap between windows."
+msgstr ""
+
+#: settings/settings.slint:1037
 msgid "Look"
 msgstr ""
 
-#: settings/settings.slint:1069 settings/settings.slint:1832
+#: settings/settings.slint:1041 settings/settings.slint:1816
 msgid "Window opacity"
 msgstr ""
 
-#: settings/settings.slint:1070
+#: settings/settings.slint:1042
 msgid "Unfocused content shows the blurred wallpaper through it."
 msgstr ""
 
-#: settings/settings.slint:1079 settings/settings.slint:1832
+#: settings/settings.slint:1051
+msgid "Frame around the focused window"
+msgstr ""
+
+#: settings/settings.slint:1056
+msgid "Frame colour"
+msgstr ""
+
+#: settings/settings.slint:1062 settings/settings.slint:1816
 msgid "Blur"
 msgstr ""
 
-#: settings/settings.slint:1085
+#: settings/settings.slint:1068
 msgid "Blur strength"
 msgstr ""
 
-#: settings/settings.slint:1129
+#: settings/settings.slint:1112
 msgid "Press the new keys…"
 msgstr ""
 
-#: settings/settings.slint:1185
+#: settings/settings.slint:1168
 msgid "Focus the window on the left"
 msgstr ""
 
-#: settings/settings.slint:1186
+#: settings/settings.slint:1169
 msgid "Focus the window on the right"
 msgstr ""
 
-#: settings/settings.slint:1187
+#: settings/settings.slint:1170
 msgid "Focus the window above"
 msgstr ""
 
-#: settings/settings.slint:1188
+#: settings/settings.slint:1171
 msgid "Focus the window below"
 msgstr ""
 
-#: settings/settings.slint:1189
+#: settings/settings.slint:1172
 msgid "Move the window left"
 msgstr ""
 
-#: settings/settings.slint:1190
+#: settings/settings.slint:1173
 msgid "Move the window right"
 msgstr ""
 
-#: settings/settings.slint:1191
+#: settings/settings.slint:1174
 msgid "Move the window up"
 msgstr ""
 
-#: settings/settings.slint:1192
+#: settings/settings.slint:1175
 msgid "Move the window down"
 msgstr ""
 
-#: settings/settings.slint:1193
+#: settings/settings.slint:1176
 msgid "Split the other way"
 msgstr ""
 
-#: settings/settings.slint:1194
+#: settings/settings.slint:1177
 #, c-format
 msgid "Resize in its split {}"
 msgstr ""
 
-#: settings/settings.slint:1195
+#: settings/settings.slint:1178
 msgid "Maximize"
 msgstr ""
 
-#: settings/settings.slint:1196 welcome/welcome.slint:102
+#: settings/settings.slint:1179
+msgid "Float or tile the window"
+msgstr ""
+
+#: settings/settings.slint:1180 welcome/welcome.slint:102
 msgid "Fullscreen"
 msgstr ""
 
-#: settings/settings.slint:1197 welcome/welcome.slint:109
+#: settings/settings.slint:1181 welcome/welcome.slint:109
 msgid "Close window"
 msgstr ""
 
-#: settings/settings.slint:1198
+#: settings/settings.slint:1182
 msgid "Minimize window"
 msgstr ""
 
-#: settings/settings.slint:1199
+#: settings/settings.slint:1183
 msgid "Scratchpad"
 msgstr ""
 
-#: settings/settings.slint:1200
+#: settings/settings.slint:1184
 #, c-format
 msgid "Workspace {}"
 msgstr ""
 
-#: settings/settings.slint:1201
+#: settings/settings.slint:1185
 msgid "Previous workspace"
 msgstr ""
 
-#: settings/settings.slint:1202
+#: settings/settings.slint:1186
 msgid "Next workspace"
 msgstr ""
 
-#: settings/settings.slint:1203
+#: settings/settings.slint:1187
 #, c-format
 msgid "Move the window to workspace {}"
 msgstr ""
 
-#: settings/settings.slint:1204
+#: settings/settings.slint:1188
 msgid "Move the window to the previous workspace"
 msgstr ""
 
-#: settings/settings.slint:1205
+#: settings/settings.slint:1189
 msgid "Move the window to the next workspace"
 msgstr ""
 
-#: settings/settings.slint:1206 welcome/welcome.slint:103
+#: settings/settings.slint:1190 welcome/welcome.slint:103
 msgid "Overview"
 msgstr ""
 
-#: settings/settings.slint:1207
+#: settings/settings.slint:1191
 msgid "Close the overview"
 msgstr ""
 
-#: settings/settings.slint:1208
+#: settings/settings.slint:1192
 #, c-format
 msgid "Run {}"
 msgstr ""
 
-#: settings/settings.slint:1209 state/desktop-menu.slint:48 welcome/welcome.slint:105
+#: settings/settings.slint:1193 welcome/welcome.slint:105
 msgid "Terminal"
 msgstr ""
 
-#: settings/settings.slint:1210 state/desktop-menu.slint:49 welcome/welcome.slint:107
+#: settings/settings.slint:1194 welcome/welcome.slint:107
 msgid "Files"
 msgstr ""
 
-#: settings/settings.slint:1211
+#: settings/settings.slint:1195
 msgid "Browser"
 msgstr ""
 
-#: settings/settings.slint:1212 settings/settings.slint:1546 welcome/welcome.slint:101
+#: settings/settings.slint:1196 settings/settings.slint:1530 welcome/welcome.slint:101
 msgid "Launcher"
 msgstr ""
 
-#: settings/settings.slint:1213
+#: settings/settings.slint:1197
 msgid "Orbit"
 msgstr ""
 
-#: settings/settings.slint:1214 welcome/welcome.slint:108
+#: settings/settings.slint:1198 welcome/welcome.slint:108
 msgid "Control center"
 msgstr ""
 
-#: settings/settings.slint:1216
+#: settings/settings.slint:1200
 msgid "Power menu"
 msgstr ""
 
-#: settings/settings.slint:1217 state/desktop-menu.slint:56
+#: settings/settings.slint:1201
 msgid "Lock screen"
 msgstr ""
 
-#: settings/settings.slint:1218 welcome/welcome.slint:104
+#: settings/settings.slint:1202 welcome/welcome.slint:104
 msgid "Screenshot"
 msgstr ""
 
-#: settings/settings.slint:1219 wallpaper/library.slint:151 welcome/welcome.slint:106
+#: settings/settings.slint:1203 wallpaper/library.slint:151 welcome/welcome.slint:106
 msgid "Wallpapers"
 msgstr ""
 
-#: settings/settings.slint:1221 settings/settings.slint:1415 settings/settings.slint:1833
+#: settings/settings.slint:1205 settings/settings.slint:1399 settings/settings.slint:1817
 msgid "Night light"
 msgstr ""
 
-#: settings/settings.slint:1280
+#: settings/settings.slint:1264
 msgid "That key cannot be bound."
 msgstr ""
 
-#: settings/settings.slint:1285
+#: settings/settings.slint:1269
 msgid "Keys outside the overview need Super or Alt."
 msgstr ""
 
-#: settings/settings.slint:1292
+#: settings/settings.slint:1276
 #, c-format
 msgid "{} already runs {}."
 msgstr ""
 
-#: settings/settings.slint:1299
+#: settings/settings.slint:1283
 #, c-format
 msgid "{} now runs {}."
 msgstr ""
 
-#: settings/settings.slint:1314
+#: settings/settings.slint:1298
 msgid "Keys and the actions they run"
 msgstr ""
 
-#: settings/settings.slint:1316
+#: settings/settings.slint:1300
 msgid "The pencil records new keys; Esc cancels."
 msgstr ""
 
-#: settings/settings.slint:1330 settings/settings.slint:1835
+#: settings/settings.slint:1314 settings/settings.slint:1819
 msgid "Add a shortcut"
 msgstr ""
 
-#: settings/settings.slint:1334
+#: settings/settings.slint:1318
 msgid "Action"
 msgstr ""
 
-#: settings/settings.slint:1335
+#: settings/settings.slint:1319
 msgid "With its arguments: spawn kitty, focus-workspace 3, resize-split +10%."
 msgstr ""
 
-#: settings/settings.slint:1340
+#: settings/settings.slint:1324
 msgid "Where"
 msgstr ""
 
-#: settings/settings.slint:1341
+#: settings/settings.slint:1325
 msgid "Everywhere"
 msgstr ""
 
-#: settings/settings.slint:1341 settings/settings.slint:1379
+#: settings/settings.slint:1325 settings/settings.slint:1363
 msgid "In the overview"
 msgstr ""
 
-#: settings/settings.slint:1358
+#: settings/settings.slint:1342
 msgid "Keys"
 msgstr ""
 
-#: settings/settings.slint:1362
+#: settings/settings.slint:1346
 msgid "Press the keys, with Super or Alt; Esc cancels."
 msgstr ""
 
-#: settings/settings.slint:1367
+#: settings/settings.slint:1351
 msgid "Press the keys…"
 msgstr ""
 
-#: settings/settings.slint:1367
+#: settings/settings.slint:1351
 msgid "Record keys"
 msgstr ""
 
-#: settings/settings.slint:1377 state/panel-layout.slint:88
+#: settings/settings.slint:1361 state/panel-layout.slint:88
 msgid "Workspaces"
 msgstr ""
 
-#: settings/settings.slint:1378
+#: settings/settings.slint:1362
 msgid "Applications and desktop"
 msgstr ""
 
-#: settings/settings.slint:1407 settings/settings.slint:1833
+#: settings/settings.slint:1391 settings/settings.slint:1817
 msgid "Screen brightness"
 msgstr ""
 
-#: settings/settings.slint:1416
+#: settings/settings.slint:1400
 msgid "Warmer colours that are easier on the eyes in the evening (Super+N)."
 msgstr ""
 
-#: settings/settings.slint:1422 settings/settings.slint:1833
+#: settings/settings.slint:1406 settings/settings.slint:1817
 msgid "Colour temperature"
 msgstr ""
 
-#: settings/settings.slint:1434 settings/settings.slint:1833
+#: settings/settings.slint:1418 settings/settings.slint:1817
 msgid "Cursor size"
 msgstr ""
 
-#: settings/settings.slint:1435
+#: settings/settings.slint:1419
 msgid "Takes effect after signing in again."
 msgstr ""
 
-#: settings/settings.slint:1450 settings/settings.slint:1834
+#: settings/settings.slint:1434 settings/settings.slint:1818
 msgid "Pointer speed"
 msgstr ""
 
-#: settings/settings.slint:1459 settings/settings.slint:1834
+#: settings/settings.slint:1443 settings/settings.slint:1818
 msgid "Scroll speed"
 msgstr ""
 
-#: settings/settings.slint:1469 settings/settings.slint:1834
+#: settings/settings.slint:1453 settings/settings.slint:1818
 msgid "Pointer acceleration"
 msgstr ""
 
-#: settings/settings.slint:1470
+#: settings/settings.slint:1454
 msgid "The faster you move, the further the pointer goes."
 msgstr ""
 
-#: settings/settings.slint:1476 settings/settings.slint:1834
+#: settings/settings.slint:1460 settings/settings.slint:1818
 msgid "Natural scrolling"
 msgstr ""
 
-#: settings/settings.slint:1477
+#: settings/settings.slint:1461
 msgid "The page moves the way you scroll, as on a phone."
 msgstr ""
 
-#: settings/settings.slint:1487
+#: settings/settings.slint:1471
 msgid "Touchpad"
 msgstr ""
 
-#: settings/settings.slint:1492 settings/settings.slint:1834
+#: settings/settings.slint:1476 settings/settings.slint:1818
 msgid "Tap to click"
 msgstr ""
 
-#: settings/settings.slint:1498 settings/settings.slint:1834
+#: settings/settings.slint:1482 settings/settings.slint:1818
 msgid "Ignore while typing"
 msgstr ""
 
-#: settings/settings.slint:1499
+#: settings/settings.slint:1483
 msgid "Palms on the touchpad do not move the pointer."
 msgstr ""
 
-#: settings/settings.slint:1505
+#: settings/settings.slint:1489
 msgid "Mouse"
 msgstr ""
 
-#: settings/settings.slint:1516
+#: settings/settings.slint:1500
 msgid "Another notification daemon is running."
 msgstr ""
 
-#: settings/settings.slint:1517
+#: settings/settings.slint:1501
 msgid "Stop it to use LunaDash notifications."
 msgstr ""
 
-#: settings/settings.slint:1519 settings/settings.slint:1838
+#: settings/settings.slint:1503 settings/settings.slint:1821
 msgid "Pop-ups"
 msgstr ""
 
-#: settings/settings.slint:1519
+#: settings/settings.slint:1503
 msgid "Show new notifications in the corner."
 msgstr ""
 
-#: settings/settings.slint:1523
+#: settings/settings.slint:1507
 msgid "Only critical notifications pop up."
 msgstr ""
 
-#: settings/settings.slint:1529 settings/settings.slint:1838
+#: settings/settings.slint:1513 settings/settings.slint:1821
 msgid "Position"
 msgstr ""
 
-#: settings/settings.slint:1530
+#: settings/settings.slint:1514
 msgid "Top right"
 msgstr ""
 
-#: settings/settings.slint:1530
+#: settings/settings.slint:1514
 msgid "Top centre"
 msgstr ""
 
-#: settings/settings.slint:1530
+#: settings/settings.slint:1514
 msgid "Bottom right"
 msgstr ""
 
-#: settings/settings.slint:1536
+#: settings/settings.slint:1520
 msgid "Pop-up duration"
 msgstr ""
 
-#: settings/settings.slint:1549 settings/settings.slint:1838
+#: settings/settings.slint:1533 settings/settings.slint:1821
 msgid "Launcher layout"
 msgstr ""
 
-#: settings/settings.slint:1550
+#: settings/settings.slint:1534
 msgid "Comfortable"
 msgstr ""
 
-#: settings/settings.slint:1562 settings/settings.slint:1839
+#: settings/settings.slint:1546 settings/settings.slint:1822
 msgid "Lock after inactivity"
 msgstr ""
 
-#: settings/settings.slint:1563
+#: settings/settings.slint:1547
 msgid "Never"
 msgstr ""
 
-#: settings/settings.slint:1572 settings/settings.slint:1839
+#: settings/settings.slint:1556 settings/settings.slint:1822
 msgid "Lock before sleep"
 msgstr ""
 
-#: settings/settings.slint:1579 settings/settings.slint:1839
+#: settings/settings.slint:1563 settings/settings.slint:1822
 msgid "Keep the screen awake"
 msgstr ""
 
-#: settings/settings.slint:1579
+#: settings/settings.slint:1563
 msgid "Until LunaDash restarts."
 msgstr ""
 
-#: settings/settings.slint:1583 settings/settings.slint:1839
+#: settings/settings.slint:1567 settings/settings.slint:1822
 msgid "Weather on the lock screen"
 msgstr ""
 
-#: settings/settings.slint:1585
+#: settings/settings.slint:1569
 msgid "A town, looked up at open-meteo.com every half hour; empty for none. Press Enter to keep it."
 msgstr ""
 
-#: settings/settings.slint:1589
+#: settings/settings.slint:1573
 msgid "Town"
 msgstr ""
 
-#: settings/settings.slint:1594
+#: settings/settings.slint:1578
 msgid "Lock now"
 msgstr ""
 
-#: settings/settings.slint:1666
+#: settings/settings.slint:1650
 #, c-format
 msgid "Desktop shell written in Slint, running on SlintLu {}"
 msgstr ""
 
-#: settings/settings.slint:1693 settings/settings.slint:1841
+#: settings/settings.slint:1677 settings/settings.slint:1824
 msgid "Hardware"
 msgstr ""
 
-#: settings/settings.slint:1698
+#: settings/settings.slint:1682
 #, c-format
 msgid "{} cores · {} threads"
 msgstr ""
 
-#: settings/settings.slint:1709
+#: settings/settings.slint:1693
 #, c-format
 msgid "Video memory {}"
 msgstr ""
 
-#: settings/settings.slint:1727
+#: settings/settings.slint:1711
 #, c-format
 msgid "{} in use"
 msgstr ""
 
-#: settings/settings.slint:1732
+#: settings/settings.slint:1716
 msgid "Storage"
 msgstr ""
 
-#: settings/settings.slint:1734
+#: settings/settings.slint:1718
 #, c-format
 msgid "{}% of the system disk used"
 msgstr ""
 
-#: settings/settings.slint:1740
+#: settings/settings.slint:1724
 msgid "Displays"
 msgstr ""
 
-#: settings/settings.slint:1743
+#: settings/settings.slint:1727
 #, c-format
 msgid "scale {}"
 msgstr ""
 
-#: settings/settings.slint:1750 settings/settings.slint:1841
+#: settings/settings.slint:1734 settings/settings.slint:1824
 msgid "Software"
 msgstr ""
 
-#: settings/settings.slint:1756
+#: settings/settings.slint:1740
 #, c-format
 msgid "{} packages"
 msgstr ""
 
-#: settings/settings.slint:1759
+#: settings/settings.slint:1743
 msgid "Desktop"
 msgstr ""
 
-#: settings/settings.slint:1759
+#: settings/settings.slint:1743
 #, c-format
 msgid "{} renderer"
 msgstr ""
 
-#: settings/settings.slint:1760
+#: settings/settings.slint:1744
 msgid "Shell"
 msgstr ""
 
-#: settings/settings.slint:1761
+#: settings/settings.slint:1745
 msgid "Show welcome"
 msgstr ""
 
-#: settings/settings.slint:1762 settings/settings.slint:1841
+#: settings/settings.slint:1746 settings/settings.slint:1824
 msgid "Reload shell"
 msgstr ""
 
-#: settings/settings.slint:1819
+#: settings/settings.slint:1803
 msgid "OVERVIEW"
 msgstr ""
 
-#: settings/settings.slint:1820
+#: settings/settings.slint:1804
 msgid "Quick"
 msgstr ""
 
-#: settings/settings.slint:1821
+#: settings/settings.slint:1805
 msgid "Account"
 msgstr ""
 
-#: settings/settings.slint:1823
+#: settings/settings.slint:1807
 msgid "LOOK"
 msgstr ""
 
-#: settings/settings.slint:1826 state/panel-layout.slint:96
+#: settings/settings.slint:1810 state/panel-layout.slint:96
 msgid "Desktop widgets"
 msgstr ""
 
-#: settings/settings.slint:1827
+#: settings/settings.slint:1811
 msgid "BAR"
 msgstr ""
 
-#: settings/settings.slint:1828
+#: settings/settings.slint:1812
 msgid "Panel"
 msgstr ""
 
-#: settings/settings.slint:1829
+#: settings/settings.slint:1813
 msgid "Panel items"
 msgstr ""
 
-#: settings/settings.slint:1830 welcome/welcome.slint:117
+#: settings/settings.slint:1814 welcome/welcome.slint:117
 msgid "Dock"
 msgstr ""
 
-#: settings/settings.slint:1832
+#: settings/settings.slint:1816
 msgid "Stacking"
 msgstr ""
 
-#: settings/settings.slint:1832
+#: settings/settings.slint:1816
 msgid "Gaps"
 msgstr ""
 
-#: settings/settings.slint:1834
+#: settings/settings.slint:1818
 msgid "Mouse & touchpad"
 msgstr ""
 
-#: settings/settings.slint:1835 welcome/welcome.slint:100
+#: settings/settings.slint:1819 welcome/welcome.slint:100
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: settings/settings.slint:1836
-msgid "Desktop menu"
-msgstr ""
-
-#: settings/settings.slint:1839
+#: settings/settings.slint:1822
 msgid "Power & lock"
 msgstr ""
 
-#: settings/settings.slint:1840
+#: settings/settings.slint:1823
 msgid "Language"
 msgstr ""
 
-#: settings/settings.slint:1841
+#: settings/settings.slint:1824
 msgid "About"
 msgstr ""
 
-#: settings/settings.slint:1858
+#: settings/settings.slint:1841
 msgid "SETTINGS"
 msgstr ""
 
-#: settings/settings.slint:1859
+#: settings/settings.slint:1842
 msgid "Search settings…"
 msgstr ""
 
-#: settings/settings.slint:1924
+#: settings/settings.slint:1907
 msgid "Advanced"
 msgstr ""
 
-#: state/desktop-menu.slint:47 state/panel-layout.slint:87
+#: state/panel-layout.slint:87
 msgid "Applications"
-msgstr ""
-
-#: state/desktop-menu.slint:50
-msgid "Change wallpaper…"
-msgstr ""
-
-#: state/desktop-menu.slint:52
-msgid "Arrange widgets…"
-msgstr ""
-
-#: state/desktop-menu.slint:54
-msgid "Display settings"
-msgstr ""
-
-#: state/desktop-menu.slint:55 state/panel-layout.slint:97 welcome/welcome.slint:118
-msgid "Settings"
-msgstr ""
-
-#: state/desktop-menu.slint:57
-msgid "Power…"
-msgstr ""
-
-#: state/desktop-menu.slint:58 state/panel-layout.slint:100
-msgid "Separator"
 msgstr ""
 
 #: state/panel-layout.slint:89
@@ -1713,12 +1725,20 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+#: state/panel-layout.slint:97 welcome/welcome.slint:118
+msgid "Settings"
+msgstr ""
+
 #: state/panel-layout.slint:98
 msgid "Power"
 msgstr ""
 
 #: state/panel-layout.slint:99
 msgid "Spacer"
+msgstr ""
+
+#: state/panel-layout.slint:100
+msgid "Separator"
 msgstr ""
 
 #: state/panel-layout.slint:105
@@ -1881,43 +1901,39 @@ msgstr ""
 msgid "A few words of your own."
 msgstr ""
 
-#: wallpaper/desktop-menu.slint:117
-msgid "No entries. Choose them in Settings → Desktop menu."
-msgstr ""
-
-#: wallpaper/gallery.slint:158
+#: wallpaper/gallery.slint:160
 msgid "LunaDash wallpapers"
 msgstr ""
 
-#: wallpaper/gallery.slint:159
+#: wallpaper/gallery.slint:161
 msgid "Pictures"
 msgstr ""
 
-#: wallpaper/gallery.slint:160
+#: wallpaper/gallery.slint:162
 msgid "Videos"
 msgstr ""
 
-#: wallpaper/gallery.slint:161
+#: wallpaper/gallery.slint:163
 msgid "Downloads"
 msgstr ""
 
-#: wallpaper/gallery.slint:162
+#: wallpaper/gallery.slint:164
 msgid "Home"
 msgstr ""
 
-#: wallpaper/gallery.slint:324
+#: wallpaper/gallery.slint:326
 msgid "Search or type a path"
 msgstr ""
 
-#: wallpaper/gallery.slint:360
+#: wallpaper/gallery.slint:362
 msgid "Other folder…"
 msgstr ""
 
-#: wallpaper/gallery.slint:439
+#: wallpaper/gallery.slint:441
 msgid "No pictures match."
 msgstr ""
 
-#: wallpaper/gallery.slint:440
+#: wallpaper/gallery.slint:442
 #, c-format
 msgid "No images in {}. Pick a place with the grid button or another folder."
 msgstr ""
@@ -1975,15 +1991,15 @@ msgstr ""
 msgid "Search wallpapers…"
 msgstr ""
 
-#: wallpaper/wallpaper.slint:54
+#: wallpaper/wallpaper.slint:52
 msgid "Choose a wallpaper"
 msgstr ""
 
-#: wallpaper/wallpaper.slint:58
+#: wallpaper/wallpaper.slint:56
 msgid "Choose a wallpaper folder"
 msgstr ""
 
-#: wallpaper/wallpaper.slint:69
+#: wallpaper/wallpaper.slint:67
 msgid "Choose the wallpaper library folder"
 msgstr ""
 
@@ -2089,36 +2105,4 @@ msgstr ""
 
 #: widgets/widgets.slint:494
 msgid "This widget is no longer available"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Fill"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Solid"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Tint"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Outline only"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Outline"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Corner radius"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Focused window"
-msgstr ""
-
-#: settings/settings.slint
-msgid "Current workspace"
 msgstr ""

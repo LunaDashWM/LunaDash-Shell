@@ -6,7 +6,6 @@ import { PanelWindow, Layer, KeyboardMode, ExclusiveMode, Switcher, SwitcherEntr
 import { ScrollArea } from "../components/scroll.slint";
 import { Style } from "../style/style.slint";
 import { UI } from "../state/ui.slint";
-import { Icon } from "../components/icon.slint";
 import { StateLayer } from "../components/controls.slint";
 
 // A window: its picture (the compositor's, once taken; its icon until then) with its icon in a
@@ -44,13 +43,12 @@ component WindowTile inherits Rectangle {
             source: root.entry.preview;
             image-fit: contain;
         }
-        if root.entry.preview.width == 0 && root.entry.icon.width > 0: Image {
+        if root.entry.preview.width == 0: Image {
             width: 72px;
             height: 72px;
-            source: root.entry.icon;
+            source: root.entry.icon.width > 0 ? root.entry.icon : Style.window-icon;
             image-fit: contain;
         }
-        if root.entry.preview.width == 0 && root.entry.icon.width == 0: Icon { name: "window"; width: 44px; height: 44px; color: Style.muted; }
         StateLayer { border-radius: parent.border-radius; hovered: touch.has-hover && !root.selected; pressed: touch.pressed; }
     }
     // The application's icon on the picture's corner.
@@ -65,8 +63,7 @@ component WindowTile inherits Rectangle {
         background: Style.sheet;
         drop-shadow-blur: 10px;
         drop-shadow-color: Style.shadow;
-        if root.entry.icon.width > 0: Image { width: 28px; height: 28px; source: root.entry.icon; image-fit: contain; }
-        if root.entry.icon.width == 0: Icon { name: "window"; width: 22px; height: 22px; color: Style.text; }
+        Image { width: 28px; height: 28px; source: root.entry.icon.width > 0 ? root.entry.icon : Style.window-icon; image-fit: contain; }
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -102,7 +99,7 @@ component WorkspaceTile inherits Rectangle {
                 visible: i < 4;
                 width: i < 4 ? 30px : 0px;
                 height: 30px;
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 source: icon;
                 image-fit: contain;
             }
@@ -144,7 +141,7 @@ export component WindowSwitcher inherits PanelWindow {
     TouchArea { clicked => { Switcher.cancel(); } }
     card := Rectangle {
         property <length> grid-width: root.columns * (root.tile-width + root.gap) - root.gap;
-        x: (parent.width - self.width) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
         y: (parent.height - self.height) / 2 + (1 - root.appear) * 24px;
         width: min(root.width - 40px, max(360px, self.grid-width) + 2 * Style.spacing-xl);
         height: min(root.height - 80px, grid.content-height - 2 * root.room + 2 * Style.spacing-xl);

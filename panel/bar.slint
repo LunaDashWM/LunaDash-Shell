@@ -31,10 +31,10 @@ component WorkspaceDot inherits Rectangle {
     callback clicked();
     // Dots: a bare mark per workspace (dim when empty, brighter with windows) that stretches
     // for the current one. Numbers: a box holding the number.
-    property <length> long: root.numbers ? (root.active ? 36px : 24px) : root.active ? 26px : 10px;
-    property <length> short: root.numbers ? 24px : 10px;
-    width: root.vertical ? 24px : max(root.long, root.numbers ? marks.preferred-width : 0px) + (root.numbers ? 0px : 8px);
-    height: root.vertical ? root.long + (root.numbers ? 0px : 8px) : 24px;
+    property <length> long: root.numbers ? (root.active ? 38px : 26px) : root.active ? 26px : 10px;
+    property <length> short: root.numbers ? 26px : 10px;
+    width: root.vertical ? 26px : max(root.long, root.numbers ? marks.preferred-width : 0px) + (root.numbers ? 0px : 8px);
+    height: root.vertical ? root.long + (root.numbers ? 0px : 8px) : 26px;
     animate width, height { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
     Rectangle {
         width: root.vertical ? root.short : parent.width - (root.numbers ? 0px : 8px);
@@ -73,8 +73,11 @@ component Workspaces-Strip inherits Rectangle {
     property <bool> numbers: Prefs.workspace-style == "numbers";
     width: root.vertical ? 32px : row.preferred-width;
     height: root.vertical ? column.preferred-height : 32px;
+    // Across the bar its marks are 26px, 4px inside the island's edge like every box on the bar;
+    // along it the island's own room at its ends is enough.
     column := VerticalLayout {
-        padding: 4px;
+        padding-left: 3px;
+        padding-right: 3px;
         spacing: 2px;
         if root.vertical: VerticalLayout {
             spacing: 2px;
@@ -96,7 +99,8 @@ component Workspaces-Strip inherits Rectangle {
         }
     }
     row := HorizontalLayout {
-        padding: 4px;
+        padding-top: 3px;
+        padding-bottom: 3px;
         spacing: 2px;
         if !root.vertical: HorizontalLayout {
             spacing: 2px;
@@ -126,8 +130,8 @@ component TaskIcon inherits Rectangle {
     callback focused-at(x: length, y: length);
     property <bool> focused: root.window.focused;
     property <length> size: touch.pressed ? 16px : touch.has-hover && !root.focused ? 20px : 18px;
-    width: root.vertical ? 24px : 30px;
-    height: 24px;
+    width: root.vertical ? 26px : 30px;
+    height: 26px;
     opacity: root.focused || touch.has-hover ? 1 : 0.8;
     animate size { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
     animate opacity { duration: Style.motion-fast; }
@@ -140,17 +144,11 @@ component TaskIcon inherits Rectangle {
     changed focused => { self.place(); }
     changed x => { self.place(); }
     changed y => { self.place(); }
-    if root.window.icon.width > 0: Image {
+    Image {
         width: root.size;
         height: root.size;
-        source: root.window.icon;
+        source: root.window.icon.width > 0 ? root.window.icon : Style.window-icon;
         image-fit: contain;
-    }
-    if root.window.icon.width == 0: Icon {
-        name: "window";
-        width: root.size - 2px;
-        height: root.size - 2px;
-        color: root.focused && Prefs.task-block-fill == "solid" ? Style.on-chosen : Style.text;
     }
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -169,16 +167,16 @@ component TaskIcon inherits Rectangle {
 
 component Taskbar inherits Rectangle {
     in property <bool> vertical;
-    property <length> block-x: 4px;
-    property <length> block-y: 4px;
+    property <length> block-x: 3px;
+    property <length> block-y: 3px;
     width: root.vertical ? 32px : row.preferred-width;
     height: root.vertical ? column.preferred-height : 32px;
     // Under the focused window's icon, sliding to the next one.
     Rectangle {
         x: root.block-x;
         y: root.block-y;
-        width: root.vertical ? 24px : 30px;
-        height: 24px;
+        width: root.vertical ? 26px : 30px;
+        height: 26px;
         border-radius: Style.block-radius(Prefs.task-block-radius, self.height / 2);
         border-width: Style.block-border(Prefs.task-block-border);
         border-color: Style.block-edge(Prefs.task-block-color);
@@ -187,26 +185,29 @@ component Taskbar inherits Rectangle {
         animate x, y { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
         animate opacity { duration: Style.motion-fast; }
     }
+    // As the workspaces' marks (Workspaces-Strip).
     column := VerticalLayout {
-        padding: 4px;
+        padding-left: 3px;
+        padding-right: 3px;
         spacing: 2px;
         if root.vertical: VerticalLayout {
             spacing: 2px;
             for window in Workspaces.windows: TaskIcon {
                 vertical: true;
                 window: window;
-                focused-at(x, y) => { root.block-y = y + 4px; }
+                focused-at(x, y) => { root.block-y = y; }
             }
         }
     }
     row := HorizontalLayout {
-        padding: 4px;
+        padding-top: 3px;
+        padding-bottom: 3px;
         spacing: 2px;
         if !root.vertical: HorizontalLayout {
             spacing: 2px;
             for window in Workspaces.windows: TaskIcon {
                 window: window;
-                focused-at(x, y) => { root.block-x = x + 4px; }
+                focused-at(x, y) => { root.block-x = x; }
             }
         }
     }
@@ -224,8 +225,9 @@ component StatusIcon inherits Rectangle {
     callback right-clicked();
     callback scrolled(delta: length);
 
-    width: Style.bar-horizontal ? max(30px, row.preferred-width + 16px) : 30px;
-    height: Style.bar-horizontal ? 28px : (root.label != "" ? 44px : 30px);
+    // The size of the bar's other icon buttons (IconButton), wider for a label.
+    width: Style.bar-horizontal ? max(28px, row.preferred-width + 11px) : 28px;
+    height: Style.bar-horizontal ? 28px : (root.label != "" ? 44px : 28px);
     border-radius: Style.radius;
     background: root.highlighted ? Style.selected : touch.pressed ? Style.pressed : touch.has-hover ? Style.hover : transparent;
     border-width: root.highlighted ? 1px : 0px;
@@ -237,8 +239,8 @@ component StatusIcon inherits Rectangle {
         alignment: center;
         spacing: 1px;
         Rectangle {
-            height: 18px;
-            Icon { name: root.icon; width: 18px; height: 18px; color: root.ink; }
+            height: 17px;
+            Icon { name: root.icon; width: 17px; height: 17px; color: root.ink; }
         }
         if root.label != "": Text {
             text: root.label;
@@ -253,8 +255,8 @@ component StatusIcon inherits Rectangle {
         alignment: center;
         spacing: 4px;
         if Style.bar-horizontal: Rectangle {
-            width: 18px;
-            Icon { name: root.icon; width: 18px; height: 18px; color: root.ink; }
+            width: 17px;
+            Icon { name: root.icon; width: 17px; height: 17px; color: root.ink; }
         }
         if Style.bar-horizontal && root.label != "": Text {
             text: root.label;
@@ -349,9 +351,12 @@ component StatusIcons inherits Rectangle {
     in property <bool> vertical;
     width: root.vertical ? 36px : row.preferred-width;
     height: root.vertical ? column.preferred-height : 36px;
+    // Spaced as the bar's items are, and no room at the ends along the bar: the island's own is
+    // enough, as for its other items.
     column := VerticalLayout {
-        padding: 3px;
-        spacing: 2px;
+        padding-left: 3px;
+        padding-right: 3px;
+        spacing: PanelLayout.spacing;
         if root.vertical && ClipboardHistory.available: ClipboardStatus { }
         if root.vertical && Network.available: NetworkStatus { }
         if root.vertical && Bluetooth.available && Bluetooth.powered: BluetoothStatus { }
@@ -361,8 +366,9 @@ component StatusIcons inherits Rectangle {
         if root.vertical: NotificationStatus { }
     }
     row := HorizontalLayout {
-        padding: 4px;
-        spacing: 2px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        spacing: PanelLayout.spacing;
         if !root.vertical && ClipboardHistory.available: ClipboardStatus { }
         if !root.vertical && Network.available: NetworkStatus { }
         if !root.vertical && Bluetooth.available && Bluetooth.powered: BluetoothStatus { }
@@ -413,7 +419,7 @@ component MediaChip inherits Rectangle {
     row := HorizontalLayout {
         spacing: 10px;
         Rectangle {
-            y: (parent.height - self.height) / 2;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             width: Style.island - 8px;
             height: self.width;
             border-radius: Style.radius;
@@ -459,7 +465,7 @@ component MediaChip inherits Rectangle {
             }
         }
         IconButton {
-            y: (parent.height - self.height) / 2;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             icon: root.player.playing ? "pause" : "play";
             size: Style.island - 8px;
             icon-size: 16px;
@@ -471,21 +477,15 @@ component MediaChip inherits Rectangle {
     }
 }
 
-// One reading as the bar shows it: its icon in its colour in a box, and the value.
+// One reading as the bar shows it: its icon in its colour, and the value.
 component Reading inherits HorizontalLayout {
     in property <string> icon;
     in property <string> value;
     in property <color> tint;
     spacing: 6px;
-    Rectangle {
-        y: (parent.height - self.height) / 2;
-        width: 22px;
-        height: 22px;
-        border-radius: Style.radius;
-        border-width: 1px;
-        border-color: root.tint.with-alpha(0.5);
-        Icon { name: root.icon; width: 14px; height: 14px; color: root.tint; }
-    }
+    // Even, as the row is, so it centres on a whole pixel; a pixel up, with the figures, whose
+    // capitals sit over the middle of their line.
+    Icon { y: round((parent.height - self.height) / 2 / 1px) * 1px - 1px; name: root.icon; width: 14px; height: 14px; color: root.tint; }
     Text {
         text: root.value;
         color: Style.text;
@@ -519,11 +519,9 @@ component UsageChip inherits Rectangle {
             visible: reading.value != "";
             width: self.visible ? content.preferred-width : 0px;
             border-radius: Style.radius;
-            border-width: root.apart ? 1px : 0px;
-            border-color: Style.line;
             background: root.apart ? (touch.has-hover ? Style.panel.mix(Style.hover, 0.5) : Style.panel) : transparent;
             content := HorizontalLayout {
-                padding-left: root.apart ? 7px : 0px;
+                padding-left: root.apart ? 10px : 0px;
                 padding-right: root.apart ? 12px : 0px;
                 Reading {
                     icon: reading.icon;
@@ -563,7 +561,7 @@ component WindowTitle inherits Rectangle {
         property <color> tint: Style.tint(Prefs.title-color);
         width: min(self.most, line.preferred-width);
         height: Style.island;
-        y: (parent.height - self.height) / 2;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         border-radius: Style.radius;
         border-width: 1px;
         border-color: Style.edge;
@@ -575,7 +573,7 @@ component WindowTitle inherits Rectangle {
             padding-right: box.title != box.name ? 14px : 5px;
             spacing: 12px;
             Rectangle {
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 height: Style.island - 10px;
                 border-radius: Style.radius;
                 background: box.tint.with-alpha(0.16);
@@ -586,17 +584,10 @@ component WindowTitle inherits Rectangle {
                     padding-left: 6px;
                     padding-right: box.named ? 10px : 6px;
                     spacing: 7px;
-                    if Workspaces.focused-window.icon.width > 0: Image {
+                    Image {
                         width: 16px;
-                        source: Workspaces.focused-window.icon;
+                        source: Workspaces.focused-window.icon.width > 0 ? Workspaces.focused-window.icon : Style.window-icon;
                         image-fit: contain;
-                    }
-                    if Workspaces.focused-window.icon.width == 0: Icon {
-                        y: (parent.height - self.height) / 2;
-                        name: "window";
-                        width: 15px;
-                        height: 15px;
-                        color: box.tint;
                     }
                     if box.named: Text {
                         max-width: 140px;
@@ -623,8 +614,8 @@ component WindowTitle inherits Rectangle {
     }
     // Down a side bar: the icon, and the title turned to run down the bar under it.
     if root.has-title && root.vertical: Rectangle {
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         width: Style.island;
         height: min(parent.height, 34px + turned.preferred-width + 10px, Prefs.title-width * 1px);
         border-radius: Style.radius;
@@ -632,20 +623,21 @@ component WindowTitle inherits Rectangle {
         border-color: Style.edge;
         background: Style.panel;
         animate height { duration: Style.motion; easing: cubic-bezier(0.38, 1.21, 0.22, 1.0); }
-        if Workspaces.focused-window.icon.width > 0: Image {
+        Image {
             y: 8px;
             width: 18px;
             height: 18px;
-            source: Workspaces.focused-window.icon;
+            source: Workspaces.focused-window.icon.width > 0 ? Workspaces.focused-window.icon : Style.window-icon;
             image-fit: contain;
         }
-        if Workspaces.focused-window.icon.width == 0: Icon { y: 9px; name: "window"; width: 16px; height: 16px; color: Style.text; }
         Rectangle {
             y: 34px;
             height: parent.height - self.y - 8px;
             clip: true;
             turned := Text {
-                // Laid out horizontally, then turned.
+                // Laid out horizontally, then turned. Centred on its letters, not on its line,
+                // which has the room under them for descenders too.
+                x: round(((parent.width - self.width) / 2 + Style.font-small * 0.1) / 1px) * 1px;
                 width: parent.height;
                 height: 20px;
                 transform-rotation: 90deg;
@@ -732,7 +724,8 @@ component ClockItem inherits Rectangle {
     // or the date on one of its own (Prefs.clock-layout).
     line := HorizontalLayout {
         padding-left: root.apart ? 0px : 6px;
-        padding-right: root.apart ? 0px : 5px;
+        // The time's block as far from the island's end as from its top and bottom.
+        padding-right: root.apart ? 0px : 1px;
         spacing: root.apart ? PanelLayout.spacing : 8px;
         if !root.vertical && Prefs.clock-date: Rectangle {
             width: date.preferred-width + (root.apart ? 28px : 8px);
@@ -750,7 +743,7 @@ component ClockItem inherits Rectangle {
             }
         }
         if !root.vertical: Rectangle {
-            y: (parent.height - self.height) / 2;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             width: time.preferred-width + 24px;
             height: root.apart ? parent.height : parent.height - 6px;
             border-radius: Style.radius;
@@ -831,7 +824,7 @@ component CommandButton inherits Rectangle {
         padding-left: 9px;
         padding-right: 12px;
         spacing: 6px;
-        if !root.compact: Icon { y: (parent.height - self.height) / 2; name: "terminal"; width: 16px; height: 16px; color: Style.text; }
+        if !root.compact: Icon { y: round((parent.height - self.height) / 2 / 1px) * 1px; name: "terminal"; width: 16px; height: 16px; color: Style.text; }
         if !root.compact: Text {
             text: root.label;
             max-width: 160px;
@@ -934,8 +927,8 @@ export component BarItem inherits Rectangle {
             vertical: root.vertical;
         }
         box := HorizontalLayout {
-            x: (parent.width - self.width) / 2 + (root.vertical ? 0px : (root.start-room - root.end-room) / 2);
-            y: (parent.height - self.height) / 2 + (root.vertical ? (root.start-room - root.end-room) / 2 : 0px);
+            x: round(((parent.width - self.width) / 2 + (root.vertical ? 0px : (root.start-room - root.end-room) / 2)) / 1px) * 1px;
+            y: round(((parent.height - self.height) / 2 + (root.vertical ? (root.start-room - root.end-room) / 2 : 0px)) / 1px) * 1px;
             width: self.preferred-width;
             height: self.preferred-height;
             if root.id == "launcher": LunaButton { }

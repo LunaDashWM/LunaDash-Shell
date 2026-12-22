@@ -10,31 +10,38 @@ msgstr ""
 msgid "%B %Y"
 msgstr "%Y年%-m月"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Mon"
 msgstr "一"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Tue"
 msgstr "二"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Wed"
 msgstr "三"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Thu"
 msgstr "四"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Fri"
 msgstr "五"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Sat"
 msgstr "六"
 
-#: components/calendar.slint:31 components/calendar.slint:32 widgets/widgets.slint:88
+#: components/calendar.slint:31 components/calendar.slint:32
+#: widgets/widgets.slint:88
 msgid "Sun"
 msgstr "日"
 
@@ -54,7 +61,7 @@ msgstr "使用自己的顏色。"
 msgid "Power saver"
 msgstr "省電"
 
-#: components/power-mode.slint:12 dashboard/dashboard.slint:759
+#: components/power-mode.slint:12 dashboard/dashboard.slint:850
 msgid "Performance"
 msgstr "效能"
 
@@ -67,221 +74,232 @@ msgstr "平衡"
 msgid "Kernel {}"
 msgstr "核心 {}"
 
-#: dashboard/dashboard.slint:95 widgets/widgets.slint:148
+#: dashboard/dashboard.slint:96 widgets/widgets.slint:148
 msgid "Good night"
 msgstr "晚安"
 
-#: dashboard/dashboard.slint:95 widgets/widgets.slint:148
+#: dashboard/dashboard.slint:96 widgets/widgets.slint:148
 msgid "Good morning"
 msgstr "早安"
 
-#: dashboard/dashboard.slint:96 widgets/widgets.slint:149
+#: dashboard/dashboard.slint:97 widgets/widgets.slint:149
 msgid "Good afternoon"
 msgstr "午安"
 
-#: dashboard/dashboard.slint:96 widgets/widgets.slint:149
+#: dashboard/dashboard.slint:97 widgets/widgets.slint:149
 msgid "Good evening"
 msgstr "晚上好"
 
-#: dashboard/dashboard.slint:115 settings/settings.slint:1673
+#: dashboard/dashboard.slint:116 settings/settings.slint:1657
 #, c-format
 msgid "Up {}"
 msgstr "已運作 {}"
 
-#: dashboard/dashboard.slint:233 settings/settings.slint:1822
+#: dashboard/dashboard.slint:234 settings/settings.slint:1806
 msgid "Style profiles"
 msgstr "風格設定檔"
 
-#: dashboard/dashboard.slint:235
+#: dashboard/dashboard.slint:236
 #, c-format
 msgid "{} saved"
 msgstr "已儲存 {} 個"
 
-#: dashboard/dashboard.slint:247
+#: dashboard/dashboard.slint:248
 msgid "No profiles yet"
 msgstr "還沒有設定檔"
 
-#: dashboard/dashboard.slint:249
-msgid "Save the look of your desktop in Settings → Style profiles to switch here."
+#: dashboard/dashboard.slint:250
+msgid ""
+"Save the look of your desktop in Settings → Style profiles to switch here."
 msgstr "在「設定 → 風格設定檔」儲存桌面樣貌後，就能在這裡切換。"
 
-#: dashboard/dashboard.slint:274 panel/network-popup.slint:72
+#: dashboard/dashboard.slint:275 panel/network-popup.slint:72
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:74
+#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278
+#: panel/network-popup.slint:74
 msgid "On"
 msgstr "開啟"
 
-#: dashboard/dashboard.slint:275 dashboard/dashboard.slint:277 panel/network-popup.slint:73
+#: dashboard/dashboard.slint:276 dashboard/dashboard.slint:278
+#: panel/network-popup.slint:73
 msgid "Off"
 msgstr "關閉"
 
-#: dashboard/dashboard.slint:277 panel/network-popup.slint:136 panel/network-popup.slint:139
+#: dashboard/dashboard.slint:278 panel/network-popup.slint:136
+#: panel/network-popup.slint:139
 msgid "Bluetooth"
 msgstr "藍牙"
 
-#: dashboard/dashboard.slint:279 dashboard/dashboard.slint:688 settings/settings.slint:1522
+#: dashboard/dashboard.slint:280 dashboard/dashboard.slint:779
+#: settings/settings.slint:1506
 msgid "Do not disturb"
 msgstr "勿擾模式"
 
-#: dashboard/dashboard.slint:281
+#: dashboard/dashboard.slint:282
 msgid "Keep awake"
 msgstr "保持喚醒"
 
-#: dashboard/dashboard.slint:282 settings/settings.slint:232 settings/settings.slint:326
+#: dashboard/dashboard.slint:283 settings/settings.slint:267
+#: settings/settings.slint:361
 msgid "Dark"
 msgstr "深色"
 
-#: dashboard/dashboard.slint:282 settings/settings.slint:231 settings/settings.slint:326
+#: dashboard/dashboard.slint:283 settings/settings.slint:266
+#: settings/settings.slint:361
 msgid "Light"
 msgstr "淺色"
 
-#: dashboard/dashboard.slint:282 settings/settings.slint:1824
+#: dashboard/dashboard.slint:283 settings/settings.slint:1808
 msgid "Appearance"
 msgstr "外觀"
 
-#: dashboard/dashboard.slint:284 settings/settings.slint:1825
+#: dashboard/dashboard.slint:285 settings/settings.slint:1809
 msgid "Wallpaper"
 msgstr "桌布"
 
-#: dashboard/dashboard.slint:378
+#: dashboard/dashboard.slint:421
 msgid "Nothing is playing"
 msgstr "目前沒有播放"
 
-#: dashboard/dashboard.slint:410
-msgid "Players"
-msgstr "播放器"
+#: dashboard/dashboard.slint:501
+msgid "Follow what plays"
+msgstr ""
 
-#: dashboard/dashboard.slint:580
+#: dashboard/dashboard.slint:671
 msgid "Tasks"
 msgstr "工作"
 
-#: dashboard/dashboard.slint:581
+#: dashboard/dashboard.slint:672
 #, c-format
 msgid "{} · {} thr · {} running"
 msgstr "{} · {} 執行緒 · {} 執行中"
 
-#: dashboard/dashboard.slint:584 widgets/widgets.slint:314
+#: dashboard/dashboard.slint:675 widgets/widgets.slint:314
 msgid "Load"
 msgstr "負載"
 
-#: dashboard/dashboard.slint:588
+#: dashboard/dashboard.slint:679
 msgid "Uptime"
 msgstr "運作時間"
 
-#: dashboard/dashboard.slint:590
+#: dashboard/dashboard.slint:681
 msgid "Heat"
 msgstr "溫度"
 
-#: dashboard/dashboard.slint:598 panel/network-popup.slint:61 panel/network-popup.slint:62
+#: dashboard/dashboard.slint:689 panel/network-popup.slint:61
+#: panel/network-popup.slint:62
 msgid "Network"
 msgstr "網路"
 
-#: dashboard/dashboard.slint:599 session/lock-screen.slint:173 widgets/widgets.slint:210
+#: dashboard/dashboard.slint:690 session/lock-screen.slint:173
+#: widgets/widgets.slint:210
 msgid "Disk"
 msgstr "磁碟"
 
-#: dashboard/dashboard.slint:617
+#: dashboard/dashboard.slint:707
 msgid "USER"
 msgstr "使用者"
 
-#: dashboard/dashboard.slint:634 settings/settings.slint:676
+#: dashboard/dashboard.slint:724 settings/settings.slint:711
 msgid "Command"
 msgstr "指令"
 
-#: dashboard/dashboard.slint:684 session/lock-screen.slint:192
+#: dashboard/dashboard.slint:775 session/lock-screen.slint:192
 #, c-format
 msgid "{} notifications"
 msgstr "{} 則通知"
 
-#: dashboard/dashboard.slint:688
+#: dashboard/dashboard.slint:779
 msgid "Do not disturb is on"
 msgstr "勿擾模式已開啟"
 
-#: dashboard/dashboard.slint:691
+#: dashboard/dashboard.slint:782
 msgid "Clear all"
 msgstr "全部清除"
 
-#: dashboard/dashboard.slint:693
+#: dashboard/dashboard.slint:784
 msgid "Another notification daemon is running; LunaDash shows no history."
 msgstr "另一個通知服務正在執行，LunaDash 無法顯示通知紀錄。"
 
-#: dashboard/dashboard.slint:699 session/lock-screen.slint:199
+#: dashboard/dashboard.slint:790 session/lock-screen.slint:199
 msgid "You're all caught up"
 msgstr "沒有新通知"
 
-#: dashboard/dashboard.slint:757 state/desktop-menu.slint:53 welcome/welcome.slint:116
+#: dashboard/dashboard.slint:848 welcome/welcome.slint:116
 msgid "Dashboard"
 msgstr "儀表板"
 
-#: dashboard/dashboard.slint:758 state/panel-layout.slint:91
+#: dashboard/dashboard.slint:849 state/panel-layout.slint:91
 msgid "Media"
 msgstr "媒體"
 
-#: dashboard/dashboard.slint:760 settings/settings.slint:1838
+#: dashboard/dashboard.slint:851 settings/settings.slint:1821
 msgid "Notifications"
 msgstr "通知"
 
-#: launcher/launcher.slint:106 wallpaper/library.slint:223
+#: launcher/launcher.slint:108 wallpaper/library.slint:223
 msgid "All"
 msgstr "全部"
 
-#: launcher/launcher.slint:107
+#: launcher/launcher.slint:109
 msgid "Internet"
 msgstr "網路"
 
-#: launcher/launcher.slint:108
+#: launcher/launcher.slint:110
 msgid "Office"
 msgstr "辦公"
 
-#: launcher/launcher.slint:109 settings/settings.slint:1704
+#: launcher/launcher.slint:111 settings/settings.slint:1688
 msgid "Graphics"
 msgstr "繪圖"
 
-#: launcher/launcher.slint:110
+#: launcher/launcher.slint:112
 msgid "Multimedia"
 msgstr "影音"
 
-#: launcher/launcher.slint:111
+#: launcher/launcher.slint:113
 msgid "Development"
 msgstr "開發"
 
-#: launcher/launcher.slint:112
+#: launcher/launcher.slint:114
 msgid "Games"
 msgstr "遊戲"
 
-#: launcher/launcher.slint:113
+#: launcher/launcher.slint:115
 msgid "Education"
 msgstr "教育"
 
-#: launcher/launcher.slint:114 session/lock-screen.slint:164
+#: launcher/launcher.slint:116 session/lock-screen.slint:164
 msgid "System"
 msgstr "系統"
 
-#: launcher/launcher.slint:115
+#: launcher/launcher.slint:117
 msgid "Utilities"
 msgstr "工具"
 
-#: launcher/launcher.slint:179
+#: launcher/launcher.slint:181
 msgid "APPLICATIONS"
 msgstr "應用程式"
 
-#: launcher/launcher.slint:276 settings/settings.slint:874
+#: launcher/launcher.slint:278 settings/settings.slint:925
 msgid "Search applications"
 msgstr "搜尋應用程式"
 
-#: launcher/launcher.slint:332
+#: launcher/launcher.slint:334
 #, c-format
 msgid "No applications match “{}”"
 msgstr "沒有符合「{}」的應用程式"
 
-#: launcher/launcher.slint:332
+#: launcher/launcher.slint:334
 msgid "No applications in this category"
 msgstr "這個分類沒有應用程式"
 
-#: launcher/launcher.slint:363
-msgid "Enter to open · Tab for the next category · right-click to pin to the dock · Esc to close"
+#: launcher/launcher.slint:365
+msgid ""
+"Enter to open · Tab for the next category · right-click to pin to the dock · "
+"Esc to close"
 msgstr "Enter 開啟 · Tab 切換分類 · 右鍵釘選到 Dock · Esc 關閉"
 
 #: panel/audio-popup.slint:27
@@ -329,7 +347,8 @@ msgstr "1 筆"
 msgid "{} entries"
 msgstr "{} 筆"
 
-#: panel/clipboard-popup.slint:89 settings/settings.slint:1215 welcome/welcome.slint:110
+#: panel/clipboard-popup.slint:89 settings/settings.slint:1199
+#: welcome/welcome.slint:110
 msgid "Clipboard"
 msgstr "剪貼簿"
 
@@ -345,11 +364,12 @@ msgstr "複製的文字會出現在這裡。"
 msgid "This compositor does not allow a clipboard history."
 msgstr "此合成器不支援剪貼簿紀錄。"
 
-#: panel/editor.slint:135 panel/editor.slint:135
+#: panel/editor.slint:135
 msgid "Move the bar here"
 msgstr "把工作列移到這裡"
 
-#: panel/editor.slint:238 settings/settings.slint:723 settings/settings.slint:1828
+#: panel/editor.slint:238 settings/settings.slint:758
+#: settings/settings.slint:1812
 msgid "Arrange the bar"
 msgstr "排列工作列"
 
@@ -362,7 +382,8 @@ msgstr "新增項目"
 msgid "Gap {}"
 msgstr "間距 {}"
 
-#: panel/editor.slint:259 screencast/picker.slint:70 session/polkit-dialog.slint:75
+#: panel/editor.slint:259 screencast/picker.slint:70
+#: session/polkit-dialog.slint:75
 msgid "Cancel"
 msgstr "取消"
 
@@ -371,7 +392,9 @@ msgid "Done"
 msgstr "完成"
 
 #: panel/editor.slint:271
-msgid "Drag items along the bar · drag its inner edge or its ends to resize · click another edge to move it"
+msgid ""
+"Drag items along the bar · drag its inner edge or its ends to resize · click "
+"another edge to move it"
 msgstr "沿工作列拖曳項目 · 拖曳內側邊緣或兩端調整大小 · 點另一個邊緣即可移過去"
 
 #: panel/editor.slint:292
@@ -395,7 +418,8 @@ msgstr "未連線"
 msgid "Connected · signal {}%"
 msgstr "已連線 · 訊號 {}%"
 
-#: panel/network-popup.slint:67 panel/network-popup.slint:101 panel/network-popup.slint:149
+#: panel/network-popup.slint:67 panel/network-popup.slint:101
+#: panel/network-popup.slint:149
 msgid "Connected"
 msgstr "已連線"
 
@@ -435,7 +459,8 @@ msgstr "開放"
 msgid "New password"
 msgstr "新密碼"
 
-#: panel/network-popup.slint:113 session/lock-screen.slint:479 session/polkit-dialog.slint:67
+#: panel/network-popup.slint:113 session/lock-screen.slint:479
+#: session/polkit-dialog.slint:67
 msgid "Password"
 msgstr "密碼"
 
@@ -472,7 +497,8 @@ msgstr "有應用程式想要錄製螢幕或視窗。"
 msgid "Screens"
 msgstr "螢幕"
 
-#: screencast/picker.slint:57 settings/settings.slint:1376 settings/settings.slint:1832
+#: screencast/picker.slint:57 settings/settings.slint:1360
+#: settings/settings.slint:1816
 msgid "Windows"
 msgstr "視窗"
 
@@ -489,7 +515,8 @@ msgstr "正在播放"
 msgid "No media"
 msgstr "沒有播放中的媒體"
 
-#: session/lock-screen.slint:167 settings/settings.slint:1696 widgets/widgets.slint:208
+#: session/lock-screen.slint:167 settings/settings.slint:1680
+#: widgets/widgets.slint:208
 msgid "Processor"
 msgstr "處理器"
 
@@ -497,7 +524,8 @@ msgstr "處理器"
 msgid "Temperature"
 msgstr "溫度"
 
-#: session/lock-screen.slint:172 settings/settings.slint:1725 widgets/widgets.slint:209
+#: session/lock-screen.slint:172 settings/settings.slint:1709
+#: widgets/widgets.slint:209
 msgid "Memory"
 msgstr "記憶體"
 
@@ -547,1159 +575,1206 @@ msgstr "重新啟動"
 msgid "Shut down"
 msgstr "關機"
 
-#: settings/settings.slint:97 settings/settings.slint:1821
+#: settings/settings.slint:96 settings/settings.slint:1805
 msgid "Change picture"
 msgstr "更換頭像"
 
-#: settings/settings.slint:101 widgets/editor.slint:365
+#: settings/settings.slint:100 widgets/editor.slint:365
 msgid "Choose a picture"
 msgstr "選擇圖片"
 
-#: settings/settings.slint:107
+#: settings/settings.slint:106
 msgid "PROCESSOR"
 msgstr "處理器"
 
-#: settings/settings.slint:108
+#: settings/settings.slint:107
 msgid "GRAPHICS"
 msgstr "顯示卡"
 
-#: settings/settings.slint:109
+#: settings/settings.slint:108
 msgid "MEMORY"
 msgstr "記憶體"
 
-#: settings/settings.slint:110
+#: settings/settings.slint:109
 msgid "NETWORK"
 msgstr "網路"
 
-#: settings/settings.slint:115 settings/settings.slint:1837
+#: settings/settings.slint:114 settings/settings.slint:1820
 msgid "SYSTEM"
 msgstr "系統"
 
-#: settings/settings.slint:116 settings/settings.slint:1831
+#: settings/settings.slint:115 settings/settings.slint:1815
 msgid "DESKTOP"
 msgstr "桌面"
 
-#: settings/settings.slint:117
+#: settings/settings.slint:116
 msgid "SCREEN"
 msgstr "螢幕"
 
-#: settings/settings.slint:118
+#: settings/settings.slint:117
 msgid "UPTIME"
 msgstr "運作時間"
 
-#: settings/settings.slint:135
+#: settings/settings.slint:134
 msgid "Audio lines on the desktop"
 msgstr "桌面音訊線條"
 
-#: settings/settings.slint:136 settings/settings.slint:306
+#: settings/settings.slint:135 settings/settings.slint:341
 msgid "Bottom"
 msgstr "下"
 
-#: settings/settings.slint:136 settings/settings.slint:306
+#: settings/settings.slint:135 settings/settings.slint:341
 msgid "Top"
 msgstr "上"
 
-#: settings/settings.slint:149 settings/settings.slint:761 settings/settings.slint:1828
+#: settings/settings.slint:148 settings/settings.slint:812
+#: settings/settings.slint:1812
 msgid "Processor and memory"
 msgstr "處理器與記憶體"
 
-#: settings/settings.slint:150 settings/settings.slint:159
+#: settings/settings.slint:149 settings/settings.slint:158
 msgid "Together"
 msgstr "合在一起"
 
-#: settings/settings.slint:150 settings/settings.slint:159
+#: settings/settings.slint:149 settings/settings.slint:158
 msgid "Apart"
 msgstr "分開"
 
-#: settings/settings.slint:158 settings/settings.slint:766 settings/settings.slint:1828
+#: settings/settings.slint:157 settings/settings.slint:817
+#: settings/settings.slint:1812
 msgid "Clock"
 msgstr "時鐘"
 
-#: settings/settings.slint:167 settings/settings.slint:1824
+#: settings/settings.slint:166 settings/settings.slint:1808
 msgid "Corners"
 msgstr "圓角"
 
-#: settings/settings.slint:168 settings/settings.slint:1550
+#: settings/settings.slint:167 settings/settings.slint:1534
 msgid "Compact"
 msgstr "緊湊"
 
-#: settings/settings.slint:168 settings/settings.slint:403
+#: settings/settings.slint:167 settings/settings.slint:438
 msgid "Default"
 msgstr "預設"
 
-#: settings/settings.slint:168
+#: settings/settings.slint:167
 msgid "Round"
 msgstr "圓潤"
 
-#: settings/settings.slint:175 settings/settings.slint:1828
+#: settings/settings.slint:174 settings/settings.slint:1812
 msgid "Workspace indicator"
 msgstr "工作區指示"
 
-#: settings/settings.slint:176
+#: settings/settings.slint:175
 msgid "Dots"
 msgstr "圓點"
 
-#: settings/settings.slint:176
+#: settings/settings.slint:175
 msgid "Numbers"
 msgstr "數字"
 
-#: settings/settings.slint:184 settings/settings.slint:1820
+#: settings/settings.slint:190
+msgid "Fill"
+msgstr "填色"
+
+#: settings/settings.slint:191
+msgid "Solid"
+msgstr "實心"
+
+#: settings/settings.slint:191
+msgid "Tint"
+msgstr "淡色"
+
+#: settings/settings.slint:191
+msgid "Outline only"
+msgstr "只有框線"
+
+#: settings/settings.slint:197
+msgid "Outline"
+msgstr "框線粗細"
+
+#: settings/settings.slint:207
+msgid "Corner radius"
+msgstr "圓角"
+
+#: settings/settings.slint:219 settings/settings.slint:1804
 msgid "Wallpaper and colours"
 msgstr "桌布與色彩"
 
-#: settings/settings.slint:262 settings/settings.slint:326
+#: settings/settings.slint:297 settings/settings.slint:361
 msgid "Auto"
 msgstr "自動"
 
-#: settings/settings.slint:266
+#: settings/settings.slint:301
 msgid "Eyedropper"
 msgstr "滴管"
 
-#: settings/settings.slint:293 settings/settings.slint:350 settings/settings.slint:1820
+#: settings/settings.slint:328 settings/settings.slint:385
+#: settings/settings.slint:1804
 msgid "Transparency"
 msgstr "透明效果"
 
-#: settings/settings.slint:296
+#: settings/settings.slint:331
 msgid "Light and dark automatically"
 msgstr "自動切換深淺色"
 
-#: settings/settings.slint:302 settings/settings.slint:1820
+#: settings/settings.slint:337 settings/settings.slint:1804
 msgid "Bar and screen"
 msgstr "工作列與螢幕"
 
-#: settings/settings.slint:305 settings/settings.slint:1820
+#: settings/settings.slint:340 settings/settings.slint:1804
 msgid "Bar position"
 msgstr "工作列位置"
 
-#: settings/settings.slint:306
+#: settings/settings.slint:341
 msgid "Left"
 msgstr "左"
 
-#: settings/settings.slint:306
+#: settings/settings.slint:341
 msgid "Right"
 msgstr "右"
 
-#: settings/settings.slint:322 settings/settings.slint:1824
+#: settings/settings.slint:357 settings/settings.slint:1808
 msgid "Theme"
 msgstr "主題"
 
-#: settings/settings.slint:325
+#: settings/settings.slint:360
 msgid "Mode"
 msgstr "模式"
 
-#: settings/settings.slint:333 settings/settings.slint:1824
+#: settings/settings.slint:368 settings/settings.slint:1808
 msgid "Colours from the wallpaper"
 msgstr "從桌布取色"
 
-#: settings/settings.slint:334
+#: settings/settings.slint:369
 msgid "LunaDash derives its palette from the current wallpaper."
 msgstr "LunaDash 依目前的桌布產生配色。"
 
-#: settings/settings.slint:340
+#: settings/settings.slint:375
 msgid "Application colours"
 msgstr "應用程式配色"
 
-#: settings/settings.slint:341
+#: settings/settings.slint:376
 msgid "GTK applications and Kitty use these colours too."
 msgstr "GTK 應用程式與 Kitty 也使用這套配色。"
 
-#: settings/settings.slint:347 settings/settings.slint:1824
+#: settings/settings.slint:382 settings/settings.slint:1808
 msgid "Glass and shape"
 msgstr "玻璃與形狀"
 
-#: settings/settings.slint:351
+#: settings/settings.slint:386
 msgid "Translucent panels and popups."
 msgstr "半透明的面板與彈出視窗。"
 
-#: settings/settings.slint:357
+#: settings/settings.slint:392
 msgid "Glass opacity"
 msgstr "玻璃不透明度"
 
-#: settings/settings.slint:368 settings/settings.slint:1824
+#: settings/settings.slint:403 settings/settings.slint:1808
 msgid "Text size"
 msgstr "文字大小"
 
-#: settings/settings.slint:375
+#: settings/settings.slint:410
 msgid "Motion"
 msgstr "動態"
 
-#: settings/settings.slint:378 settings/settings.slint:1824
+#: settings/settings.slint:413 settings/settings.slint:1808
 msgid "Animations"
 msgstr "動畫"
 
-#: settings/settings.slint:379
+#: settings/settings.slint:414
 msgid "Shell transitions and, on LunaDash, window animations."
 msgstr "Shell 的轉場，在 LunaDash 上也包含視窗動畫。"
 
-#: settings/settings.slint:385 settings/settings.slint:1824
+#: settings/settings.slint:420 settings/settings.slint:1808
 msgid "Animation speed"
 msgstr "動畫速度"
 
-#: settings/settings.slint:386
+#: settings/settings.slint:421
 msgid "Fast"
 msgstr "快"
 
-#: settings/settings.slint:386
+#: settings/settings.slint:421
 msgid "Normal"
 msgstr "正常"
 
-#: settings/settings.slint:386
+#: settings/settings.slint:421
 msgid "Relaxed"
 msgstr "從容"
 
-#: settings/settings.slint:397 settings/settings.slint:1824
+#: settings/settings.slint:432 settings/settings.slint:1808
 #, c-format
 msgid "Font · {}"
 msgstr "字型 · {}"
 
-#: settings/settings.slint:398
+#: settings/settings.slint:433
 msgid "Search installed fonts"
 msgstr "搜尋已安裝的字型"
 
-#: settings/settings.slint:418 settings/settings.slint:1824
+#: settings/settings.slint:453 settings/settings.slint:1808
 #, c-format
 msgid "Palette · {}"
 msgstr "配色 · {}"
 
-#: settings/settings.slint:423
+#: settings/settings.slint:458
 msgid "LunaDash"
 msgstr "LunaDash"
 
-#: settings/settings.slint:465
+#: settings/settings.slint:500
 msgid "Video · playing"
 msgstr "影片 · 播放中"
 
-#: settings/settings.slint:465
+#: settings/settings.slint:500
 msgid "Video"
 msgstr "影片"
 
-#: settings/settings.slint:471
+#: settings/settings.slint:506
 msgid "Video wallpapers play with mpvpaper. Install it to see this one move."
 msgstr "影片桌布由 mpvpaper 播放，安裝後即可看到它動起來。"
 
-#: settings/settings.slint:478 settings/settings.slint:1825
+#: settings/settings.slint:513 settings/settings.slint:1809
 msgid "Wallpaper library"
 msgstr "桌布庫"
 
-#: settings/settings.slint:479
+#: settings/settings.slint:514
 msgid "Your library and LunaDash's own wallpapers."
 msgstr "你的桌布庫與 LunaDash 內建桌布。"
 
-#: settings/settings.slint:479
+#: settings/settings.slint:514
 msgid "Browse your folders, or pick an image or video file."
 msgstr "瀏覽資料夾，或直接挑選圖片或影片檔案。"
 
-#: settings/settings.slint:482 wallpaper/gallery.slint:368
+#: settings/settings.slint:517 wallpaper/gallery.slint:370
 msgid "Choose file…"
 msgstr "選擇檔案…"
 
-#: settings/settings.slint:482
+#: settings/settings.slint:517
 msgid "An image or a video."
 msgstr "圖片或影片。"
 
-#: settings/settings.slint:483
+#: settings/settings.slint:518
 msgid "Browse folders"
 msgstr "瀏覽資料夾"
 
-#: settings/settings.slint:484
+#: settings/settings.slint:519
 msgid "Change folder…"
 msgstr "更換資料夾…"
 
-#: settings/settings.slint:484
+#: settings/settings.slint:519
 msgid "The one browsing starts in."
 msgstr "瀏覽時開啟的資料夾。"
 
-#: settings/settings.slint:488 settings/settings.slint:1220 settings/settings.slint:1825
+#: settings/settings.slint:523 settings/settings.slint:1204
+#: settings/settings.slint:1809
 msgid "Random wallpaper"
 msgstr "隨機桌布"
 
-#: settings/settings.slint:489
+#: settings/settings.slint:524
 msgid "Picks another image from the LunaDash wallpaper library."
 msgstr "從 LunaDash 桌布庫中挑選另一張圖片。"
 
-#: settings/settings.slint:495 settings/settings.slint:1740 settings/settings.slint:1833
+#: settings/settings.slint:530 settings/settings.slint:1724
+#: settings/settings.slint:1817
 msgid "Display"
 msgstr "顯示"
 
-#: settings/settings.slint:498 settings/settings.slint:1825
+#: settings/settings.slint:533 settings/settings.slint:1809
 msgid "Fit"
 msgstr "填充方式"
 
-#: settings/settings.slint:499
+#: settings/settings.slint:534
 msgid "Fill screen"
 msgstr "填滿畫面"
 
-#: settings/settings.slint:499
+#: settings/settings.slint:534
 msgid "Whole image"
 msgstr "完整顯示"
 
-#: settings/settings.slint:499
+#: settings/settings.slint:534
 msgid "Stretch"
 msgstr "拉伸"
 
-#: settings/settings.slint:505 settings/settings.slint:1825
+#: settings/settings.slint:540 settings/settings.slint:1809
 msgid "Dim"
 msgstr "變暗"
 
-#: settings/settings.slint:506
+#: settings/settings.slint:541
 msgid "Darkens the wallpaper so text and windows stand out."
 msgstr "讓桌布暗一點，文字與視窗更清楚。"
 
-#: settings/settings.slint:517 settings/settings.slint:1825
+#: settings/settings.slint:552 settings/settings.slint:1809
 msgid "Transition"
 msgstr "轉場"
 
-#: settings/settings.slint:518
+#: settings/settings.slint:553
 msgid "How a new wallpaper replaces the old one."
 msgstr "新桌布取代舊桌布的方式。"
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Random"
 msgstr "隨機"
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Fade"
 msgstr "淡入"
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Wipe"
 msgstr "擦除"
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Disc"
 msgstr "圓形"
 
-#: settings/settings.slint:519
+#: settings/settings.slint:554
 msgid "Zoom"
 msgstr "縮放"
 
-#: settings/settings.slint:534 settings/settings.slint:1826 widgets/editor.slint:298
+#: settings/settings.slint:569 settings/settings.slint:1810
+#: widgets/editor.slint:298
 msgid "Arrange widgets"
 msgstr "排列小工具"
 
-#: settings/settings.slint:535
+#: settings/settings.slint:570
 msgid "No widgets on the desktop"
 msgstr "桌面上沒有小工具"
 
-#: settings/settings.slint:535
+#: settings/settings.slint:570
 msgid "1 widget on the desktop"
 msgstr "桌面上有 1 個小工具"
 
-#: settings/settings.slint:535
+#: settings/settings.slint:570
 #, c-format
 msgid "{} widgets on the desktop"
 msgstr "桌面上有 {} 個小工具"
 
-#: settings/settings.slint:536
-msgid "Move them, change their size and shape, add and remove them; nothing changes until you save."
+#: settings/settings.slint:571
+msgid ""
+"Move them, change their size and shape, add and remove them; nothing changes "
+"until you save."
 msgstr "移動、調整大小與形狀、新增或移除；儲存之前不會有任何改變。"
 
-#: settings/settings.slint:541 settings/settings.slint:1826
+#: settings/settings.slint:576 settings/settings.slint:1810
 msgid "Audio lines"
 msgstr "音訊線條"
 
-#: settings/settings.slint:545
+#: settings/settings.slint:580
 msgid "Height"
 msgstr "高度"
 
-#: settings/settings.slint:556 settings/settings.slint:1826 widgets/editor.slint:323
+#: settings/settings.slint:591 settings/settings.slint:1810
+#: widgets/editor.slint:323
 msgid "Add a widget"
 msgstr "新增小工具"
 
-#: settings/settings.slint:587 settings/settings.slint:1822
+#: settings/settings.slint:622 settings/settings.slint:1806
 msgid "Save the current look"
 msgstr "儲存目前的樣貌"
 
-#: settings/settings.slint:588
-msgid "Colours, font, panel, dock, wallpaper and widgets, under a name, to switch back to at any time."
-msgstr "把顏色、字型、工作列、Dock、桌布與小工具以一個名稱存起來，隨時可以切換回來。"
+#: settings/settings.slint:623
+msgid ""
+"Colours, font, panel, dock, wallpaper and widgets, under a name, to switch "
+"back to at any time."
+msgstr ""
+"把顏色、字型、工作列、Dock、桌布與小工具以一個名稱存起來，隨時可以切換回來。"
 
-#: settings/settings.slint:594
+#: settings/settings.slint:629
 msgid "Name for the current look"
 msgstr "為目前的樣貌命名"
 
-#: settings/settings.slint:597 settings/settings.slint:687 widgets/editor.slint:303
+#: settings/settings.slint:632 settings/settings.slint:722
+#: widgets/editor.slint:303
 msgid "Save"
 msgstr "儲存"
 
-#: settings/settings.slint:607
+#: settings/settings.slint:642
 msgid "In use"
 msgstr "使用中"
 
-#: settings/settings.slint:607
+#: settings/settings.slint:642
 msgid "Saved look"
 msgstr "已儲存的樣貌"
 
-#: settings/settings.slint:610
+#: settings/settings.slint:645
 msgid "Delete this profile?"
 msgstr "要刪除這個設定檔嗎？"
 
-#: settings/settings.slint:611
+#: settings/settings.slint:646
 msgid "Delete"
 msgstr "刪除"
 
-#: settings/settings.slint:612
+#: settings/settings.slint:647
 msgid "Keep"
 msgstr "保留"
 
-#: settings/settings.slint:613
+#: settings/settings.slint:648
 msgid "Apply"
 msgstr "套用"
 
-#: settings/settings.slint:614
+#: settings/settings.slint:649
 msgid "Update"
 msgstr "更新"
 
-#: settings/settings.slint:665
+#: settings/settings.slint:700
 msgid "Edit command"
 msgstr "編輯指令"
 
-#: settings/settings.slint:665 settings/settings.slint:1829 settings/settings.slint:1836
+#: settings/settings.slint:700 settings/settings.slint:1813
 msgid "Your own command"
 msgstr "自訂指令"
 
-#: settings/settings.slint:669
+#: settings/settings.slint:704
 msgid "Name"
 msgstr "名稱"
 
-#: settings/settings.slint:671
+#: settings/settings.slint:706
 msgid "System monitor"
 msgstr "系統監視器"
 
-#: settings/settings.slint:677
-msgid "A program and its arguments. It starts without a shell: quotes group words, but pipes, variables and ; reach the program as text."
-msgstr "程式與其參數。不透過 shell 執行：引號可將文字組成單一參數，但管線、變數與 ; 都會原樣當成文字傳給程式。"
+#: settings/settings.slint:712
+msgid ""
+"A program and its arguments. It starts without a shell: quotes group words, "
+"but pipes, variables and ; reach the program as text."
+msgstr ""
+"程式與其參數。不透過 shell 執行：引號可將文字組成單一參數，但管線、變數與 ; "
+"都會原樣當成文字傳給程式。"
 
-#: settings/settings.slint:687
+#: settings/settings.slint:722
 msgid "Add command"
 msgstr "新增指令"
 
-#: settings/settings.slint:724
-msgid "Drag its items and edges on the bar itself. Right-click the bar to start too."
+#: settings/settings.slint:759
+msgid ""
+"Drag its items and edges on the bar itself. Right-click the bar to start too."
 msgstr "直接在工作列上拖曳項目與邊緣；在工作列按右鍵也能開始。"
 
-#: settings/settings.slint:729
+#: settings/settings.slint:764
 msgid "Applications and commands"
 msgstr "應用程式與指令"
 
-#: settings/settings.slint:730
+#: settings/settings.slint:765
 msgid "Buttons of your own on the bar."
 msgstr "自訂的工作列按鈕。"
 
-#: settings/settings.slint:735 settings/settings.slint:1828
+#: settings/settings.slint:770 settings/settings.slint:1812
 msgid "Bar opacity"
 msgstr "工作列不透明度"
 
-#: settings/settings.slint:736
+#: settings/settings.slint:771
 msgid "Also the panels and popouts that open from it."
 msgstr "也套用到由它開啟的面板與彈出視窗。"
 
-#: settings/settings.slint:746 settings/settings.slint:1828 state/panel-layout.slint:90
+#: settings/settings.slint:781
+msgid "Focused window"
+msgstr "焦點視窗"
+
+#: settings/settings.slint:789
+msgid "Current workspace"
+msgstr "目前工作區"
+
+#: settings/settings.slint:797 settings/settings.slint:1812
+#: state/panel-layout.slint:90
 msgid "Window title"
 msgstr "視窗標題"
 
-#: settings/settings.slint:749
+#: settings/settings.slint:800
 msgid "Length"
 msgstr "長度"
 
-#: settings/settings.slint:750
+#: settings/settings.slint:801
 msgid "Longer titles are cut short with “…”."
 msgstr "太長的標題會以「…」截短。"
 
-#: settings/settings.slint:762 settings/settings.slint:767 settings/settings.slint:1034
+#: settings/settings.slint:813 settings/settings.slint:818
+#: settings/settings.slint:998
 msgid "Layout"
 msgstr "排列"
 
-#: settings/settings.slint:769 settings/settings.slint:1828
+#: settings/settings.slint:820 settings/settings.slint:1812
 msgid "24-hour clock"
 msgstr "24 小時制"
 
-#: settings/settings.slint:770
+#: settings/settings.slint:821
 msgid "Show seconds"
 msgstr "顯示秒數"
 
-#: settings/settings.slint:771
+#: settings/settings.slint:822
 msgid "Show the date"
 msgstr "顯示日期"
 
-#: settings/settings.slint:772
+#: settings/settings.slint:823
 msgid "Weeks start on Monday"
 msgstr "每週從星期一開始"
 
-#: settings/settings.slint:775 settings/settings.slint:911 settings/settings.slint:1828
+#: settings/settings.slint:826 settings/settings.slint:962
+#: settings/settings.slint:1812
 msgid "Launcher button"
 msgstr "啟動器按鈕"
 
-#: settings/settings.slint:777
+#: settings/settings.slint:828
 msgid "This system"
 msgstr "目前的系統"
 
-#: settings/settings.slint:820
+#: settings/settings.slint:871
 msgid "Arrange the bar by dragging"
 msgstr "拖曳排列工作列"
 
-#: settings/settings.slint:821
+#: settings/settings.slint:872
 msgid "Here they are in order: from the left, or from the top in a side bar."
 msgstr "以下依序排列：由左至右，側邊工作列則由上而下。"
 
-#: settings/settings.slint:829
+#: settings/settings.slint:880
 msgid "Only in a top or bottom bar"
 msgstr "僅在上方或下方工作列顯示"
 
-#: settings/settings.slint:848 settings/settings.slint:984
+#: settings/settings.slint:899
 msgid "Add"
 msgstr "新增"
 
-#: settings/settings.slint:873 settings/settings.slint:1829
+#: settings/settings.slint:924 settings/settings.slint:1813
 msgid "Application launcher"
 msgstr "應用程式啟動器"
 
-#: settings/settings.slint:890
+#: settings/settings.slint:941
 msgid "Shown beside its icon in a top or bottom bar. Empty: the icon alone."
 msgstr "在上方或下方工作列顯示於圖示旁。留空則只顯示圖示。"
 
-#: settings/settings.slint:898 settings/settings.slint:1021 settings/settings.slint:1319
+#: settings/settings.slint:949 settings/settings.slint:1303
 msgid "Restore defaults"
 msgstr "還原預設值"
 
-#: settings/settings.slint:910
+#: settings/settings.slint:961
 msgid "Show the dock"
 msgstr "顯示 Dock"
 
-#: settings/settings.slint:915 settings/settings.slint:1830
+#: settings/settings.slint:966 settings/settings.slint:1814
 msgid "Hide automatically"
 msgstr "自動隱藏"
 
-#: settings/settings.slint:916
+#: settings/settings.slint:967
 msgid "Slides away until the pointer reaches the bottom edge."
 msgstr "滑開隱藏，游標移到底邊時再出現。"
 
-#: settings/settings.slint:923 settings/settings.slint:1830
+#: settings/settings.slint:974 settings/settings.slint:1814
 msgid "Icon size"
 msgstr "圖示大小"
 
-#: settings/settings.slint:924
+#: settings/settings.slint:975
 msgid "Small"
 msgstr "小"
 
-#: settings/settings.slint:924
+#: settings/settings.slint:975
 msgid "Medium"
 msgstr "中"
 
-#: settings/settings.slint:924
+#: settings/settings.slint:975
 msgid "Large"
 msgstr "大"
 
-#: settings/settings.slint:931 settings/settings.slint:1830
+#: settings/settings.slint:982 settings/settings.slint:1814
 msgid "Pinned applications"
 msgstr "釘選的應用程式"
 
-#: settings/settings.slint:932
+#: settings/settings.slint:983
 #, c-format
-msgid "{} pinned. Right-click an application in the launcher or dock to pin or unpin it."
+msgid ""
+"{} pinned. Right-click an application in the launcher or dock to pin or "
+"unpin it."
 msgstr "已釘選 {} 個。在啟動器或 Dock 中以右鍵點選應用程式即可釘選或取消釘選。"
 
-#: settings/settings.slint:933
+#: settings/settings.slint:984
 msgid "Unpin all"
 msgstr "全部取消釘選"
 
-#: settings/settings.slint:965
-msgid "Only on LunaDash"
-msgstr "僅限 LunaDash"
-
-#: settings/settings.slint:989
-msgid "A line between groups of entries."
-msgstr "用來分隔項目群組的線。"
-
-#: settings/settings.slint:1013
-msgid "Shown in the menu. Empty: the command itself."
-msgstr "顯示在選單中；留空則顯示指令本身。"
-
-#: settings/settings.slint:1038 settings/settings.slint:1832
+#: settings/settings.slint:1002 settings/settings.slint:1816
 msgid "Tiling"
 msgstr "平鋪"
 
-#: settings/settings.slint:1039
-msgid "Windows split the screen between them; each new one splits the focused window. Drop a window onto another to split it there, and drag the gap between two windows to resize them."
-msgstr "視窗分割整個畫面，每個新視窗會切分目前聚焦的視窗。把視窗拖到另一個視窗上就會在那裡分割，拖曳兩個視窗之間的間隙可以調整它們的大小。"
+#: settings/settings.slint:1003
+msgid ""
+"Windows split the screen between them; each new one splits the focused "
+"window. Drop a window onto another to split it there, and drag the gap "
+"between two windows to resize them. Meta+C, while dragging too, floats a "
+"window above the tiles or puts it back."
+msgstr "視窗會平分螢幕，每開一個新視窗就分割目前的焦點視窗。把視窗拖放到另一個視窗上就在那裡分割，拖曳兩個視窗之間的間隙可以調整大小。按 Meta+C（拖曳時也可以）讓視窗浮在平鋪視窗上方，或放回去。"
 
-#: settings/settings.slint:1044
+#: settings/settings.slint:1008
 msgid "Gaps between windows"
 msgstr "視窗之間的間隙"
 
-#: settings/settings.slint:1055
+#: settings/settings.slint:1019
 msgid "Gaps at the screen edges"
 msgstr "螢幕邊緣的間隙"
 
-#: settings/settings.slint:1065
+#: settings/settings.slint:1030
+msgid "Others fill in after a corner resize"
+msgstr "拖曳角落改變大小後讓其他視窗補位"
+
+#: settings/settings.slint:1031
+msgid ""
+"Off: dragging a window's corner changes its own size and the other windows "
+"stay. On: they make room, as when dragging the gap between windows."
+msgstr "關閉：拖曳視窗角落只改變它自己的大小，其他視窗不動。開啟：其他視窗會讓出空間，就像拖曳視窗之間的間隙一樣。"
+
+#: settings/settings.slint:1037
 msgid "Look"
 msgstr "外觀"
 
-#: settings/settings.slint:1069 settings/settings.slint:1832
+#: settings/settings.slint:1041 settings/settings.slint:1816
 msgid "Window opacity"
 msgstr "視窗不透明度"
 
-#: settings/settings.slint:1070
+#: settings/settings.slint:1042
 msgid "Unfocused content shows the blurred wallpaper through it."
 msgstr "透出後方模糊的桌布。"
 
-#: settings/settings.slint:1079 settings/settings.slint:1832
+#: settings/settings.slint:1051
+msgid "Frame around the focused window"
+msgstr "焦點視窗外框"
+
+#: settings/settings.slint:1056
+msgid "Frame colour"
+msgstr "外框顏色"
+
+#: settings/settings.slint:1062 settings/settings.slint:1816
 msgid "Blur"
 msgstr "模糊"
 
-#: settings/settings.slint:1085
+#: settings/settings.slint:1068
 msgid "Blur strength"
 msgstr "模糊強度"
 
-#: settings/settings.slint:1129
+#: settings/settings.slint:1112
 msgid "Press the new keys…"
 msgstr "請按新的組合鍵…"
 
-#: settings/settings.slint:1185
+#: settings/settings.slint:1168
 msgid "Focus the window on the left"
 msgstr "聚焦左邊的視窗"
 
-#: settings/settings.slint:1186
+#: settings/settings.slint:1169
 msgid "Focus the window on the right"
 msgstr "聚焦右邊的視窗"
 
-#: settings/settings.slint:1187
+#: settings/settings.slint:1170
 msgid "Focus the window above"
 msgstr "聚焦上方視窗"
 
-#: settings/settings.slint:1188
+#: settings/settings.slint:1171
 msgid "Focus the window below"
 msgstr "聚焦下方視窗"
 
-#: settings/settings.slint:1189
+#: settings/settings.slint:1172
 msgid "Move the window left"
 msgstr "視窗往左移"
 
-#: settings/settings.slint:1190
+#: settings/settings.slint:1173
 msgid "Move the window right"
 msgstr "視窗往右移"
 
-#: settings/settings.slint:1191
+#: settings/settings.slint:1174
 msgid "Move the window up"
 msgstr "視窗往上移"
 
-#: settings/settings.slint:1192
+#: settings/settings.slint:1175
 msgid "Move the window down"
 msgstr "視窗往下移"
 
-#: settings/settings.slint:1193
+#: settings/settings.slint:1176
 msgid "Split the other way"
 msgstr "切換分割方向"
 
-#: settings/settings.slint:1194
+#: settings/settings.slint:1177
 #, c-format
 msgid "Resize in its split {}"
 msgstr "在分割中調整大小 {}"
 
-#: settings/settings.slint:1195
+#: settings/settings.slint:1178
 msgid "Maximize"
 msgstr "放大"
 
-#: settings/settings.slint:1196 welcome/welcome.slint:102
+#: settings/settings.slint:1179
+msgid "Float or tile the window"
+msgstr "浮動或平鋪視窗"
+
+#: settings/settings.slint:1180 welcome/welcome.slint:102
 msgid "Fullscreen"
 msgstr "全螢幕"
 
-#: settings/settings.slint:1197 welcome/welcome.slint:109
+#: settings/settings.slint:1181 welcome/welcome.slint:109
 msgid "Close window"
 msgstr "關閉視窗"
 
-#: settings/settings.slint:1198
+#: settings/settings.slint:1182
 msgid "Minimize window"
 msgstr "最小化視窗"
 
-#: settings/settings.slint:1199
+#: settings/settings.slint:1183
 msgid "Scratchpad"
 msgstr "暫存視窗"
 
-#: settings/settings.slint:1200
+#: settings/settings.slint:1184
 #, c-format
 msgid "Workspace {}"
 msgstr "工作區 {}"
 
-#: settings/settings.slint:1201
+#: settings/settings.slint:1185
 msgid "Previous workspace"
 msgstr "上一個工作區"
 
-#: settings/settings.slint:1202
+#: settings/settings.slint:1186
 msgid "Next workspace"
 msgstr "下一個工作區"
 
-#: settings/settings.slint:1203
+#: settings/settings.slint:1187
 #, c-format
 msgid "Move the window to workspace {}"
 msgstr "視窗移到工作區 {}"
 
-#: settings/settings.slint:1204
+#: settings/settings.slint:1188
 msgid "Move the window to the previous workspace"
 msgstr "視窗移到上一個工作區"
 
-#: settings/settings.slint:1205
+#: settings/settings.slint:1189
 msgid "Move the window to the next workspace"
 msgstr "視窗移到下一個工作區"
 
-#: settings/settings.slint:1206 welcome/welcome.slint:103
+#: settings/settings.slint:1190 welcome/welcome.slint:103
 msgid "Overview"
 msgstr "總覽"
 
-#: settings/settings.slint:1207
+#: settings/settings.slint:1191
 msgid "Close the overview"
 msgstr "關閉預覽"
 
-#: settings/settings.slint:1208
+#: settings/settings.slint:1192
 #, c-format
 msgid "Run {}"
 msgstr "執行 {}"
 
-#: settings/settings.slint:1209 state/desktop-menu.slint:48 welcome/welcome.slint:105
+#: settings/settings.slint:1193 welcome/welcome.slint:105
 msgid "Terminal"
 msgstr "終端機"
 
-#: settings/settings.slint:1210 state/desktop-menu.slint:49 welcome/welcome.slint:107
+#: settings/settings.slint:1194 welcome/welcome.slint:107
 msgid "Files"
 msgstr "檔案"
 
-#: settings/settings.slint:1211
+#: settings/settings.slint:1195
 msgid "Browser"
 msgstr "瀏覽器"
 
-#: settings/settings.slint:1212 settings/settings.slint:1546 welcome/welcome.slint:101
+#: settings/settings.slint:1196 settings/settings.slint:1530
+#: welcome/welcome.slint:101
 msgid "Launcher"
 msgstr "啟動器"
 
-#: settings/settings.slint:1213
+#: settings/settings.slint:1197
 msgid "Orbit"
 msgstr "Orbit"
 
-#: settings/settings.slint:1214 welcome/welcome.slint:108
+#: settings/settings.slint:1198 welcome/welcome.slint:108
 msgid "Control center"
 msgstr "控制中心"
 
-#: settings/settings.slint:1216
+#: settings/settings.slint:1200
 msgid "Power menu"
 msgstr "電源選單"
 
-#: settings/settings.slint:1217 state/desktop-menu.slint:56
+#: settings/settings.slint:1201
 msgid "Lock screen"
 msgstr "鎖定螢幕"
 
-#: settings/settings.slint:1218 welcome/welcome.slint:104
+#: settings/settings.slint:1202 welcome/welcome.slint:104
 msgid "Screenshot"
 msgstr "截圖"
 
-#: settings/settings.slint:1219 wallpaper/library.slint:151 welcome/welcome.slint:106
+#: settings/settings.slint:1203 wallpaper/library.slint:151
+#: welcome/welcome.slint:106
 msgid "Wallpapers"
 msgstr "桌布"
 
-#: settings/settings.slint:1221 settings/settings.slint:1415 settings/settings.slint:1833
+#: settings/settings.slint:1205 settings/settings.slint:1399
+#: settings/settings.slint:1817
 msgid "Night light"
 msgstr "夜燈"
 
-#: settings/settings.slint:1280
+#: settings/settings.slint:1264
 msgid "That key cannot be bound."
 msgstr "這個按鍵無法綁定。"
 
-#: settings/settings.slint:1285
+#: settings/settings.slint:1269
 msgid "Keys outside the overview need Super or Alt."
 msgstr "預覽以外的按鍵需要 Super 或 Alt。"
 
-#: settings/settings.slint:1292
+#: settings/settings.slint:1276
 #, c-format
 msgid "{} already runs {}."
 msgstr "{} 已經用於 {}。"
 
-#: settings/settings.slint:1299
+#: settings/settings.slint:1283
 #, c-format
 msgid "{} now runs {}."
 msgstr "{} 現在會執行 {}。"
 
-#: settings/settings.slint:1314
+#: settings/settings.slint:1298
 msgid "Keys and the actions they run"
 msgstr "按鍵與對應的動作"
 
-#: settings/settings.slint:1316
+#: settings/settings.slint:1300
 msgid "The pencil records new keys; Esc cancels."
 msgstr "點鉛筆可錄製新按鍵，按 Esc 取消。"
 
-#: settings/settings.slint:1330 settings/settings.slint:1835
+#: settings/settings.slint:1314 settings/settings.slint:1819
 msgid "Add a shortcut"
 msgstr "新增快捷鍵"
 
-#: settings/settings.slint:1334
+#: settings/settings.slint:1318
 msgid "Action"
 msgstr "動作"
 
-#: settings/settings.slint:1335
+#: settings/settings.slint:1319
 msgid "With its arguments: spawn kitty, focus-workspace 3, resize-split +10%."
 msgstr "可帶參數：spawn kitty、focus-workspace 3、resize-split +10%。"
 
-#: settings/settings.slint:1340
+#: settings/settings.slint:1324
 msgid "Where"
 msgstr "範圍"
 
-#: settings/settings.slint:1341
+#: settings/settings.slint:1325
 msgid "Everywhere"
 msgstr "所有地方"
 
-#: settings/settings.slint:1341 settings/settings.slint:1379
+#: settings/settings.slint:1325 settings/settings.slint:1363
 msgid "In the overview"
 msgstr "預覽中"
 
-#: settings/settings.slint:1358
+#: settings/settings.slint:1342
 msgid "Keys"
 msgstr "按鍵"
 
-#: settings/settings.slint:1362
+#: settings/settings.slint:1346
 msgid "Press the keys, with Super or Alt; Esc cancels."
 msgstr "請按下組合鍵（需含 Super 或 Alt），Esc 取消。"
 
-#: settings/settings.slint:1367
+#: settings/settings.slint:1351
 msgid "Press the keys…"
 msgstr "請按組合鍵…"
 
-#: settings/settings.slint:1367
+#: settings/settings.slint:1351
 msgid "Record keys"
 msgstr "錄製按鍵"
 
-#: settings/settings.slint:1377 state/panel-layout.slint:88
+#: settings/settings.slint:1361 state/panel-layout.slint:88
 msgid "Workspaces"
 msgstr "工作區"
 
-#: settings/settings.slint:1378
+#: settings/settings.slint:1362
 msgid "Applications and desktop"
 msgstr "應用程式與桌面"
 
-#: settings/settings.slint:1407 settings/settings.slint:1833
+#: settings/settings.slint:1391 settings/settings.slint:1817
 msgid "Screen brightness"
 msgstr "螢幕亮度"
 
-#: settings/settings.slint:1416
+#: settings/settings.slint:1400
 msgid "Warmer colours that are easier on the eyes in the evening (Super+N)."
 msgstr "夜晚使用較暖、較不刺眼的色調（Super+N）。"
 
-#: settings/settings.slint:1422 settings/settings.slint:1833
+#: settings/settings.slint:1406 settings/settings.slint:1817
 msgid "Colour temperature"
 msgstr "色溫"
 
-#: settings/settings.slint:1434 settings/settings.slint:1833
+#: settings/settings.slint:1418 settings/settings.slint:1817
 msgid "Cursor size"
 msgstr "游標大小"
 
-#: settings/settings.slint:1435
+#: settings/settings.slint:1419
 msgid "Takes effect after signing in again."
 msgstr "重新登入後生效。"
 
-#: settings/settings.slint:1450 settings/settings.slint:1834
+#: settings/settings.slint:1434 settings/settings.slint:1818
 msgid "Pointer speed"
 msgstr "游標速度"
 
-#: settings/settings.slint:1459 settings/settings.slint:1834
+#: settings/settings.slint:1443 settings/settings.slint:1818
 msgid "Scroll speed"
 msgstr "捲動速度"
 
-#: settings/settings.slint:1469 settings/settings.slint:1834
+#: settings/settings.slint:1453 settings/settings.slint:1818
 msgid "Pointer acceleration"
 msgstr "游標加速"
 
-#: settings/settings.slint:1470
+#: settings/settings.slint:1454
 msgid "The faster you move, the further the pointer goes."
 msgstr "移動越快，游標移動的距離越遠。"
 
-#: settings/settings.slint:1476 settings/settings.slint:1834
+#: settings/settings.slint:1460 settings/settings.slint:1818
 msgid "Natural scrolling"
 msgstr "自然捲動"
 
-#: settings/settings.slint:1477
+#: settings/settings.slint:1461
 msgid "The page moves the way you scroll, as on a phone."
 msgstr "頁面會跟著捲動方向移動，就像手機一樣。"
 
-#: settings/settings.slint:1487
+#: settings/settings.slint:1471
 msgid "Touchpad"
 msgstr "觸控板"
 
-#: settings/settings.slint:1492 settings/settings.slint:1834
+#: settings/settings.slint:1476 settings/settings.slint:1818
 msgid "Tap to click"
 msgstr "輕觸點擊"
 
-#: settings/settings.slint:1498 settings/settings.slint:1834
+#: settings/settings.slint:1482 settings/settings.slint:1818
 msgid "Ignore while typing"
 msgstr "打字時忽略觸控板"
 
-#: settings/settings.slint:1499
+#: settings/settings.slint:1483
 msgid "Palms on the touchpad do not move the pointer."
 msgstr "手掌碰到觸控板時，游標不會移動。"
 
-#: settings/settings.slint:1505
+#: settings/settings.slint:1489
 msgid "Mouse"
 msgstr "滑鼠"
 
-#: settings/settings.slint:1516
+#: settings/settings.slint:1500
 msgid "Another notification daemon is running."
 msgstr "另一個通知服務正在執行。"
 
-#: settings/settings.slint:1517
+#: settings/settings.slint:1501
 msgid "Stop it to use LunaDash notifications."
 msgstr "停止它才能使用 LunaDash 通知。"
 
-#: settings/settings.slint:1519 settings/settings.slint:1838
+#: settings/settings.slint:1503 settings/settings.slint:1821
 msgid "Pop-ups"
 msgstr "彈出通知"
 
-#: settings/settings.slint:1519
+#: settings/settings.slint:1503
 msgid "Show new notifications in the corner."
 msgstr "在角落顯示新通知。"
 
-#: settings/settings.slint:1523
+#: settings/settings.slint:1507
 msgid "Only critical notifications pop up."
 msgstr "只彈出緊急通知。"
 
-#: settings/settings.slint:1529 settings/settings.slint:1838
+#: settings/settings.slint:1513 settings/settings.slint:1821
 msgid "Position"
 msgstr "位置"
 
-#: settings/settings.slint:1530
+#: settings/settings.slint:1514
 msgid "Top right"
 msgstr "右上"
 
-#: settings/settings.slint:1530
+#: settings/settings.slint:1514
 msgid "Top centre"
 msgstr "上方置中"
 
-#: settings/settings.slint:1530
+#: settings/settings.slint:1514
 msgid "Bottom right"
 msgstr "右下"
 
-#: settings/settings.slint:1536
+#: settings/settings.slint:1520
 msgid "Pop-up duration"
 msgstr "彈出時間"
 
-#: settings/settings.slint:1549 settings/settings.slint:1838
+#: settings/settings.slint:1533 settings/settings.slint:1821
 msgid "Launcher layout"
 msgstr "啟動器版面"
 
-#: settings/settings.slint:1550
+#: settings/settings.slint:1534
 msgid "Comfortable"
 msgstr "寬鬆"
 
-#: settings/settings.slint:1562 settings/settings.slint:1839
+#: settings/settings.slint:1546 settings/settings.slint:1822
 msgid "Lock after inactivity"
 msgstr "閒置後鎖定"
 
-#: settings/settings.slint:1563
+#: settings/settings.slint:1547
 msgid "Never"
 msgstr "永不"
 
-#: settings/settings.slint:1572 settings/settings.slint:1839
+#: settings/settings.slint:1556 settings/settings.slint:1822
 msgid "Lock before sleep"
 msgstr "睡眠前鎖定"
 
-#: settings/settings.slint:1579 settings/settings.slint:1839
+#: settings/settings.slint:1563 settings/settings.slint:1822
 msgid "Keep the screen awake"
 msgstr "保持螢幕喚醒"
 
-#: settings/settings.slint:1579
+#: settings/settings.slint:1563
 msgid "Until LunaDash restarts."
 msgstr "直到 LunaDash 重新啟動。"
 
-#: settings/settings.slint:1583 settings/settings.slint:1839
+#: settings/settings.slint:1567 settings/settings.slint:1822
 msgid "Weather on the lock screen"
 msgstr "鎖定畫面的天氣"
 
-#: settings/settings.slint:1585
-msgid "A town, looked up at open-meteo.com every half hour; empty for none. Press Enter to keep it."
-msgstr "輸入城市，每半小時向 open-meteo.com 查詢；留空則不查詢。按 Enter 儲存。"
+#: settings/settings.slint:1569
+msgid ""
+"A town, looked up at open-meteo.com every half hour; empty for none. Press "
+"Enter to keep it."
+msgstr ""
+"輸入城市，每半小時向 open-meteo.com 查詢；留空則不查詢。按 Enter 儲存。"
 
-#: settings/settings.slint:1589
+#: settings/settings.slint:1573
 msgid "Town"
 msgstr "城市"
 
-#: settings/settings.slint:1594
+#: settings/settings.slint:1578
 msgid "Lock now"
 msgstr "立即鎖定"
 
-#: settings/settings.slint:1666
+#: settings/settings.slint:1650
 #, c-format
 msgid "Desktop shell written in Slint, running on SlintLu {}"
 msgstr "以 Slint 撰寫的桌面殼層，執行於 SlintLu {}"
 
-#: settings/settings.slint:1693 settings/settings.slint:1841
+#: settings/settings.slint:1677 settings/settings.slint:1824
 msgid "Hardware"
 msgstr "硬體"
 
-#: settings/settings.slint:1698
+#: settings/settings.slint:1682
 #, c-format
 msgid "{} cores · {} threads"
 msgstr "{} 核心 · {} 執行緒"
 
-#: settings/settings.slint:1709
+#: settings/settings.slint:1693
 #, c-format
 msgid "Video memory {}"
 msgstr "顯示記憶體 {}"
 
-#: settings/settings.slint:1727
+#: settings/settings.slint:1711
 #, c-format
 msgid "{} in use"
 msgstr "已使用 {}"
 
-#: settings/settings.slint:1732
+#: settings/settings.slint:1716
 msgid "Storage"
 msgstr "儲存空間"
 
-#: settings/settings.slint:1734
+#: settings/settings.slint:1718
 #, c-format
 msgid "{}% of the system disk used"
 msgstr "系統磁碟已使用 {}%"
 
-#: settings/settings.slint:1740
+#: settings/settings.slint:1724
 msgid "Displays"
 msgstr "顯示器"
 
-#: settings/settings.slint:1743
+#: settings/settings.slint:1727
 #, c-format
 msgid "scale {}"
 msgstr "縮放 {}"
 
-#: settings/settings.slint:1750 settings/settings.slint:1841
+#: settings/settings.slint:1734 settings/settings.slint:1824
 msgid "Software"
 msgstr "軟體"
 
-#: settings/settings.slint:1756
+#: settings/settings.slint:1740
 #, c-format
 msgid "{} packages"
 msgstr "{} 個套件"
 
-#: settings/settings.slint:1759
+#: settings/settings.slint:1743
 msgid "Desktop"
 msgstr "桌面"
 
-#: settings/settings.slint:1759
+#: settings/settings.slint:1743
 #, c-format
 msgid "{} renderer"
 msgstr "{} 繪製器"
 
-#: settings/settings.slint:1760
+#: settings/settings.slint:1744
 msgid "Shell"
 msgstr "殼層"
 
-#: settings/settings.slint:1761
+#: settings/settings.slint:1745
 msgid "Show welcome"
 msgstr "顯示歡迎畫面"
 
-#: settings/settings.slint:1762 settings/settings.slint:1841
+#: settings/settings.slint:1746 settings/settings.slint:1824
 msgid "Reload shell"
 msgstr "重新載入殼層"
 
-#: settings/settings.slint:1819
+#: settings/settings.slint:1803
 msgid "OVERVIEW"
 msgstr "總覽"
 
-#: settings/settings.slint:1820
+#: settings/settings.slint:1804
 msgid "Quick"
 msgstr "快速設定"
 
-#: settings/settings.slint:1821
+#: settings/settings.slint:1805
 msgid "Account"
 msgstr "帳號"
 
-#: settings/settings.slint:1823
+#: settings/settings.slint:1807
 msgid "LOOK"
 msgstr "樣貌"
 
-#: settings/settings.slint:1826 state/panel-layout.slint:96
+#: settings/settings.slint:1810 state/panel-layout.slint:96
 msgid "Desktop widgets"
 msgstr "桌面小工具"
 
-#: settings/settings.slint:1827
+#: settings/settings.slint:1811
 msgid "BAR"
 msgstr "工作列"
 
-#: settings/settings.slint:1828
+#: settings/settings.slint:1812
 msgid "Panel"
 msgstr "面板"
 
-#: settings/settings.slint:1829
+#: settings/settings.slint:1813
 msgid "Panel items"
 msgstr "工作列項目"
 
-#: settings/settings.slint:1830 welcome/welcome.slint:117
+#: settings/settings.slint:1814 welcome/welcome.slint:117
 msgid "Dock"
 msgstr "Dock"
 
-#: settings/settings.slint:1832
+#: settings/settings.slint:1816
 msgid "Stacking"
 msgstr "堆疊式"
 
-#: settings/settings.slint:1832
+#: settings/settings.slint:1816
 msgid "Gaps"
 msgstr "間距"
 
-#: settings/settings.slint:1834
+#: settings/settings.slint:1818
 msgid "Mouse & touchpad"
 msgstr "滑鼠與觸控板"
 
-#: settings/settings.slint:1835 welcome/welcome.slint:100
+#: settings/settings.slint:1819 welcome/welcome.slint:100
 msgid "Keyboard shortcuts"
 msgstr "鍵盤快捷鍵"
 
-#: settings/settings.slint:1836
-msgid "Desktop menu"
-msgstr "桌面選單"
-
-#: settings/settings.slint:1839
+#: settings/settings.slint:1822
 msgid "Power & lock"
 msgstr "電源與鎖定"
 
-#: settings/settings.slint:1840
+#: settings/settings.slint:1823
 msgid "Language"
 msgstr "語言"
 
-#: settings/settings.slint:1841
+#: settings/settings.slint:1824
 msgid "About"
 msgstr "關於"
 
-#: settings/settings.slint:1858
+#: settings/settings.slint:1841
 msgid "SETTINGS"
 msgstr "設定"
 
-#: settings/settings.slint:1859
+#: settings/settings.slint:1842
 msgid "Search settings…"
 msgstr "搜尋設定…"
 
-#: settings/settings.slint:1924
+#: settings/settings.slint:1907
 msgid "Advanced"
 msgstr "進階"
 
-#: state/desktop-menu.slint:47 state/panel-layout.slint:87
+#: state/panel-layout.slint:87
 msgid "Applications"
 msgstr "應用程式"
-
-#: state/desktop-menu.slint:50
-msgid "Change wallpaper…"
-msgstr "更換桌布…"
-
-#: state/desktop-menu.slint:52
-msgid "Arrange widgets…"
-msgstr "排列小工具…"
-
-#: state/desktop-menu.slint:54
-msgid "Display settings"
-msgstr "顯示設定"
-
-#: state/desktop-menu.slint:55 state/panel-layout.slint:97 welcome/welcome.slint:118
-msgid "Settings"
-msgstr "設定"
-
-#: state/desktop-menu.slint:57
-msgid "Power…"
-msgstr "電源…"
-
-#: state/desktop-menu.slint:58 state/panel-layout.slint:100
-msgid "Separator"
-msgstr "分隔線"
 
 #: state/panel-layout.slint:89
 msgid "Taskbar"
@@ -1713,6 +1788,10 @@ msgstr "系統匣"
 msgid "Status"
 msgstr "狀態"
 
+#: state/panel-layout.slint:97 welcome/welcome.slint:118
+msgid "Settings"
+msgstr "設定"
+
 #: state/panel-layout.slint:98
 msgid "Power"
 msgstr "電源"
@@ -1720,6 +1799,10 @@ msgstr "電源"
 #: state/panel-layout.slint:99
 msgid "Spacer"
 msgstr "間隔"
+
+#: state/panel-layout.slint:100
+msgid "Separator"
+msgstr "分隔線"
 
 #: state/panel-layout.slint:105
 msgid "The LunaDash mark. Right-click opens the dashboard."
@@ -1754,7 +1837,8 @@ msgid "Opens the calendar."
 msgstr "開啟行事曆。"
 
 #: state/panel-layout.slint:113
-msgid "Clipboard, network, Bluetooth, sound, battery, power mode and notifications."
+msgid ""
+"Clipboard, network, Bluetooth, sound, battery, power mode and notifications."
 msgstr "剪貼簿、網路、藍牙、音效、電池、電源模式與通知。"
 
 #: state/panel-layout.slint:114
@@ -1881,43 +1965,39 @@ msgstr "便條"
 msgid "A few words of your own."
 msgstr "寫下自己的幾句話。"
 
-#: wallpaper/desktop-menu.slint:117
-msgid "No entries. Choose them in Settings → Desktop menu."
-msgstr "沒有項目。請到「設定 → 桌面選單」選擇。"
-
-#: wallpaper/gallery.slint:158
+#: wallpaper/gallery.slint:160
 msgid "LunaDash wallpapers"
 msgstr "LunaDash 桌布"
 
-#: wallpaper/gallery.slint:159
+#: wallpaper/gallery.slint:161
 msgid "Pictures"
 msgstr "圖片"
 
-#: wallpaper/gallery.slint:160
+#: wallpaper/gallery.slint:162
 msgid "Videos"
 msgstr "影片"
 
-#: wallpaper/gallery.slint:161
+#: wallpaper/gallery.slint:163
 msgid "Downloads"
 msgstr "下載"
 
-#: wallpaper/gallery.slint:162
+#: wallpaper/gallery.slint:164
 msgid "Home"
 msgstr "家目錄"
 
-#: wallpaper/gallery.slint:324
+#: wallpaper/gallery.slint:326
 msgid "Search or type a path"
 msgstr "搜尋或輸入路徑"
 
-#: wallpaper/gallery.slint:360
+#: wallpaper/gallery.slint:362
 msgid "Other folder…"
 msgstr "其他資料夾…"
 
-#: wallpaper/gallery.slint:439
+#: wallpaper/gallery.slint:441
 msgid "No pictures match."
 msgstr "沒有符合的圖片。"
 
-#: wallpaper/gallery.slint:440
+#: wallpaper/gallery.slint:442
 #, c-format
 msgid "No images in {}. Pick a place with the grid button or another folder."
 msgstr "{} 裡沒有圖片。用格狀按鈕選擇位置或其他資料夾。"
@@ -1975,15 +2055,15 @@ msgstr "把圖片或影片放進桌布庫資料夾，再重新打開它。"
 msgid "Search wallpapers…"
 msgstr "搜尋桌布…"
 
-#: wallpaper/wallpaper.slint:54
+#: wallpaper/wallpaper.slint:52
 msgid "Choose a wallpaper"
 msgstr "選擇桌布"
 
-#: wallpaper/wallpaper.slint:58
+#: wallpaper/wallpaper.slint:56
 msgid "Choose a wallpaper folder"
 msgstr "選擇桌布資料夾"
 
-#: wallpaper/wallpaper.slint:69
+#: wallpaper/wallpaper.slint:67
 msgid "Choose the wallpaper library folder"
 msgstr "選擇桌布庫資料夾"
 
@@ -2008,7 +2088,9 @@ msgid "Click the diamond in the panel or the apps button in the dock."
 msgstr "點選面板中的菱形圖示，或 Dock 中的應用程式按鈕。"
 
 #: welcome/welcome.slint:116
-msgid "Click the moon in the panel for quick settings, media, performance and notifications."
+msgid ""
+"Click the moon in the panel for quick settings, media, performance and "
+"notifications."
 msgstr "點選面板中的月亮圖示，開啟快速設定、媒體、效能與通知。"
 
 #: welcome/welcome.slint:117
@@ -2032,7 +2114,9 @@ msgid "Add widget"
 msgstr "新增小工具"
 
 #: widgets/editor.slint:313
-msgid "Drag a widget to move it, its corner to resize it · Delete removes it · Esc cancels"
+msgid ""
+"Drag a widget to move it, its corner to resize it · Delete removes it · Esc "
+"cancels"
 msgstr "拖曳小工具可移動，拖曳角落可調整大小 · Delete 移除 · Esc 取消"
 
 #: widgets/editor.slint:409
@@ -2090,35 +2174,3 @@ msgstr "排列小工具時寫點什麼"
 #: widgets/widgets.slint:494
 msgid "This widget is no longer available"
 msgstr "這個小工具已不再提供"
-
-#: settings/settings.slint
-msgid "Fill"
-msgstr "填色"
-
-#: settings/settings.slint
-msgid "Solid"
-msgstr "實心"
-
-#: settings/settings.slint
-msgid "Tint"
-msgstr "淡色"
-
-#: settings/settings.slint
-msgid "Outline only"
-msgstr "只有框線"
-
-#: settings/settings.slint
-msgid "Outline"
-msgstr "框線粗細"
-
-#: settings/settings.slint
-msgid "Corner radius"
-msgstr "圓角"
-
-#: settings/settings.slint
-msgid "Focused window"
-msgstr "焦點視窗"
-
-#: settings/settings.slint
-msgid "Current workspace"
-msgstr "目前工作區"

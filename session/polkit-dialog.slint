@@ -24,8 +24,8 @@ export component PolkitDialog inherits Modal {
     Surface {
         width: 440px;
         height: content.preferred-height;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         content := VerticalLayout {
             padding: Style.spacing-xl;
             spacing: Style.spacing-md;

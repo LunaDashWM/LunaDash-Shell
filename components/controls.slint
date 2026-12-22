@@ -79,7 +79,7 @@ export component TextButton inherits Rectangle {
             name: root.icon;
             width: 18px;
             height: 18px;
-            y: (parent.height - self.height) / 2;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             color: root.ink;
         }
         Text {
@@ -166,7 +166,7 @@ export component Slider inherits Rectangle {
         if root.icon != "": IconButton {
             icon: root.icon;
             size: 32px;
-            y: (parent.height - self.height) / 2;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             clicked => { root.icon-clicked(); }
         }
         track := Rectangle {
@@ -215,18 +215,21 @@ export component QuickToggle inherits Rectangle {
         Rectangle {
             width: 38px;
             height: 38px;
-            y: (parent.height - self.height) / 2;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             border-radius: max(0px, Style.radius - 4px);
             background: root.ink.with-alpha(0.1);
             Icon { name: root.icon; width: 19px; height: 19px; color: root.ink; }
         }
         VerticalLayout {
             alignment: center;
+            // Alone, the name may take two lines rather than be cut short.
             Text {
                 text: root.label;
                 font-size: Style.font-size;
                 font-weight: 600;
                 color: root.ink;
+                wrap: root.detail == "" ? word-wrap : no-wrap;
+                max-height: root.detail == "" ? 2.6 * Style.font-size : 1.4 * Style.font-size;
                 overflow: elide;
             }
             if root.detail != "": Text {

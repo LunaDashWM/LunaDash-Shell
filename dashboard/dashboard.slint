@@ -428,7 +428,9 @@ component MediaTab inherits VerticalLayout {
 // with the processor's last minute, and the processes using the most, sorted by processor or
 // memory. The processes are only read while this tab is on screen (see Dashboard).
 
-// A load in 0..1 in htop's colours: green, yellow when busy, red when nearly full.
+// A load in 0..1 as a thin line: the accent, then yellow when busy and red when nearly full.
+// Readings come every two seconds; the line jumps to them rather than animate, which would
+// redraw the whole dashboard for each of many meters.
 component Meter inherits Rectangle {
     in property <string> label;
     in property <float> ratio;
@@ -437,33 +439,34 @@ component Meter inherits Rectangle {
     in property <length> value-width: 44px;
     height: 16px;
     HorizontalLayout {
-        spacing: 6px;
+        spacing: 8px;
         Text {
             width: root.label-width;
             text: root.label;
-            color: Style.accent;
-            font-family: Style.font-mono;
+            color: Style.muted;
             font-size: Style.font-small;
             horizontal-alignment: right;
             vertical-alignment: center;
         }
         Rectangle {
-            border-radius: Style.corner(3px);
-            background: Style.elevated;
             Rectangle {
-                x: 0;
-                width: parent.width * clamp(root.ratio, 0, 1);
+                y: (parent.height - self.height) / 2;
+                height: 6px;
                 border-radius: Style.corner(3px);
-                background: root.ratio > 0.8 ? Style.danger : root.ratio > 0.5 ? Style.warning : Style.success;
-                animate width { duration: Style.motion; easing: ease-out; }
-                animate background { duration: Style.motion-fast; }
+                border-width: 1px;
+                border-color: Style.line;
+                Rectangle {
+                    x: 0;
+                    width: max(root.ratio > 0.005 ? 2px : 0px, parent.width * clamp(root.ratio, 0, 1));
+                    border-radius: Style.corner(3px);
+                    background: root.ratio > 0.85 ? Style.danger : root.ratio > 0.6 ? Style.warning : Style.accent;
+                }
             }
         }
         Text {
             width: root.value-width;
             text: root.value;
-            color: Style.muted;
-            font-family: Style.font-mono;
+            color: root.ratio > 0.6 ? Style.text : Style.muted;
             font-size: Style.font-small;
             horizontal-alignment: right;
             vertical-alignment: center;
@@ -471,14 +474,14 @@ component Meter inherits Rectangle {
     }
 }
 
-// One line of the summary: a name in the accent and its value.
+// One line of the summary: a name and its value.
 component Summary inherits HorizontalLayout {
     in property <string> label;
     in property <string> value;
     in property <color> value-color: Style.text;
     spacing: 8px;
-    Text { width: 64px; text: root.label; color: Style.accent; font-size: Style.font-small; vertical-alignment: center; }
-    Text { text: root.value; color: root.value-color; font-family: Style.font-mono; font-size: Style.font-small; overflow: elide; vertical-alignment: center; }
+    Text { width: 64px; text: root.label; color: Style.muted; font-size: Style.font-small; vertical-alignment: center; }
+    Text { text: root.value; color: root.value-color; font-size: Style.font-small; overflow: elide; vertical-alignment: center; }
 }
 
 // A column heading of the process list; the sortable ones say which order is in use.
@@ -489,14 +492,14 @@ component ColumnHeading inherits Rectangle {
     in property <TextHorizontalAlignment> alignment: right;
     callback clicked();
     border-radius: Style.radius;
-    background: root.sorted ? Style.on-chosen.with-alpha(0.22) : touch.has-hover && root.sortable ? Style.on-chosen.with-alpha(0.12) : transparent;
+    background: touch.has-hover && root.sortable ? Style.hover : transparent;
     Text {
         x: 6px;
         width: parent.width - 12px;
         text: root.text + (root.sorted ? " ▾" : "");
-        color: Style.on-chosen;
+        color: root.sorted ? Style.accent : Style.muted;
         font-size: Style.font-small;
-        font-weight: 700;
+        font-weight: 600;
         horizontal-alignment: root.alignment;
         vertical-alignment: center;
     }
@@ -605,11 +608,10 @@ component PerformanceTab inherits VerticalLayout {
         VerticalLayout {
             padding: Style.spacing-sm;
             spacing: 4px;
-            // htop's heading bar.
+            // The column headings over a hairline.
             Rectangle {
                 height: 28px;
-                border-radius: Style.radius;
-                background: Style.chosen;
+                Rectangle { y: parent.height - 1px; height: 1px; background: Style.line; }
                 HorizontalLayout {
                     padding-left: 4px;
                     padding-right: 4px;
@@ -641,7 +643,7 @@ component PerformanceTab inherits VerticalLayout {
                     for process[i] in System.processes: Rectangle {
                         height: 24px;
                         border-radius: Style.radius;
-                        background: row.has-hover ? Style.hover : Math.mod(i, 2) == 1 ? Style.card : transparent;
+                        background: row.has-hover ? Style.hover : transparent;
                         HorizontalLayout {
                             padding-left: 4px;
                             padding-right: 4px;
@@ -652,12 +654,13 @@ component PerformanceTab inherits VerticalLayout {
                             ProcessCell {
                                 width: root.columns[3];
                                 text: Math.round(process.cpu * 1000) / 10;
-                                color: process.cpu > 0.8 ? Style.danger : process.cpu > 0.3 ? Style.warning : Style.text;
+                                color: process.cpu > 0.8 ? Style.danger : process.cpu > 0.3 ? Style.warning : root.order == "cpu" ? Style.accent : Style.text;
                                 font-weight: root.order == "cpu" ? 600 : 400;
                             }
                             ProcessCell {
                                 width: root.columns[4];
                                 text: Math.round(process.memory * 1000) / 10;
+                                color: root.order == "memory" ? Style.accent : Style.text;
                                 font-weight: root.order == "memory" ? 600 : 400;
                             }
                             ProcessCell { width: root.columns[5]; text: process.time; color: Style.muted; }

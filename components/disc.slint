@@ -31,8 +31,8 @@ export component Disc inherits Rectangle {
         }
     }
     Rectangle {
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         width: root.size;
         height: root.size;
         border-radius: self.width / 2;
@@ -42,8 +42,8 @@ export component Disc inherits Rectangle {
         transform-rotation: root.angle * 1deg;
         // Grooves.
         for ring in [0.96, 0.9, 0.84, 0.78, 0.72]: Rectangle {
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round((parent.width - self.width) / 2 / 1px) * 1px;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             width: parent.width * ring;
             height: self.width;
             border-radius: self.width / 2;
@@ -52,8 +52,8 @@ export component Disc inherits Rectangle {
         }
         // The label: the cover, or a note.
         label := Rectangle {
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round((parent.width - self.width) / 2 / 1px) * 1px;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             width: parent.width * 0.64;
             height: self.width;
             border-radius: self.width / 2;
@@ -63,8 +63,8 @@ export component Disc inherits Rectangle {
         }
         // The spindle hole.
         Rectangle {
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round((parent.width - self.width) / 2 / 1px) * 1px;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             width: max(5px, parent.width * 0.05);
             height: self.width;
             border-radius: self.width / 2;
@@ -75,8 +75,8 @@ export component Disc inherits Rectangle {
     }
     // Light on the vinyl, which stays put while it turns.
     Rectangle {
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         width: root.size;
         height: root.size;
         border-radius: self.width / 2;

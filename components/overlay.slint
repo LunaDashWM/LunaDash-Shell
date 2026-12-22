@@ -74,13 +74,14 @@ export component Overlay inherits Modal {
                 body-width: root.body-width;
                 body-height: root.body-height;
                 opacity: root.drop-in ? 1 : root.entrance;
-                x: root.edge == "left" ? Style.edge-gap - (1 - root.entrance) * root.travel
+                // On whole pixels: text half a pixel off is drawn blurred.
+                x: round((root.edge == "left" ? Style.edge-gap - (1 - root.entrance) * root.travel
                     : root.edge == "right" ? parent.width - self.width - Style.edge-gap + (1 - root.entrance) * root.travel
-                    : (parent.width - self.width) / 2;
-                y: root.edge == "top" ? Style.edge-gap - (1 - root.entrance) * root.travel
+                    : (parent.width - self.width) / 2) / 1px) * 1px;
+                y: round((root.edge == "top" ? Style.edge-gap - (1 - root.entrance) * root.travel
                     : root.edge == "bottom" ? parent.height - self.height - Style.edge-gap + (1 - root.entrance) * root.travel
                     : root.drop-in ? (parent.height - self.height) / 2 - (1 - root.drop) * ((parent.height + self.height) / 2 + root.inner-y + 40px)
-                    : (parent.height - self.height) / 2;
+                    : (parent.height - self.height) / 2) / 1px) * 1px;
                 transform-scale: root.edge == "center" && !root.drop-in ? 0.9 + 0.1 * root.entrance : 1;
                 transform-origin: { x: self.width / 2, y: self.height / 2 };
                 // Swallow clicks so they do not reach the backdrop.

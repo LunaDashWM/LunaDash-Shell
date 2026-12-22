@@ -48,19 +48,12 @@ component DockItem inherits Rectangle {
 
     property <length> icon-size: root.size * root.scale * root.shown;
     Image {
-        source: root.icon;
-        x: (parent.width - self.width) / 2;
+        source: root.icon.width > 0 ? root.icon : Style.window-icon;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
         y: (parent.height - self.height) / 2 - (root.scale - 0.72) * root.size * 0.25 + root.lift;
         width: root.icon-size;
         height: self.width;
         image-fit: contain;
-    }
-    if root.icon.width == 0: Icon {
-        y: (parent.height - self.height) / 2 + root.lift;
-        name: "window";
-        width: root.icon-size * 0.7;
-        height: self.width;
-        color: Style.muted;
     }
     // The focused application's bar, else a dot per window, up to three.
     HorizontalLayout {

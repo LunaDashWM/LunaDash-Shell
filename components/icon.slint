@@ -3,16 +3,16 @@
 // The shell's icons, from Tabler Icons (MIT, assets/fonts/tabler-icons-LICENSE.txt), drawn
 // from a font of only the glyphs used here, plus LunaDash's own mark, "luna". Other names fall
 // back to SlintLu's icon set. Names:
-// apps, arrow-down, arrow-left, arrow-right, arrow-up, balanced, battery, battery-charging,
-// bell, bell-off, bluetooth, brightness, calendar, check, chevron-down, chevron-left,
-// chevron-right, clipboard, clock, close, cloud, cloud-moon, cloud-sun, coffee, cpu, dashboard,
-// diamond, disk, dock, document, download, droplet, edit, enter, ethernet, eye, eye-off, file,
-// fog, folder, globe, gpu, grid, home, image, info, keyboard, language, layers, list, lock,
-// lock-open, logout, maximize, memory, mic, minus, monitor, moon, music, network, next,
-// palette, panel, pause, performance, pipette, play, plus, power, power-saver, previous,
-// puzzle, rain, reboot, screenshot, search, settings, shapes, shuffle, sleep, snow, star,
-// storm, sun, terminal, text, thermometer, trash, upload, usb, user, video, volume, volume-low,
-// volume-mute, warning, widgets, wifi, wifi-off, window, workspace.
+// apps, arrow-down, arrow-left, arrow-right, arrow-up, arrows-diagonal, balanced, battery,
+// battery-charging, bell, bell-off, bluetooth, brightness, calendar, check, chevron-down,
+// chevron-left, chevron-right, clipboard, clock, close, cloud, cloud-moon, cloud-sun, coffee,
+// cpu, dashboard, diamond, disk, dock, document, download, droplet, edit, enter, ethernet, eye,
+// eye-off, file, focus, fog, folder, globe, gpu, grid, home, image, info, keyboard, language,
+// layers, list, lock, lock-open, logout, maximize, memory, mic, minus, monitor, moon, music,
+// network, next, palette, panel, pause, performance, pipette, play, plus, power, power-saver,
+// previous, puzzle, rain, reboot, screenshot, search, settings, shapes, shuffle, sleep, snow,
+// star, storm, sun, terminal, text, thermometer, trash, upload, usb, user, video, volume,
+// volume-low, volume-mute, warning, widgets, wifi, wifi-off, window, workspace.
 
 import "../assets/fonts/tabler-icons.ttf";
 import { Icon as LibraryIcon } from "@slintlu";
@@ -28,6 +28,7 @@ export component Icon {
         root.name == "arrow-left" ? "\u{ea19}" :
         root.name == "arrow-right" ? "\u{ea1f}" :
         root.name == "arrow-up" ? "\u{ea25}" :
+        root.name == "arrows-diagonal" ? "\u{ea27}" :
         root.name == "balanced" ? "\u{ebc2}" :
         root.name == "battery" ? "\u{ea30}" :
         root.name == "battery-charging" ? "\u{ea33}" :
@@ -61,6 +62,7 @@ export component Icon {
         root.name == "eye" ? "\u{ea9a}" :
         root.name == "eye-off" ? "\u{ecf0}" :
         root.name == "file" ? "\u{eaa4}" :
+        root.name == "focus" ? "\u{eb8d}" :
         root.name == "fog" ? "\u{ec30}" :
         root.name == "folder" ? "\u{eaad}" :
         root.name == "globe" ? "\u{eb54}" :

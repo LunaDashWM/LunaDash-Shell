@@ -1,5 +1,5 @@
-// On-screen display for volume and brightness changes: a vertical slider on a floating card
-// that slides in from the right edge of the desktop.
+// On-screen display for volume and brightness changes: a slim bar above the dock, its sign, a
+// thin scale and the value, that rises in from the bottom of the desktop.
 
 import { PanelWindow, Layer, ExclusiveMode, Audio, Brightness } from "@slintlu";
 import { Style } from "../style/style.slint";
@@ -11,11 +11,11 @@ export component Osd inherits PanelWindow {
     namespace: "lunadash-osd";
     layer: Layer.overlay;
     exclusive-mode: ExclusiveMode.ignore;
-    anchor-right: true;
-    margin-right: Style.inner-right;
-    // The card, with room for the gap to the edge and its shadow.
-    preferred-width: 58px + 2 * Style.edge-gap;
-    preferred-height: 220px + 2 * Style.edge-gap;
+    anchor-bottom: true;
+    margin-bottom: Style.inner-bottom + Style.dock-reserve + 16px;
+    // The card, with room for its shadow.
+    preferred-width: 280px + 2 * Style.edge-gap;
+    preferred-height: 44px + 2 * Style.edge-gap;
     shown: root.visible-now && UI.on-active-screen;
     default-font-family: Style.font;
     default-font-weight: Style.font-weight;
@@ -48,45 +48,49 @@ export component Osd inherits PanelWindow {
 
     property <float> value: root.kind == "volume" ? (root.muted ? 0 : root.volume) : root.brightness;
     Drawer {
-        x: Style.edge-gap + (1 - root.entrance) * (self.width + 2 * Style.edge-gap);
-        y: Style.edge-gap;
+        x: Style.edge-gap;
+        y: Style.edge-gap + round((1 - root.entrance) * 24px / 1px) * 1px;
         opacity: root.entrance;
+        moving: root.entrance < 1;
         body-width: root.width - 2 * Style.edge-gap;
         body-height: root.height - 2 * Style.edge-gap;
-        VerticalLayout {
-            padding: 12px;
-            padding-top: 14px;
-            spacing: 10px;
-            // A scale that fills from the bottom, with the sign of what it is of under it.
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 14px;
+            alignment: stretch;
+            Icon {
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                name: root.kind == "brightness" ? "brightness" : root.muted ? "volume-mute" : root.volume < 0.4 ? "volume-low" : "volume";
+                width: 18px;
+                height: 18px;
+                color: root.muted && root.kind == "volume" ? Style.muted : Style.text;
+            }
+            // The scale: a hairline track, filled from the left.
             Rectangle {
-                vertical-stretch: 1;
-                width: 34px;
-                border-radius: Style.radius;
-                border-width: 1px;
-                border-color: Style.line;
+                horizontal-stretch: 1;
                 Rectangle {
-                    x: 4px;
-                    y: parent.height - self.height - 4px;
-                    width: parent.width - 8px;
-                    height: (parent.height - 8px) * clamp(root.value, 0, 1);
-                    border-radius: Style.corner(2px);
-                    background: root.value > 1 ? Style.warning : Style.chosen;
-                    animate height { duration: Style.motion-fast; }
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                    height: 4px;
+                    border-radius: 2px;
+                    background: Style.line;
+                    Rectangle {
+                        x: 0;
+                        width: parent.width * clamp(root.value, 0, 1);
+                        border-radius: 2px;
+                        background: root.value > 1 ? Style.warning : Style.chosen;
+                        animate width { duration: Style.motion-fast; }
+                    }
                 }
             }
-            Icon {
-                x: (parent.width - self.width) / 2;
-                name: root.kind == "brightness" ? "brightness" : root.muted ? "volume-mute" : root.volume < 0.4 ? "volume-low" : "volume";
-                width: 16px;
-                height: 16px;
-                color: Style.text;
-            }
             Text {
+                width: 34px;
                 text: Math.round(root.value * 100);
-                color: Style.text;
+                color: root.muted && root.kind == "volume" ? Style.muted : Style.text;
+                font-family: Style.font-mono;
                 font-size: Style.font-small;
-                font-weight: 500;
-                horizontal-alignment: center;
+                horizontal-alignment: right;
+                vertical-alignment: center;
             }
         }
     }

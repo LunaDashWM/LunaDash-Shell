@@ -1,11 +1,9 @@
-// The wallpaper and the desktop widgets on it. Right-clicking it opens the desktop menu
-// (desktop-menu.slint).
+// The wallpaper and the desktop widgets on it.
 
 import { PanelWindow, Layer, ExclusiveMode, Files, Compositor, Store, Shared, Shell, Session } from "@slintlu";
 import { Style } from "../style/style.slint";
 import { Prefs } from "../state/prefs.slint";
 import { UI } from "../state/ui.slint";
-import { DesktopMenu } from "../state/desktop-menu.slint";
 import { Widgets } from "../state/widgets.slint";
 import { DesktopWidget } from "../widgets/widgets.slint";
 
@@ -177,14 +175,6 @@ export component Wallpaper inherits PanelWindow {
         }
     }
     if Prefs.wallpaper-dim > 0: Rectangle { background: #000000.with-alpha(Prefs.wallpaper-dim / 100); }
-    // Right-clicking the desktop opens its menu at the pointer.
-    TouchArea {
-        pointer-event(event) => {
-            if event.kind == PointerEventKind.down && event.button == PointerEventButton.right {
-                DesktopMenu.open-at(Shell.screen.name, self.mouse-x, self.mouse-y);
-            }
-        }
-    }
     for id in Widgets.ids(false): DesktopWidget {
         visible: Widgets.on-screen(false, id, Shell.screen.name) && Widgets.known(Widgets.kind(false, id));
         x: Widgets.x(false, id, root.width);
